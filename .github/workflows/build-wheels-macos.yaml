@@ -162,13 +162,12 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/python" -m pip install ./wheelhouse/*.whl
+          python -m pip install ./wheelhouse/*.whl
 
           # Run from outside the source tree so `import pynini` resolves to
           # site-packages.
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/venv/bin/python" "$GITHUB_WORKSPACE/scripts/smoke_test.py"
+          python "$GITHUB_WORKSPACE/scripts/smoke_test.py"
 
       # Full unit test suite. The tests must run with the repo root as CWD
       # (testdata paths) but import the *installed* wheel, so they are
@@ -179,7 +178,7 @@ jobs:
       - name: Run unit tests
         shell: bash
         run: |
-          "$RUNNER_TEMP/venv/bin/python" -m pip install absl-py
+          python -m pip install absl-py
           cd "$GITHUB_WORKSPACE"
           for f in tests/*_test.py; do
             if [ "$f" = "tests/chatspeak_model_test.py" ]; then
@@ -187,7 +186,7 @@ jobs:
               continue
             fi
             echo "==== $f ===="
-            "$RUNNER_TEMP/venv/bin/python" "$f"
+            python "$f"
           done
 
   upload_wheels:

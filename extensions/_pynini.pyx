@@ -2504,6 +2504,10 @@ cdef class Far:
     """
     if not self.closed() and self._mode == b"w":
       self._writer.close()
+    if not self.closed() and self._mode == b"r":
+      # Releases the file handle: on Windows a still-open reader keeps the
+      # file locked until the object is garbage collected.
+      self._reader = None
     self._mode = b"c"
 
   # Adds support for use as a PEP-343 context manager.

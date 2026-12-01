@@ -3053,7 +3053,7 @@ struct __pyx_obj_7_pynini___pyx_scope_struct_12_weights {
 };
 
 
-/* "_pynini.pyx":2641
+/* "_pynini.pyx":2645
  * 
  * 
  * def _copy_patch(fnc):             # <<<<<<<<<<<<<<
@@ -5817,7 +5817,7 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_kp_b_iso88591_q_Q_Ql_Ya_vQ_AXQa_Cq_9A_6_A_A_A __pyx_string_tab[548]
 #define __pyx_kp_b_iso88591_t2U __pyx_string_tab[549]
 #define __pyx_kp_b_iso88591_t2V1 __pyx_string_tab[550]
-#define __pyx_kp_b_iso88591_t4wc_T_1 __pyx_string_tab[551]
+#define __pyx_kp_b_iso88591_t4wc_T_1_t4wc_T_1_Q __pyx_string_tab[551]
 #define __pyx_kp_b_iso88591_t7_Q_T_q_WCq_T_q_Q __pyx_string_tab[552]
 #define __pyx_kp_b_iso88591_t_1M_T_Ja_q __pyx_string_tab[553]
 #define __pyx_kp_b_iso88591_t_9A_1_a_a_Ja_aq_1 __pyx_string_tab[554]
@@ -35394,7 +35394,7 @@ static void __pyx_f_7_pynini_3Far_close(struct __pyx_obj_7_pynini_Far *__pyx_v_s
  *     """
  *     if not self.closed() and self._mode == b"w":             # <<<<<<<<<<<<<<
  *       self._writer.close()
- *     self._mode = b"c"
+ *     if not self.closed() and self._mode == b"r":
 */
   if (unlikely(((PyObject *)__pyx_v_self) == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "closed");
@@ -35420,8 +35420,8 @@ static void __pyx_f_7_pynini_3Far_close(struct __pyx_obj_7_pynini_Far *__pyx_v_s
  *     """
  *     if not self.closed() and self._mode == b"w":
  *       self._writer.close()             # <<<<<<<<<<<<<<
- *     self._mode = b"c"
- * 
+ *     if not self.closed() and self._mode == b"r":
+ *       # Releases the file handle: on Windows a still-open reader keeps the
 */
     if (unlikely(((PyObject *)__pyx_v_self) == Py_None)) {
       PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "_writer");
@@ -35438,20 +35438,73 @@ static void __pyx_f_7_pynini_3Far_close(struct __pyx_obj_7_pynini_Far *__pyx_v_s
  *     """
  *     if not self.closed() and self._mode == b"w":             # <<<<<<<<<<<<<<
  *       self._writer.close()
- *     self._mode = b"c"
+ *     if not self.closed() and self._mode == b"r":
 */
   }
 
   /* "_pynini.pyx":2507
  *     if not self.closed() and self._mode == b"w":
  *       self._writer.close()
+ *     if not self.closed() and self._mode == b"r":             # <<<<<<<<<<<<<<
+ *       # Releases the file handle: on Windows a still-open reader keeps the
+ *       # file locked until the object is garbage collected.
+*/
+  if (unlikely(((PyObject *)__pyx_v_self) == Py_None)) {
+    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "closed");
+    __PYX_ERR(0, 2507, __pyx_L1_error)
+  }
+  __pyx_t_7 = ((struct __pyx_vtabstruct_7_pynini_Far *)__pyx_v_self->__pyx_vtab)->closed(__pyx_v_self, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 2507, __pyx_L1_error)
+  __pyx_t_8 = (!(__pyx_t_7 != 0));
+  if (__pyx_t_8) {
+  } else {
+    __pyx_t_6 = __pyx_t_8;
+    goto __pyx_L7_bool_binop_done;
+  }
+  if (unlikely(((PyObject *)__pyx_v_self) == Py_None)) {
+    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "_mode");
+    __PYX_ERR(0, 2507, __pyx_L1_error)
+  }
+  __pyx_t_8 = (__pyx_v_self->_mode == 'r');
+  __pyx_t_6 = __pyx_t_8;
+  __pyx_L7_bool_binop_done:;
+  if (__pyx_t_6) {
+
+    /* "_pynini.pyx":2510
+ *       # Releases the file handle: on Windows a still-open reader keeps the
+ *       # file locked until the object is garbage collected.
+ *       self._reader = None             # <<<<<<<<<<<<<<
+ *     self._mode = b"c"
+ * 
+*/
+    if (unlikely(((PyObject *)__pyx_v_self) == Py_None)) {
+      PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "_reader");
+      __PYX_ERR(0, 2510, __pyx_L1_error)
+    }
+    __Pyx_INCREF(Py_None);
+    __Pyx_GIVEREF(Py_None);
+    __Pyx_GOTREF((PyObject *)__pyx_v_self->_reader);
+    __Pyx_DECREF((PyObject *)__pyx_v_self->_reader);
+    __pyx_v_self->_reader = ((struct __pyx_obj_10_pywrapfst_FarReader *)Py_None);
+
+    /* "_pynini.pyx":2507
+ *     if not self.closed() and self._mode == b"w":
+ *       self._writer.close()
+ *     if not self.closed() and self._mode == b"r":             # <<<<<<<<<<<<<<
+ *       # Releases the file handle: on Windows a still-open reader keeps the
+ *       # file locked until the object is garbage collected.
+*/
+  }
+
+  /* "_pynini.pyx":2511
+ *       # file locked until the object is garbage collected.
+ *       self._reader = None
  *     self._mode = b"c"             # <<<<<<<<<<<<<<
  * 
  *   # Adds support for use as a PEP-343 context manager.
 */
   if (unlikely(((PyObject *)__pyx_v_self) == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "_mode");
-    __PYX_ERR(0, 2507, __pyx_L1_error)
+    __PYX_ERR(0, 2511, __pyx_L1_error)
   }
   __pyx_v_self->_mode = 'c';
 
@@ -35545,7 +35598,7 @@ static PyObject *__pyx_pf_7_pynini_3Far_38close(struct __pyx_obj_7_pynini_Far *_
   return __pyx_r;
 }
 
-/* "_pynini.pyx":2511
+/* "_pynini.pyx":2515
  *   # Adds support for use as a PEP-343 context manager.
  * 
  *   def __enter__(self):             # <<<<<<<<<<<<<<
@@ -35600,7 +35653,7 @@ static PyObject *__pyx_pf_7_pynini_3Far_40__enter__(struct __pyx_obj_7_pynini_Fa
   __Pyx_RefNannyDeclarations
   __Pyx_RefNannySetupContext("__enter__", 0);
 
-  /* "_pynini.pyx":2512
+  /* "_pynini.pyx":2516
  * 
  *   def __enter__(self):
  *     return self             # <<<<<<<<<<<<<<
@@ -35612,7 +35665,7 @@ static PyObject *__pyx_pf_7_pynini_3Far_40__enter__(struct __pyx_obj_7_pynini_Fa
   __pyx_r = ((PyObject *)__pyx_v_self);
   goto __pyx_L0;
 
-  /* "_pynini.pyx":2511
+  /* "_pynini.pyx":2515
  *   # Adds support for use as a PEP-343 context manager.
  * 
  *   def __enter__(self):             # <<<<<<<<<<<<<<
@@ -35627,7 +35680,7 @@ static PyObject *__pyx_pf_7_pynini_3Far_40__enter__(struct __pyx_obj_7_pynini_Fa
   return __pyx_r;
 }
 
-/* "_pynini.pyx":2514
+/* "_pynini.pyx":2518
  *     return self
  * 
  *   def __exit__(self, exc, value, tb):             # <<<<<<<<<<<<<<
@@ -35676,38 +35729,38 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_exc,&__pyx_mstate_global->__pyx_n_u_value,&__pyx_mstate_global->__pyx_n_u_tb,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 2514, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 2518, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 2514, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 2518, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 2514, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 2518, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2514, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2518, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "__exit__", 0) < (0)) __PYX_ERR(0, 2514, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "__exit__", 0) < (0)) __PYX_ERR(0, 2518, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 3; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("__exit__", 1, 3, 3, i); __PYX_ERR(0, 2514, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("__exit__", 1, 3, 3, i); __PYX_ERR(0, 2518, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 3)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2514, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2518, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 2514, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 2518, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 2514, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 2518, __pyx_L3_error)
     }
     __pyx_v_exc = values[0];
     __pyx_v_value = values[1];
@@ -35715,7 +35768,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("__exit__", 1, 3, 3, __pyx_nargs); __PYX_ERR(0, 2514, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("__exit__", 1, 3, 3, __pyx_nargs); __PYX_ERR(0, 2518, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -35744,7 +35797,7 @@ static PyObject *__pyx_pf_7_pynini_3Far_42__exit__(struct __pyx_obj_7_pynini_Far
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("__exit__", 0);
 
-  /* "_pynini.pyx":2515
+  /* "_pynini.pyx":2519
  * 
  *   def __exit__(self, exc, value, tb):
  *     self.close()             # <<<<<<<<<<<<<<
@@ -35753,11 +35806,11 @@ static PyObject *__pyx_pf_7_pynini_3Far_42__exit__(struct __pyx_obj_7_pynini_Far
 */
   if (unlikely(((PyObject *)__pyx_v_self) == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "close");
-    __PYX_ERR(0, 2515, __pyx_L1_error)
+    __PYX_ERR(0, 2519, __pyx_L1_error)
   }
-  ((struct __pyx_vtabstruct_7_pynini_Far *)__pyx_v_self->__pyx_vtab)->close(__pyx_v_self, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 2515, __pyx_L1_error)
+  ((struct __pyx_vtabstruct_7_pynini_Far *)__pyx_v_self->__pyx_vtab)->close(__pyx_v_self, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 2519, __pyx_L1_error)
 
-  /* "_pynini.pyx":2514
+  /* "_pynini.pyx":2518
  *     return self
  * 
  *   def __exit__(self, exc, value, tb):             # <<<<<<<<<<<<<<
@@ -36231,7 +36284,7 @@ static PyObject *__pyx_pf_7_pynini_3Far_46__setstate_cython__(struct __pyx_obj_7
   return __pyx_r;
 }
 
-/* "_pynini.pyx":2641
+/* "_pynini.pyx":2645
  * 
  * 
  * def _copy_patch(fnc):             # <<<<<<<<<<<<<<
@@ -36278,32 +36331,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_fnc,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 2641, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 2645, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2641, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2645, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "_copy_patch", 0) < (0)) __PYX_ERR(0, 2641, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "_copy_patch", 0) < (0)) __PYX_ERR(0, 2645, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("_copy_patch", 1, 1, 1, i); __PYX_ERR(0, 2641, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("_copy_patch", 1, 1, 1, i); __PYX_ERR(0, 2645, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2641, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2645, __pyx_L3_error)
     }
     __pyx_v_fnc = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("_copy_patch", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 2641, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("_copy_patch", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 2645, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -36324,7 +36377,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-/* "_pynini.pyx":2642
+/* "_pynini.pyx":2646
  * 
  * def _copy_patch(fnc):
  *   @functools.wraps(fnc)             # <<<<<<<<<<<<<<
@@ -36382,33 +36435,33 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_arg1,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 2642, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 2646, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         default:
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2642, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2646, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
       const Py_ssize_t used_pos_args = (kwd_pos_args < 1) ? kwd_pos_args : 1;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, __pyx_v_kwargs, values, used_pos_args, __pyx_kwds_len, "patch", 1) < (0)) __PYX_ERR(0, 2642, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, __pyx_v_kwargs, values, used_pos_args, __pyx_kwds_len, "patch", 1) < (0)) __PYX_ERR(0, 2646, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("patch", 0, 1, 1, i); __PYX_ERR(0, 2642, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("patch", 0, 1, 1, i); __PYX_ERR(0, 2646, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs < 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2642, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 2646, __pyx_L3_error)
     }
     __pyx_v_arg1 = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("patch", 0, 1, 1, __pyx_nargs); __PYX_ERR(0, 2642, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("patch", 0, 1, 1, __pyx_nargs); __PYX_ERR(0, 2646, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -36449,43 +36502,43 @@ static PyObject *__pyx_pf_7_pynini_11_copy_patch_patch(PyObject *__pyx_self, PyO
   __pyx_outer_scope = (struct __pyx_obj_7_pynini___pyx_scope_struct_13__copy_patch *) __Pyx_CyFunction_GetClosure(__pyx_self);
   __pyx_cur_scope = __pyx_outer_scope;
 
-  /* "_pynini.pyx":2644
+  /* "_pynini.pyx":2648
  *   @functools.wraps(fnc)
  *   def patch(arg1, *args, **kwargs):
  *     cdef Fst result = _compile_or_copy_Fst(arg1)             # <<<<<<<<<<<<<<
  *     fnc(result, *args, **kwargs)
  *     return result
 */
-  __pyx_t_1 = ((PyObject *)__pyx_f_7_pynini__compile_or_copy_Fst(__pyx_v_arg1, NULL)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2644, __pyx_L1_error)
+  __pyx_t_1 = ((PyObject *)__pyx_f_7_pynini__compile_or_copy_Fst(__pyx_v_arg1, NULL)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2648, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_v_result = ((struct __pyx_obj_7_pynini_Fst *)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "_pynini.pyx":2645
+  /* "_pynini.pyx":2649
  *   def patch(arg1, *args, **kwargs):
  *     cdef Fst result = _compile_or_copy_Fst(arg1)
  *     fnc(result, *args, **kwargs)             # <<<<<<<<<<<<<<
  *     return result
  *   return patch
 */
-  if (unlikely(!__pyx_cur_scope->__pyx_v_fnc)) { __Pyx_RaiseClosureNameError("fnc"); __PYX_ERR(0, 2645, __pyx_L1_error) }
-  __pyx_t_1 = PyTuple_New(1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2645, __pyx_L1_error)
+  if (unlikely(!__pyx_cur_scope->__pyx_v_fnc)) { __Pyx_RaiseClosureNameError("fnc"); __PYX_ERR(0, 2649, __pyx_L1_error) }
+  __pyx_t_1 = PyTuple_New(1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2649, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_INCREF((PyObject *)__pyx_v_result);
   __Pyx_GIVEREF((PyObject *)__pyx_v_result);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 0, ((PyObject *)__pyx_v_result)) != (0)) __PYX_ERR(0, 2645, __pyx_L1_error);
-  __pyx_t_2 = PyNumber_Add(__pyx_t_1, __pyx_v_args); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2645, __pyx_L1_error)
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 0, ((PyObject *)__pyx_v_result)) != (0)) __PYX_ERR(0, 2649, __pyx_L1_error);
+  __pyx_t_2 = PyNumber_Add(__pyx_t_1, __pyx_v_args); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2649, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyDict_Copy(__pyx_v_kwargs); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2645, __pyx_L1_error)
+  __pyx_t_1 = PyDict_Copy(__pyx_v_kwargs); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2649, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_3 = __Pyx_PyObject_Call(__pyx_cur_scope->__pyx_v_fnc, __pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 2645, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_Call(__pyx_cur_scope->__pyx_v_fnc, __pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 2649, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
 
-  /* "_pynini.pyx":2646
+  /* "_pynini.pyx":2650
  *     cdef Fst result = _compile_or_copy_Fst(arg1)
  *     fnc(result, *args, **kwargs)
  *     return result             # <<<<<<<<<<<<<<
@@ -36497,7 +36550,7 @@ static PyObject *__pyx_pf_7_pynini_11_copy_patch_patch(PyObject *__pyx_self, PyO
   __pyx_r = ((PyObject *)__pyx_v_result);
   goto __pyx_L0;
 
-  /* "_pynini.pyx":2642
+  /* "_pynini.pyx":2646
  * 
  * def _copy_patch(fnc):
  *   @functools.wraps(fnc)             # <<<<<<<<<<<<<<
@@ -36519,7 +36572,7 @@ static PyObject *__pyx_pf_7_pynini_11_copy_patch_patch(PyObject *__pyx_self, PyO
   return __pyx_r;
 }
 
-/* "_pynini.pyx":2641
+/* "_pynini.pyx":2645
  * 
  * 
  * def _copy_patch(fnc):             # <<<<<<<<<<<<<<
@@ -36547,7 +36600,7 @@ static PyObject *__pyx_pf_7_pynini_54_copy_patch(CYTHON_UNUSED PyObject *__pyx_s
   if (unlikely(!__pyx_cur_scope)) {
     __pyx_cur_scope = ((struct __pyx_obj_7_pynini___pyx_scope_struct_13__copy_patch *)Py_None);
     __Pyx_INCREF(Py_None);
-    __PYX_ERR(0, 2641, __pyx_L1_error)
+    __PYX_ERR(0, 2645, __pyx_L1_error)
   } else {
     __Pyx_GOTREF((PyObject *)__pyx_cur_scope);
   }
@@ -36555,7 +36608,7 @@ static PyObject *__pyx_pf_7_pynini_54_copy_patch(CYTHON_UNUSED PyObject *__pyx_s
   __Pyx_INCREF(__pyx_cur_scope->__pyx_v_fnc);
   __Pyx_GIVEREF(__pyx_cur_scope->__pyx_v_fnc);
 
-  /* "_pynini.pyx":2642
+  /* "_pynini.pyx":2646
  * 
  * def _copy_patch(fnc):
  *   @functools.wraps(fnc)             # <<<<<<<<<<<<<<
@@ -36564,9 +36617,9 @@ static PyObject *__pyx_pf_7_pynini_54_copy_patch(CYTHON_UNUSED PyObject *__pyx_s
 */
   __pyx_t_2 = NULL;
   __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_functools); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2642, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_functools); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2646, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_wraps); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2642, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_wraps); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2646, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __pyx_t_7 = 1;
@@ -36586,10 +36639,10 @@ static PyObject *__pyx_pf_7_pynini_54_copy_patch(CYTHON_UNUSED PyObject *__pyx_s
     __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_6, __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 2642, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 2646, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
   }
-  __pyx_t_6 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_11_copy_patch_1patch, 0, __pyx_mstate_global->__pyx_n_u_copy_patch_locals_patch, ((PyObject*)__pyx_cur_scope), __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[12])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2642, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_11_copy_patch_1patch, 0, __pyx_mstate_global->__pyx_n_u_copy_patch_locals_patch, ((PyObject*)__pyx_cur_scope), __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[12])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2646, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_7 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -36609,13 +36662,13 @@ static PyObject *__pyx_pf_7_pynini_54_copy_patch(CYTHON_UNUSED PyObject *__pyx_s
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2642, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2646, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __pyx_v_patch = __pyx_t_1;
   __pyx_t_1 = 0;
 
-  /* "_pynini.pyx":2647
+  /* "_pynini.pyx":2651
  *     fnc(result, *args, **kwargs)
  *     return result
  *   return patch             # <<<<<<<<<<<<<<
@@ -36627,7 +36680,7 @@ static PyObject *__pyx_pf_7_pynini_54_copy_patch(CYTHON_UNUSED PyObject *__pyx_s
   __pyx_r = __pyx_v_patch;
   goto __pyx_L0;
 
-  /* "_pynini.pyx":2641
+  /* "_pynini.pyx":2645
  * 
  * 
  * def _copy_patch(fnc):             # <<<<<<<<<<<<<<
@@ -41731,15 +41784,15 @@ static int __Pyx_modinit_type_init_code(__pyx_mstatetype *__pyx_mstate) {
   }
   #endif
   #if CYTHON_USE_TYPE_SPECS
-  __pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch = (PyTypeObject *) __Pyx_PyType_FromModuleAndSpec(__pyx_m, &__pyx_type_7_pynini___pyx_scope_struct_13__copy_patch_spec, NULL); if (unlikely(!__pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch)) __PYX_ERR(0, 2641, __pyx_L1_error)
-  if (__Pyx_fix_up_extension_type_from_spec(&__pyx_type_7_pynini___pyx_scope_struct_13__copy_patch_spec, __pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch) < (0)) __PYX_ERR(0, 2641, __pyx_L1_error)
+  __pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch = (PyTypeObject *) __Pyx_PyType_FromModuleAndSpec(__pyx_m, &__pyx_type_7_pynini___pyx_scope_struct_13__copy_patch_spec, NULL); if (unlikely(!__pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch)) __PYX_ERR(0, 2645, __pyx_L1_error)
+  if (__Pyx_fix_up_extension_type_from_spec(&__pyx_type_7_pynini___pyx_scope_struct_13__copy_patch_spec, __pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch) < (0)) __PYX_ERR(0, 2645, __pyx_L1_error)
   #else
   __pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch = &__pyx_type_7_pynini___pyx_scope_struct_13__copy_patch;
   #endif
   #if !CYTHON_COMPILING_IN_LIMITED_API
   #endif
   #if !CYTHON_USE_TYPE_SPECS
-  if (__Pyx_PyType_Ready(__pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch) < (0)) __PYX_ERR(0, 2641, __pyx_L1_error)
+  if (__Pyx_PyType_Ready(__pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch) < (0)) __PYX_ERR(0, 2645, __pyx_L1_error)
   #endif
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount((PyObject*)__pyx_mstate->__pyx_ptype_7_pynini___pyx_scope_struct_13__copy_patch);
@@ -44369,34 +44422,34 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_7_pynini_Far, __pyx_mstate_global->__pyx_n_u_close, __pyx_t_5) < (0)) __PYX_ERR(0, 2499, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2511
+  /* "_pynini.pyx":2515
  *   # Adds support for use as a PEP-343 context manager.
  * 
  *   def __enter__(self):             # <<<<<<<<<<<<<<
  *     return self
  * 
 */
-  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_3Far_41__enter__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_Far___enter, NULL, __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[93])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2511, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_3Far_41__enter__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_Far___enter, NULL, __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[93])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2515, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_7_pynini_Far, __pyx_mstate_global->__pyx_n_u_enter, __pyx_t_5) < (0)) __PYX_ERR(0, 2511, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_7_pynini_Far, __pyx_mstate_global->__pyx_n_u_enter, __pyx_t_5) < (0)) __PYX_ERR(0, 2515, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2514
+  /* "_pynini.pyx":2518
  *     return self
  * 
  *   def __exit__(self, exc, value, tb):             # <<<<<<<<<<<<<<
  *     self.close()
  * 
 */
-  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_3Far_43__exit__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_Far___exit, NULL, __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[94])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2514, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_3Far_43__exit__, __Pyx_CYFUNCTION_CCLASS, __pyx_mstate_global->__pyx_n_u_Far___exit, NULL, __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[94])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2518, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
   #endif
-  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_7_pynini_Far, __pyx_mstate_global->__pyx_n_u_exit, __pyx_t_5) < (0)) __PYX_ERR(0, 2514, __pyx_L1_error)
+  if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_7_pynini_Far, __pyx_mstate_global->__pyx_n_u_exit, __pyx_t_5) < (0)) __PYX_ERR(0, 2518, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "(tree fragment)":1
@@ -44426,7 +44479,7 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   if (__Pyx_SetItemOnTypeDict(__pyx_mstate_global->__pyx_ptype_7_pynini_Far, __pyx_mstate_global->__pyx_n_u_setstate_cython, __pyx_t_5) < (0)) __PYX_ERR(1, 16, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2522
+  /* "_pynini.pyx":2526
  * 
  * 
  * from _pywrapfst import Arc             # <<<<<<<<<<<<<<
@@ -44435,108 +44488,12 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Arc};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2522, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Arc};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2522, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2522, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2523
- * 
- * from _pywrapfst import Arc
- * from _pywrapfst import EncodeMapper             # <<<<<<<<<<<<<<
- * from _pywrapfst import SymbolTable
- * from _pywrapfst import SymbolTableView
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EncodeMapper};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2523, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EncodeMapper};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2523, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2523, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2524
- * from _pywrapfst import Arc
- * from _pywrapfst import EncodeMapper
- * from _pywrapfst import SymbolTable             # <<<<<<<<<<<<<<
- * from _pywrapfst import SymbolTableView
- * from _pywrapfst import Weight
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTable};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2524, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTable};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2524, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2524, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2525
- * from _pywrapfst import EncodeMapper
- * from _pywrapfst import SymbolTable
- * from _pywrapfst import SymbolTableView             # <<<<<<<<<<<<<<
- * from _pywrapfst import Weight
- * from _pywrapfst import _ArcIterator
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTableView};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2525, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTableView};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2525, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2525, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2526
- * from _pywrapfst import SymbolTable
- * from _pywrapfst import SymbolTableView
- * from _pywrapfst import Weight             # <<<<<<<<<<<<<<
- * from _pywrapfst import _ArcIterator
- * from _pywrapfst import _MutableArcIterator
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Weight};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2526, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Weight};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Arc};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2526, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44547,20 +44504,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2527
+ * 
+ * from _pywrapfst import Arc
+ * from _pywrapfst import EncodeMapper             # <<<<<<<<<<<<<<
+ * from _pywrapfst import SymbolTable
  * from _pywrapfst import SymbolTableView
- * from _pywrapfst import Weight
- * from _pywrapfst import _ArcIterator             # <<<<<<<<<<<<<<
- * from _pywrapfst import _MutableArcIterator
- * from _pywrapfst import _StateIterator
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ArcIterator};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EncodeMapper};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2527, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ArcIterator};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EncodeMapper};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2527, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44571,20 +44528,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2528
+ * from _pywrapfst import Arc
+ * from _pywrapfst import EncodeMapper
+ * from _pywrapfst import SymbolTable             # <<<<<<<<<<<<<<
+ * from _pywrapfst import SymbolTableView
  * from _pywrapfst import Weight
- * from _pywrapfst import _ArcIterator
- * from _pywrapfst import _MutableArcIterator             # <<<<<<<<<<<<<<
- * from _pywrapfst import _StateIterator
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MutableArcIterator};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTable};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2528, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MutableArcIterator};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTable};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2528, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44595,20 +44552,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2529
+ * from _pywrapfst import EncodeMapper
+ * from _pywrapfst import SymbolTable
+ * from _pywrapfst import SymbolTableView             # <<<<<<<<<<<<<<
+ * from _pywrapfst import Weight
  * from _pywrapfst import _ArcIterator
- * from _pywrapfst import _MutableArcIterator
- * from _pywrapfst import _StateIterator             # <<<<<<<<<<<<<<
- * 
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateIterator};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTableView};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2529, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateIterator};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SymbolTableView};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2529, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44618,7 +44575,103 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2535
+  /* "_pynini.pyx":2530
+ * from _pywrapfst import SymbolTable
+ * from _pywrapfst import SymbolTableView
+ * from _pywrapfst import Weight             # <<<<<<<<<<<<<<
+ * from _pywrapfst import _ArcIterator
+ * from _pywrapfst import _MutableArcIterator
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Weight};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2530, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Weight};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2530, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2530, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2531
+ * from _pywrapfst import SymbolTableView
+ * from _pywrapfst import Weight
+ * from _pywrapfst import _ArcIterator             # <<<<<<<<<<<<<<
+ * from _pywrapfst import _MutableArcIterator
+ * from _pywrapfst import _StateIterator
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ArcIterator};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2531, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ArcIterator};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2531, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2531, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2532
+ * from _pywrapfst import Weight
+ * from _pywrapfst import _ArcIterator
+ * from _pywrapfst import _MutableArcIterator             # <<<<<<<<<<<<<<
+ * from _pywrapfst import _StateIterator
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MutableArcIterator};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2532, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MutableArcIterator};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2532, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2532, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2533
+ * from _pywrapfst import _ArcIterator
+ * from _pywrapfst import _MutableArcIterator
+ * from _pywrapfst import _StateIterator             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateIterator};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2533, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateIterator};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2533, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2533, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2539
  * 
  * 
  * from _pywrapfst import FstBadWeightError             # <<<<<<<<<<<<<<
@@ -44627,22 +44680,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstBadWeightError};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2535, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2539, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstBadWeightError};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2535, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2539, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2535, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2539, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2536
+  /* "_pynini.pyx":2540
  * 
  * from _pywrapfst import FstBadWeightError
  * from _pywrapfst import FstIndexError             # <<<<<<<<<<<<<<
@@ -44651,22 +44704,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstIndexError};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2536, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2540, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstIndexError};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2536, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2540, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2536, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2540, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2542
+  /* "_pynini.pyx":2546
  * 
  * 
  * from _pywrapfst import NO_LABEL             # <<<<<<<<<<<<<<
@@ -44675,22 +44728,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_LABEL};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2542, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2546, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_LABEL};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2542, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2546, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2542, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2546, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2543
+  /* "_pynini.pyx":2547
  * 
  * from _pywrapfst import NO_LABEL
  * from _pywrapfst import NO_STATE_ID             # <<<<<<<<<<<<<<
@@ -44699,22 +44752,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_STATE_ID};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2543, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2547, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_STATE_ID};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2543, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2547, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2543, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2547, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2544
+  /* "_pynini.pyx":2548
  * from _pywrapfst import NO_LABEL
  * from _pywrapfst import NO_STATE_ID
  * from _pywrapfst import NO_SYMBOL             # <<<<<<<<<<<<<<
@@ -44723,22 +44776,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_SYMBOL};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2544, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2548, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_SYMBOL};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2544, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2548, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2544, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2548, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2550
+  /* "_pynini.pyx":2554
  * 
  * 
  * from _pywrapfst import ACCEPTOR             # <<<<<<<<<<<<<<
@@ -44747,108 +44800,12 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACCEPTOR};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2550, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACCEPTOR};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2550, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2550, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2551
- * 
- * from _pywrapfst import ACCEPTOR
- * from _pywrapfst import ACCESSIBLE             # <<<<<<<<<<<<<<
- * from _pywrapfst import ACYCLIC
- * from _pywrapfst import ADD_ARC_PROPERTIES
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACCESSIBLE};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2551, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACCESSIBLE};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2551, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2551, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2552
- * from _pywrapfst import ACCEPTOR
- * from _pywrapfst import ACCESSIBLE
- * from _pywrapfst import ACYCLIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import ADD_ARC_PROPERTIES
- * from _pywrapfst import ADD_STATE_PROPERTIES
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACYCLIC};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2552, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACYCLIC};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2552, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2552, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2553
- * from _pywrapfst import ACCESSIBLE
- * from _pywrapfst import ACYCLIC
- * from _pywrapfst import ADD_ARC_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import ADD_STATE_PROPERTIES
- * from _pywrapfst import \
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_ARC_PROPERTIES};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2553, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_ARC_PROPERTIES};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2553, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2553, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2554
- * from _pywrapfst import ACYCLIC
- * from _pywrapfst import ADD_ARC_PROPERTIES
- * from _pywrapfst import ADD_STATE_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import \
- *     ADD_SUPERFINAL_PROPERTIES
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_STATE_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2554, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_STATE_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACCEPTOR};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2554, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44859,20 +44816,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2555
+ * 
+ * from _pywrapfst import ACCEPTOR
+ * from _pywrapfst import ACCESSIBLE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ACYCLIC
  * from _pywrapfst import ADD_ARC_PROPERTIES
- * from _pywrapfst import ADD_STATE_PROPERTIES
- * from _pywrapfst import \             # <<<<<<<<<<<<<<
- *     ADD_SUPERFINAL_PROPERTIES
- * from _pywrapfst import ARC_SORT_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_SUPERFINAL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACCESSIBLE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2555, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_SUPERFINAL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACCESSIBLE};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2555, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44882,21 +44839,45 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2557
- * from _pywrapfst import \
- *     ADD_SUPERFINAL_PROPERTIES
- * from _pywrapfst import ARC_SORT_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import BINARY_PROPERTIES
- * from _pywrapfst import COACCESSIBLE
+  /* "_pynini.pyx":2556
+ * from _pywrapfst import ACCEPTOR
+ * from _pywrapfst import ACCESSIBLE
+ * from _pywrapfst import ACYCLIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ADD_ARC_PROPERTIES
+ * from _pywrapfst import ADD_STATE_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_SORT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACYCLIC};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2556, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ACYCLIC};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2556, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2556, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2557
+ * from _pywrapfst import ACCESSIBLE
+ * from _pywrapfst import ACYCLIC
+ * from _pywrapfst import ADD_ARC_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ADD_STATE_PROPERTIES
+ * from _pywrapfst import \
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_ARC_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2557, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_SORT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_ARC_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2557, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44907,20 +44888,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2558
+ * from _pywrapfst import ACYCLIC
+ * from _pywrapfst import ADD_ARC_PROPERTIES
+ * from _pywrapfst import ADD_STATE_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import \
  *     ADD_SUPERFINAL_PROPERTIES
- * from _pywrapfst import ARC_SORT_PROPERTIES
- * from _pywrapfst import BINARY_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import COACCESSIBLE
- * from _pywrapfst import COPY_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_BINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_STATE_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2558, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_BINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_STATE_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2558, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44931,20 +44912,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2559
+ * from _pywrapfst import ADD_ARC_PROPERTIES
+ * from _pywrapfst import ADD_STATE_PROPERTIES
+ * from _pywrapfst import \             # <<<<<<<<<<<<<<
+ *     ADD_SUPERFINAL_PROPERTIES
  * from _pywrapfst import ARC_SORT_PROPERTIES
- * from _pywrapfst import BINARY_PROPERTIES
- * from _pywrapfst import COACCESSIBLE             # <<<<<<<<<<<<<<
- * from _pywrapfst import COPY_PROPERTIES
- * from _pywrapfst import CYCLIC
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COACCESSIBLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_SUPERFINAL_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2559, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COACCESSIBLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ADD_SUPERFINAL_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2559, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -44954,45 +44935,21 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2560
+  /* "_pynini.pyx":2561
+ * from _pywrapfst import \
+ *     ADD_SUPERFINAL_PROPERTIES
+ * from _pywrapfst import ARC_SORT_PROPERTIES             # <<<<<<<<<<<<<<
  * from _pywrapfst import BINARY_PROPERTIES
  * from _pywrapfst import COACCESSIBLE
- * from _pywrapfst import COPY_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import CYCLIC
- * from _pywrapfst import DELETE_ARC_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COPY_PROPERTIES};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2560, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COPY_PROPERTIES};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2560, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2560, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2561
- * from _pywrapfst import COACCESSIBLE
- * from _pywrapfst import COPY_PROPERTIES
- * from _pywrapfst import CYCLIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import DELETE_ARC_PROPERTIES
- * from _pywrapfst import DELETE_STATE_PROPERTIES
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_CYCLIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_SORT_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2561, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_CYCLIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_SORT_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2561, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45003,20 +44960,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2562
+ *     ADD_SUPERFINAL_PROPERTIES
+ * from _pywrapfst import ARC_SORT_PROPERTIES
+ * from _pywrapfst import BINARY_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import COACCESSIBLE
  * from _pywrapfst import COPY_PROPERTIES
- * from _pywrapfst import CYCLIC
- * from _pywrapfst import DELETE_ARC_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import DELETE_STATE_PROPERTIES
- * from _pywrapfst import EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_ARC_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_BINARY_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2562, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_ARC_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_BINARY_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2562, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45027,20 +44984,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2563
+ * from _pywrapfst import ARC_SORT_PROPERTIES
+ * from _pywrapfst import BINARY_PROPERTIES
+ * from _pywrapfst import COACCESSIBLE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import COPY_PROPERTIES
  * from _pywrapfst import CYCLIC
- * from _pywrapfst import DELETE_ARC_PROPERTIES
- * from _pywrapfst import DELETE_STATE_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import EPSILONS
- * from _pywrapfst import ERROR
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_STATE_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COACCESSIBLE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2563, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_STATE_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COACCESSIBLE};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2563, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45051,20 +45008,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2564
+ * from _pywrapfst import BINARY_PROPERTIES
+ * from _pywrapfst import COACCESSIBLE
+ * from _pywrapfst import COPY_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import CYCLIC
  * from _pywrapfst import DELETE_ARC_PROPERTIES
- * from _pywrapfst import DELETE_STATE_PROPERTIES
- * from _pywrapfst import EPSILONS             # <<<<<<<<<<<<<<
- * from _pywrapfst import ERROR
- * from _pywrapfst import EXPANDED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COPY_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2564, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_COPY_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2564, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45075,20 +45032,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2565
+ * from _pywrapfst import COACCESSIBLE
+ * from _pywrapfst import COPY_PROPERTIES
+ * from _pywrapfst import CYCLIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import DELETE_ARC_PROPERTIES
  * from _pywrapfst import DELETE_STATE_PROPERTIES
- * from _pywrapfst import EPSILONS
- * from _pywrapfst import ERROR             # <<<<<<<<<<<<<<
- * from _pywrapfst import EXPANDED
- * from _pywrapfst import EXTRINSIC_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ERROR};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_CYCLIC};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2565, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ERROR};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_CYCLIC};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2565, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45099,20 +45056,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2566
+ * from _pywrapfst import COPY_PROPERTIES
+ * from _pywrapfst import CYCLIC
+ * from _pywrapfst import DELETE_ARC_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import DELETE_STATE_PROPERTIES
  * from _pywrapfst import EPSILONS
- * from _pywrapfst import ERROR
- * from _pywrapfst import EXPANDED             # <<<<<<<<<<<<<<
- * from _pywrapfst import EXTRINSIC_PROPERTIES
- * from _pywrapfst import FST_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXPANDED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_ARC_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2566, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXPANDED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_ARC_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2566, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45123,20 +45080,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2567
+ * from _pywrapfst import CYCLIC
+ * from _pywrapfst import DELETE_ARC_PROPERTIES
+ * from _pywrapfst import DELETE_STATE_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import EPSILONS
  * from _pywrapfst import ERROR
- * from _pywrapfst import EXPANDED
- * from _pywrapfst import EXTRINSIC_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import FST_PROPERTIES
- * from _pywrapfst import FstProperties
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXTRINSIC_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_STATE_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2567, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXTRINSIC_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DELETE_STATE_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2567, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45147,20 +45104,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2568
+ * from _pywrapfst import DELETE_ARC_PROPERTIES
+ * from _pywrapfst import DELETE_STATE_PROPERTIES
+ * from _pywrapfst import EPSILONS             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ERROR
  * from _pywrapfst import EXPANDED
- * from _pywrapfst import EXTRINSIC_PROPERTIES
- * from _pywrapfst import FST_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import FstProperties
- * from _pywrapfst import INITIAL_ACYCLIC
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FST_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EPSILONS};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2568, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FST_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EPSILONS};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2568, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45171,20 +45128,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2569
+ * from _pywrapfst import DELETE_STATE_PROPERTIES
+ * from _pywrapfst import EPSILONS
+ * from _pywrapfst import ERROR             # <<<<<<<<<<<<<<
+ * from _pywrapfst import EXPANDED
  * from _pywrapfst import EXTRINSIC_PROPERTIES
- * from _pywrapfst import FST_PROPERTIES
- * from _pywrapfst import FstProperties             # <<<<<<<<<<<<<<
- * from _pywrapfst import INITIAL_ACYCLIC
- * from _pywrapfst import INITIAL_CYCLIC
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstProperties};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ERROR};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2569, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstProperties};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ERROR};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2569, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45195,20 +45152,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2570
+ * from _pywrapfst import EPSILONS
+ * from _pywrapfst import ERROR
+ * from _pywrapfst import EXPANDED             # <<<<<<<<<<<<<<
+ * from _pywrapfst import EXTRINSIC_PROPERTIES
  * from _pywrapfst import FST_PROPERTIES
- * from _pywrapfst import FstProperties
- * from _pywrapfst import INITIAL_ACYCLIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import INITIAL_CYCLIC
- * from _pywrapfst import INTRINSIC_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_ACYCLIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXPANDED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2570, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_ACYCLIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXPANDED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2570, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45219,20 +45176,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2571
+ * from _pywrapfst import ERROR
+ * from _pywrapfst import EXPANDED
+ * from _pywrapfst import EXTRINSIC_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import FST_PROPERTIES
  * from _pywrapfst import FstProperties
- * from _pywrapfst import INITIAL_ACYCLIC
- * from _pywrapfst import INITIAL_CYCLIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import INTRINSIC_PROPERTIES
- * from _pywrapfst import I_DETERMINISTIC
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_CYCLIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXTRINSIC_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2571, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_CYCLIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EXTRINSIC_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2571, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45243,20 +45200,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2572
+ * from _pywrapfst import EXPANDED
+ * from _pywrapfst import EXTRINSIC_PROPERTIES
+ * from _pywrapfst import FST_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import FstProperties
  * from _pywrapfst import INITIAL_ACYCLIC
- * from _pywrapfst import INITIAL_CYCLIC
- * from _pywrapfst import INTRINSIC_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import I_DETERMINISTIC
- * from _pywrapfst import I_EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INTRINSIC_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FST_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2572, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INTRINSIC_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FST_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2572, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45267,20 +45224,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2573
+ * from _pywrapfst import EXTRINSIC_PROPERTIES
+ * from _pywrapfst import FST_PROPERTIES
+ * from _pywrapfst import FstProperties             # <<<<<<<<<<<<<<
+ * from _pywrapfst import INITIAL_ACYCLIC
  * from _pywrapfst import INITIAL_CYCLIC
- * from _pywrapfst import INTRINSIC_PROPERTIES
- * from _pywrapfst import I_DETERMINISTIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import I_EPSILONS
- * from _pywrapfst import \
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_DETERMINISTIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstProperties};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2573, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_DETERMINISTIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FstProperties};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2573, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45291,20 +45248,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2574
+ * from _pywrapfst import FST_PROPERTIES
+ * from _pywrapfst import FstProperties
+ * from _pywrapfst import INITIAL_ACYCLIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import INITIAL_CYCLIC
  * from _pywrapfst import INTRINSIC_PROPERTIES
- * from _pywrapfst import I_DETERMINISTIC
- * from _pywrapfst import I_EPSILONS             # <<<<<<<<<<<<<<
- * from _pywrapfst import \
- *     I_LABEL_INVARIANT_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_ACYCLIC};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2574, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_ACYCLIC};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2574, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45315,20 +45272,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2575
+ * from _pywrapfst import FstProperties
+ * from _pywrapfst import INITIAL_ACYCLIC
+ * from _pywrapfst import INITIAL_CYCLIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import INTRINSIC_PROPERTIES
  * from _pywrapfst import I_DETERMINISTIC
- * from _pywrapfst import I_EPSILONS
- * from _pywrapfst import \             # <<<<<<<<<<<<<<
- *     I_LABEL_INVARIANT_PROPERTIES
- * from _pywrapfst import I_LABEL_SORTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_INVARIANT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_CYCLIC};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2575, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_INVARIANT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INITIAL_CYCLIC};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2575, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45338,21 +45295,45 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2577
- * from _pywrapfst import \
- *     I_LABEL_INVARIANT_PROPERTIES
- * from _pywrapfst import I_LABEL_SORTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import MUTABLE
- * from _pywrapfst import NEG_TRINARY_PROPERTIES
+  /* "_pynini.pyx":2576
+ * from _pywrapfst import INITIAL_ACYCLIC
+ * from _pywrapfst import INITIAL_CYCLIC
+ * from _pywrapfst import INTRINSIC_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import I_DETERMINISTIC
+ * from _pywrapfst import I_EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INTRINSIC_PROPERTIES};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2576, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_INTRINSIC_PROPERTIES};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2576, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2576, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2577
+ * from _pywrapfst import INITIAL_CYCLIC
+ * from _pywrapfst import INTRINSIC_PROPERTIES
+ * from _pywrapfst import I_DETERMINISTIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import I_EPSILONS
+ * from _pywrapfst import \
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_DETERMINISTIC};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2577, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_DETERMINISTIC};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2577, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45363,20 +45344,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2578
+ * from _pywrapfst import INTRINSIC_PROPERTIES
+ * from _pywrapfst import I_DETERMINISTIC
+ * from _pywrapfst import I_EPSILONS             # <<<<<<<<<<<<<<
+ * from _pywrapfst import \
  *     I_LABEL_INVARIANT_PROPERTIES
- * from _pywrapfst import I_LABEL_SORTED
- * from _pywrapfst import MUTABLE             # <<<<<<<<<<<<<<
- * from _pywrapfst import NEG_TRINARY_PROPERTIES
- * from _pywrapfst import NON_I_DETERMINISTIC
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MUTABLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_EPSILONS};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2578, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MUTABLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_EPSILONS};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2578, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45387,20 +45368,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2579
+ * from _pywrapfst import I_DETERMINISTIC
+ * from _pywrapfst import I_EPSILONS
+ * from _pywrapfst import \             # <<<<<<<<<<<<<<
+ *     I_LABEL_INVARIANT_PROPERTIES
  * from _pywrapfst import I_LABEL_SORTED
- * from _pywrapfst import MUTABLE
- * from _pywrapfst import NEG_TRINARY_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import NON_I_DETERMINISTIC
- * from _pywrapfst import NON_O_DETERMINISTIC
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NEG_TRINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_INVARIANT_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2579, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NEG_TRINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_INVARIANT_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2579, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45410,45 +45391,21 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2580
+  /* "_pynini.pyx":2581
+ * from _pywrapfst import \
+ *     I_LABEL_INVARIANT_PROPERTIES
+ * from _pywrapfst import I_LABEL_SORTED             # <<<<<<<<<<<<<<
  * from _pywrapfst import MUTABLE
  * from _pywrapfst import NEG_TRINARY_PROPERTIES
- * from _pywrapfst import NON_I_DETERMINISTIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import NON_O_DETERMINISTIC
- * from _pywrapfst import NOT_ACCEPTOR
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_I_DETERMINISTIC};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2580, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_I_DETERMINISTIC};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2580, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2580, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2581
- * from _pywrapfst import NEG_TRINARY_PROPERTIES
- * from _pywrapfst import NON_I_DETERMINISTIC
- * from _pywrapfst import NON_O_DETERMINISTIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import NOT_ACCEPTOR
- * from _pywrapfst import NOT_ACCESSIBLE
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_O_DETERMINISTIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_SORTED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2581, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_O_DETERMINISTIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_I_LABEL_SORTED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2581, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45459,20 +45416,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2582
+ *     I_LABEL_INVARIANT_PROPERTIES
+ * from _pywrapfst import I_LABEL_SORTED
+ * from _pywrapfst import MUTABLE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NEG_TRINARY_PROPERTIES
  * from _pywrapfst import NON_I_DETERMINISTIC
- * from _pywrapfst import NON_O_DETERMINISTIC
- * from _pywrapfst import NOT_ACCEPTOR             # <<<<<<<<<<<<<<
- * from _pywrapfst import NOT_ACCESSIBLE
- * from _pywrapfst import NOT_COACCESSIBLE
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCEPTOR};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MUTABLE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2582, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCEPTOR};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_MUTABLE};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2582, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45483,20 +45440,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2583
+ * from _pywrapfst import I_LABEL_SORTED
+ * from _pywrapfst import MUTABLE
+ * from _pywrapfst import NEG_TRINARY_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NON_I_DETERMINISTIC
  * from _pywrapfst import NON_O_DETERMINISTIC
- * from _pywrapfst import NOT_ACCEPTOR
- * from _pywrapfst import NOT_ACCESSIBLE             # <<<<<<<<<<<<<<
- * from _pywrapfst import NOT_COACCESSIBLE
- * from _pywrapfst import NOT_I_LABEL_SORTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCESSIBLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NEG_TRINARY_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2583, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCESSIBLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NEG_TRINARY_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2583, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45507,20 +45464,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2584
+ * from _pywrapfst import MUTABLE
+ * from _pywrapfst import NEG_TRINARY_PROPERTIES
+ * from _pywrapfst import NON_I_DETERMINISTIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NON_O_DETERMINISTIC
  * from _pywrapfst import NOT_ACCEPTOR
- * from _pywrapfst import NOT_ACCESSIBLE
- * from _pywrapfst import NOT_COACCESSIBLE             # <<<<<<<<<<<<<<
- * from _pywrapfst import NOT_I_LABEL_SORTED
- * from _pywrapfst import NOT_O_LABEL_SORTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_COACCESSIBLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_I_DETERMINISTIC};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2584, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_COACCESSIBLE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_I_DETERMINISTIC};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2584, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45531,20 +45488,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2585
+ * from _pywrapfst import NEG_TRINARY_PROPERTIES
+ * from _pywrapfst import NON_I_DETERMINISTIC
+ * from _pywrapfst import NON_O_DETERMINISTIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NOT_ACCEPTOR
  * from _pywrapfst import NOT_ACCESSIBLE
- * from _pywrapfst import NOT_COACCESSIBLE
- * from _pywrapfst import NOT_I_LABEL_SORTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import NOT_O_LABEL_SORTED
- * from _pywrapfst import NOT_STRING
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_I_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_O_DETERMINISTIC};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2585, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_I_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NON_O_DETERMINISTIC};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2585, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45555,20 +45512,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2586
+ * from _pywrapfst import NON_I_DETERMINISTIC
+ * from _pywrapfst import NON_O_DETERMINISTIC
+ * from _pywrapfst import NOT_ACCEPTOR             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NOT_ACCESSIBLE
  * from _pywrapfst import NOT_COACCESSIBLE
- * from _pywrapfst import NOT_I_LABEL_SORTED
- * from _pywrapfst import NOT_O_LABEL_SORTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import NOT_STRING
- * from _pywrapfst import NOT_TOP_SORTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_O_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCEPTOR};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2586, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_O_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCEPTOR};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2586, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45579,20 +45536,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2587
+ * from _pywrapfst import NON_O_DETERMINISTIC
+ * from _pywrapfst import NOT_ACCEPTOR
+ * from _pywrapfst import NOT_ACCESSIBLE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NOT_COACCESSIBLE
  * from _pywrapfst import NOT_I_LABEL_SORTED
- * from _pywrapfst import NOT_O_LABEL_SORTED
- * from _pywrapfst import NOT_STRING             # <<<<<<<<<<<<<<
- * from _pywrapfst import NOT_TOP_SORTED
- * from _pywrapfst import NO_EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_STRING};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCESSIBLE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2587, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_STRING};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_ACCESSIBLE};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2587, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45603,20 +45560,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2588
+ * from _pywrapfst import NOT_ACCEPTOR
+ * from _pywrapfst import NOT_ACCESSIBLE
+ * from _pywrapfst import NOT_COACCESSIBLE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NOT_I_LABEL_SORTED
  * from _pywrapfst import NOT_O_LABEL_SORTED
- * from _pywrapfst import NOT_STRING
- * from _pywrapfst import NOT_TOP_SORTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import NO_EPSILONS
- * from _pywrapfst import NO_I_EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_TOP_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_COACCESSIBLE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2588, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_TOP_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_COACCESSIBLE};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2588, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45627,20 +45584,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2589
+ * from _pywrapfst import NOT_ACCESSIBLE
+ * from _pywrapfst import NOT_COACCESSIBLE
+ * from _pywrapfst import NOT_I_LABEL_SORTED             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NOT_O_LABEL_SORTED
  * from _pywrapfst import NOT_STRING
- * from _pywrapfst import NOT_TOP_SORTED
- * from _pywrapfst import NO_EPSILONS             # <<<<<<<<<<<<<<
- * from _pywrapfst import NO_I_EPSILONS
- * from _pywrapfst import NO_O_EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_I_LABEL_SORTED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2589, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_I_LABEL_SORTED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2589, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45651,20 +45608,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2590
+ * from _pywrapfst import NOT_COACCESSIBLE
+ * from _pywrapfst import NOT_I_LABEL_SORTED
+ * from _pywrapfst import NOT_O_LABEL_SORTED             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NOT_STRING
  * from _pywrapfst import NOT_TOP_SORTED
- * from _pywrapfst import NO_EPSILONS
- * from _pywrapfst import NO_I_EPSILONS             # <<<<<<<<<<<<<<
- * from _pywrapfst import NO_O_EPSILONS
- * from _pywrapfst import NULL_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_I_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_O_LABEL_SORTED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2590, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_I_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_O_LABEL_SORTED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2590, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45675,20 +45632,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2591
+ * from _pywrapfst import NOT_I_LABEL_SORTED
+ * from _pywrapfst import NOT_O_LABEL_SORTED
+ * from _pywrapfst import NOT_STRING             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NOT_TOP_SORTED
  * from _pywrapfst import NO_EPSILONS
- * from _pywrapfst import NO_I_EPSILONS
- * from _pywrapfst import NO_O_EPSILONS             # <<<<<<<<<<<<<<
- * from _pywrapfst import NULL_PROPERTIES
- * from _pywrapfst import O_DETERMINISTIC
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_O_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_STRING};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2591, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_O_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_STRING};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2591, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45699,20 +45656,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2592
+ * from _pywrapfst import NOT_O_LABEL_SORTED
+ * from _pywrapfst import NOT_STRING
+ * from _pywrapfst import NOT_TOP_SORTED             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NO_EPSILONS
  * from _pywrapfst import NO_I_EPSILONS
- * from _pywrapfst import NO_O_EPSILONS
- * from _pywrapfst import NULL_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import O_DETERMINISTIC
- * from _pywrapfst import O_EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NULL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_TOP_SORTED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2592, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NULL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NOT_TOP_SORTED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2592, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45723,20 +45680,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2593
+ * from _pywrapfst import NOT_STRING
+ * from _pywrapfst import NOT_TOP_SORTED
+ * from _pywrapfst import NO_EPSILONS             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NO_I_EPSILONS
  * from _pywrapfst import NO_O_EPSILONS
- * from _pywrapfst import NULL_PROPERTIES
- * from _pywrapfst import O_DETERMINISTIC             # <<<<<<<<<<<<<<
- * from _pywrapfst import O_EPSILONS
- * from _pywrapfst import \
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_DETERMINISTIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_EPSILONS};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2593, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_DETERMINISTIC};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_EPSILONS};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2593, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45747,20 +45704,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2594
+ * from _pywrapfst import NOT_TOP_SORTED
+ * from _pywrapfst import NO_EPSILONS
+ * from _pywrapfst import NO_I_EPSILONS             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NO_O_EPSILONS
  * from _pywrapfst import NULL_PROPERTIES
- * from _pywrapfst import O_DETERMINISTIC
- * from _pywrapfst import O_EPSILONS             # <<<<<<<<<<<<<<
- * from _pywrapfst import \
- *     O_LABEL_INVARIANT_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_I_EPSILONS};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2594, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_EPSILONS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_I_EPSILONS};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2594, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45771,20 +45728,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2595
+ * from _pywrapfst import NO_EPSILONS
+ * from _pywrapfst import NO_I_EPSILONS
+ * from _pywrapfst import NO_O_EPSILONS             # <<<<<<<<<<<<<<
+ * from _pywrapfst import NULL_PROPERTIES
  * from _pywrapfst import O_DETERMINISTIC
- * from _pywrapfst import O_EPSILONS
- * from _pywrapfst import \             # <<<<<<<<<<<<<<
- *     O_LABEL_INVARIANT_PROPERTIES
- * from _pywrapfst import O_LABEL_SORTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_INVARIANT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_O_EPSILONS};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2595, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_INVARIANT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NO_O_EPSILONS};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2595, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45794,21 +45751,45 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2597
- * from _pywrapfst import \
- *     O_LABEL_INVARIANT_PROPERTIES
- * from _pywrapfst import O_LABEL_SORTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import POS_TRINARY_PROPERTIES
- * from _pywrapfst import RM_SUPERFINAL_PROPERTIES
+  /* "_pynini.pyx":2596
+ * from _pywrapfst import NO_I_EPSILONS
+ * from _pywrapfst import NO_O_EPSILONS
+ * from _pywrapfst import NULL_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import O_DETERMINISTIC
+ * from _pywrapfst import O_EPSILONS
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NULL_PROPERTIES};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2596, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_NULL_PROPERTIES};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2596, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2596, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2597
+ * from _pywrapfst import NO_O_EPSILONS
+ * from _pywrapfst import NULL_PROPERTIES
+ * from _pywrapfst import O_DETERMINISTIC             # <<<<<<<<<<<<<<
+ * from _pywrapfst import O_EPSILONS
+ * from _pywrapfst import \
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_DETERMINISTIC};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2597, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_DETERMINISTIC};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2597, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45819,20 +45800,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2598
+ * from _pywrapfst import NULL_PROPERTIES
+ * from _pywrapfst import O_DETERMINISTIC
+ * from _pywrapfst import O_EPSILONS             # <<<<<<<<<<<<<<
+ * from _pywrapfst import \
  *     O_LABEL_INVARIANT_PROPERTIES
- * from _pywrapfst import O_LABEL_SORTED
- * from _pywrapfst import POS_TRINARY_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import RM_SUPERFINAL_PROPERTIES
- * from _pywrapfst import SET_ARC_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_POS_TRINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_EPSILONS};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2598, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_POS_TRINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_EPSILONS};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2598, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45843,20 +45824,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2599
+ * from _pywrapfst import O_DETERMINISTIC
+ * from _pywrapfst import O_EPSILONS
+ * from _pywrapfst import \             # <<<<<<<<<<<<<<
+ *     O_LABEL_INVARIANT_PROPERTIES
  * from _pywrapfst import O_LABEL_SORTED
- * from _pywrapfst import POS_TRINARY_PROPERTIES
- * from _pywrapfst import RM_SUPERFINAL_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import SET_ARC_PROPERTIES
- * from _pywrapfst import SET_FINAL_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RM_SUPERFINAL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_INVARIANT_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2599, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RM_SUPERFINAL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_INVARIANT_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2599, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45866,45 +45847,21 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2600
+  /* "_pynini.pyx":2601
+ * from _pywrapfst import \
+ *     O_LABEL_INVARIANT_PROPERTIES
+ * from _pywrapfst import O_LABEL_SORTED             # <<<<<<<<<<<<<<
  * from _pywrapfst import POS_TRINARY_PROPERTIES
  * from _pywrapfst import RM_SUPERFINAL_PROPERTIES
- * from _pywrapfst import SET_ARC_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import SET_FINAL_PROPERTIES
- * from _pywrapfst import SET_START_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_ARC_PROPERTIES};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2600, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_ARC_PROPERTIES};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2600, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2600, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2601
- * from _pywrapfst import RM_SUPERFINAL_PROPERTIES
- * from _pywrapfst import SET_ARC_PROPERTIES
- * from _pywrapfst import SET_FINAL_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import SET_START_PROPERTIES
- * from _pywrapfst import STATE_SORT_PROPERTIES
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_FINAL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_SORTED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2601, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_FINAL_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_O_LABEL_SORTED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2601, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45915,20 +45872,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2602
+ *     O_LABEL_INVARIANT_PROPERTIES
+ * from _pywrapfst import O_LABEL_SORTED
+ * from _pywrapfst import POS_TRINARY_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import RM_SUPERFINAL_PROPERTIES
  * from _pywrapfst import SET_ARC_PROPERTIES
- * from _pywrapfst import SET_FINAL_PROPERTIES
- * from _pywrapfst import SET_START_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import STATE_SORT_PROPERTIES
- * from _pywrapfst import STRING
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_START_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_POS_TRINARY_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2602, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_START_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_POS_TRINARY_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2602, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45939,20 +45896,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2603
+ * from _pywrapfst import O_LABEL_SORTED
+ * from _pywrapfst import POS_TRINARY_PROPERTIES
+ * from _pywrapfst import RM_SUPERFINAL_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import SET_ARC_PROPERTIES
  * from _pywrapfst import SET_FINAL_PROPERTIES
- * from _pywrapfst import SET_START_PROPERTIES
- * from _pywrapfst import STATE_SORT_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import STRING
- * from _pywrapfst import TOP_SORTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STATE_SORT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RM_SUPERFINAL_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2603, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STATE_SORT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RM_SUPERFINAL_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2603, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45963,20 +45920,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2604
+ * from _pywrapfst import POS_TRINARY_PROPERTIES
+ * from _pywrapfst import RM_SUPERFINAL_PROPERTIES
+ * from _pywrapfst import SET_ARC_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import SET_FINAL_PROPERTIES
  * from _pywrapfst import SET_START_PROPERTIES
- * from _pywrapfst import STATE_SORT_PROPERTIES
- * from _pywrapfst import STRING             # <<<<<<<<<<<<<<
- * from _pywrapfst import TOP_SORTED
- * from _pywrapfst import TRINARY_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STRING};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_ARC_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2604, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STRING};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_ARC_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2604, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -45987,20 +45944,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2605
+ * from _pywrapfst import RM_SUPERFINAL_PROPERTIES
+ * from _pywrapfst import SET_ARC_PROPERTIES
+ * from _pywrapfst import SET_FINAL_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import SET_START_PROPERTIES
  * from _pywrapfst import STATE_SORT_PROPERTIES
- * from _pywrapfst import STRING
- * from _pywrapfst import TOP_SORTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import TRINARY_PROPERTIES
- * from _pywrapfst import UNWEIGHTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TOP_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_FINAL_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2605, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TOP_SORTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_FINAL_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2605, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46011,20 +45968,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2606
+ * from _pywrapfst import SET_ARC_PROPERTIES
+ * from _pywrapfst import SET_FINAL_PROPERTIES
+ * from _pywrapfst import SET_START_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import STATE_SORT_PROPERTIES
  * from _pywrapfst import STRING
- * from _pywrapfst import TOP_SORTED
- * from _pywrapfst import TRINARY_PROPERTIES             # <<<<<<<<<<<<<<
- * from _pywrapfst import UNWEIGHTED
- * from _pywrapfst import UNWEIGHTED_CYCLES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TRINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_START_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2606, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TRINARY_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SET_START_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2606, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46035,20 +45992,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2607
+ * from _pywrapfst import SET_FINAL_PROPERTIES
+ * from _pywrapfst import SET_START_PROPERTIES
+ * from _pywrapfst import STATE_SORT_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import STRING
  * from _pywrapfst import TOP_SORTED
- * from _pywrapfst import TRINARY_PROPERTIES
- * from _pywrapfst import UNWEIGHTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import UNWEIGHTED_CYCLES
- * from _pywrapfst import WEIGHTED
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STATE_SORT_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2607, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STATE_SORT_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2607, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46059,20 +46016,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2608
+ * from _pywrapfst import SET_START_PROPERTIES
+ * from _pywrapfst import STATE_SORT_PROPERTIES
+ * from _pywrapfst import STRING             # <<<<<<<<<<<<<<
+ * from _pywrapfst import TOP_SORTED
  * from _pywrapfst import TRINARY_PROPERTIES
- * from _pywrapfst import UNWEIGHTED
- * from _pywrapfst import UNWEIGHTED_CYCLES             # <<<<<<<<<<<<<<
- * from _pywrapfst import WEIGHTED
- * from _pywrapfst import WEIGHTED_CYCLES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED_CYCLES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STRING};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2608, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED_CYCLES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_STRING};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2608, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46083,20 +46040,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2609
+ * from _pywrapfst import STATE_SORT_PROPERTIES
+ * from _pywrapfst import STRING
+ * from _pywrapfst import TOP_SORTED             # <<<<<<<<<<<<<<
+ * from _pywrapfst import TRINARY_PROPERTIES
  * from _pywrapfst import UNWEIGHTED
- * from _pywrapfst import UNWEIGHTED_CYCLES
- * from _pywrapfst import WEIGHTED             # <<<<<<<<<<<<<<
- * from _pywrapfst import WEIGHTED_CYCLES
- * from _pywrapfst import \
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TOP_SORTED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2609, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TOP_SORTED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2609, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46107,20 +46064,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2610
+ * from _pywrapfst import STRING
+ * from _pywrapfst import TOP_SORTED
+ * from _pywrapfst import TRINARY_PROPERTIES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import UNWEIGHTED
  * from _pywrapfst import UNWEIGHTED_CYCLES
- * from _pywrapfst import WEIGHTED
- * from _pywrapfst import WEIGHTED_CYCLES             # <<<<<<<<<<<<<<
- * from _pywrapfst import \
- *     WEIGHT_INVARIANT_PROPERTIES
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED_CYCLES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TRINARY_PROPERTIES};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2610, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED_CYCLES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_TRINARY_PROPERTIES};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2610, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46131,20 +46088,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2611
+ * from _pywrapfst import TOP_SORTED
+ * from _pywrapfst import TRINARY_PROPERTIES
+ * from _pywrapfst import UNWEIGHTED             # <<<<<<<<<<<<<<
+ * from _pywrapfst import UNWEIGHTED_CYCLES
  * from _pywrapfst import WEIGHTED
- * from _pywrapfst import WEIGHTED_CYCLES
- * from _pywrapfst import \             # <<<<<<<<<<<<<<
- *     WEIGHT_INVARIANT_PROPERTIES
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHT_INVARIANT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2611, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHT_INVARIANT_PROPERTIES};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2611, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46154,7 +46111,103 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2618
+  /* "_pynini.pyx":2612
+ * from _pywrapfst import TRINARY_PROPERTIES
+ * from _pywrapfst import UNWEIGHTED
+ * from _pywrapfst import UNWEIGHTED_CYCLES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import WEIGHTED
+ * from _pywrapfst import WEIGHTED_CYCLES
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED_CYCLES};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2612, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_UNWEIGHTED_CYCLES};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2612, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2612, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2613
+ * from _pywrapfst import UNWEIGHTED
+ * from _pywrapfst import UNWEIGHTED_CYCLES
+ * from _pywrapfst import WEIGHTED             # <<<<<<<<<<<<<<
+ * from _pywrapfst import WEIGHTED_CYCLES
+ * from _pywrapfst import \
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2613, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2613, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2613, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2614
+ * from _pywrapfst import UNWEIGHTED_CYCLES
+ * from _pywrapfst import WEIGHTED
+ * from _pywrapfst import WEIGHTED_CYCLES             # <<<<<<<<<<<<<<
+ * from _pywrapfst import \
+ *     WEIGHT_INVARIANT_PROPERTIES
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED_CYCLES};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2614, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHTED_CYCLES};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2614, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2614, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2615
+ * from _pywrapfst import WEIGHTED
+ * from _pywrapfst import WEIGHTED_CYCLES
+ * from _pywrapfst import \             # <<<<<<<<<<<<<<
+ *     WEIGHT_INVARIANT_PROPERTIES
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHT_INVARIANT_PROPERTIES};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2615, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WEIGHT_INVARIANT_PROPERTIES};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2615, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2615, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2622
  * 
  * 
  * from _pywrapfst import ARC_FLAGS             # <<<<<<<<<<<<<<
@@ -46163,108 +46216,12 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_FLAGS};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2618, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_FLAGS};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2618, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2618, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2619
- * 
- * from _pywrapfst import ARC_FLAGS
- * from _pywrapfst import ARC_I_LABEL_VALUE             # <<<<<<<<<<<<<<
- * from _pywrapfst import ARC_NEXT_STATE_VALUE
- * from _pywrapfst import ARC_NO_CACHE
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_I_LABEL_VALUE};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2619, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_I_LABEL_VALUE};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2619, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2619, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2620
- * from _pywrapfst import ARC_FLAGS
- * from _pywrapfst import ARC_I_LABEL_VALUE
- * from _pywrapfst import ARC_NEXT_STATE_VALUE             # <<<<<<<<<<<<<<
- * from _pywrapfst import ARC_NO_CACHE
- * from _pywrapfst import ARC_O_LABEL_VALUE
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NEXT_STATE_VALUE};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2620, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NEXT_STATE_VALUE};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2620, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2620, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2621
- * from _pywrapfst import ARC_I_LABEL_VALUE
- * from _pywrapfst import ARC_NEXT_STATE_VALUE
- * from _pywrapfst import ARC_NO_CACHE             # <<<<<<<<<<<<<<
- * from _pywrapfst import ARC_O_LABEL_VALUE
- * from _pywrapfst import ARC_VALUE_FLAGS
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NO_CACHE};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2621, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NO_CACHE};
-    __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2621, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2621, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2622
- * from _pywrapfst import ARC_NEXT_STATE_VALUE
- * from _pywrapfst import ARC_NO_CACHE
- * from _pywrapfst import ARC_O_LABEL_VALUE             # <<<<<<<<<<<<<<
- * from _pywrapfst import ARC_VALUE_FLAGS
- * from _pywrapfst import ARC_WEIGHT_VALUE
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_O_LABEL_VALUE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2622, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_O_LABEL_VALUE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_FLAGS};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2622, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46275,20 +46232,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2623
- * from _pywrapfst import ARC_NO_CACHE
- * from _pywrapfst import ARC_O_LABEL_VALUE
- * from _pywrapfst import ARC_VALUE_FLAGS             # <<<<<<<<<<<<<<
- * from _pywrapfst import ARC_WEIGHT_VALUE
  * 
+ * from _pywrapfst import ARC_FLAGS
+ * from _pywrapfst import ARC_I_LABEL_VALUE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ARC_NEXT_STATE_VALUE
+ * from _pywrapfst import ARC_NO_CACHE
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_VALUE_FLAGS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_I_LABEL_VALUE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2623, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_VALUE_FLAGS};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_I_LABEL_VALUE};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2623, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46299,20 +46256,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2624
+ * from _pywrapfst import ARC_FLAGS
+ * from _pywrapfst import ARC_I_LABEL_VALUE
+ * from _pywrapfst import ARC_NEXT_STATE_VALUE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ARC_NO_CACHE
  * from _pywrapfst import ARC_O_LABEL_VALUE
- * from _pywrapfst import ARC_VALUE_FLAGS
- * from _pywrapfst import ARC_WEIGHT_VALUE             # <<<<<<<<<<<<<<
- * 
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_WEIGHT_VALUE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NEXT_STATE_VALUE};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2624, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_WEIGHT_VALUE};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NEXT_STATE_VALUE};
     __pyx_t_3 = 0; {
       __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2624, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
@@ -46322,7 +46279,103 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2630
+  /* "_pynini.pyx":2625
+ * from _pywrapfst import ARC_I_LABEL_VALUE
+ * from _pywrapfst import ARC_NEXT_STATE_VALUE
+ * from _pywrapfst import ARC_NO_CACHE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ARC_O_LABEL_VALUE
+ * from _pywrapfst import ARC_VALUE_FLAGS
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NO_CACHE};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2625, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_NO_CACHE};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2625, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2625, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2626
+ * from _pywrapfst import ARC_NEXT_STATE_VALUE
+ * from _pywrapfst import ARC_NO_CACHE
+ * from _pywrapfst import ARC_O_LABEL_VALUE             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ARC_VALUE_FLAGS
+ * from _pywrapfst import ARC_WEIGHT_VALUE
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_O_LABEL_VALUE};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2626, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_O_LABEL_VALUE};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2626, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2626, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2627
+ * from _pywrapfst import ARC_NO_CACHE
+ * from _pywrapfst import ARC_O_LABEL_VALUE
+ * from _pywrapfst import ARC_VALUE_FLAGS             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ARC_WEIGHT_VALUE
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_VALUE_FLAGS};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2627, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_VALUE_FLAGS};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2627, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2627, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2628
+ * from _pywrapfst import ARC_O_LABEL_VALUE
+ * from _pywrapfst import ARC_VALUE_FLAGS
+ * from _pywrapfst import ARC_WEIGHT_VALUE             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_WEIGHT_VALUE};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2628, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ARC_WEIGHT_VALUE};
+    __pyx_t_3 = 0; {
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2628, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2628, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2634
  * 
  * 
  * from _pywrapfst import ENCODE_FLAGS             # <<<<<<<<<<<<<<
@@ -46331,22 +46384,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ENCODE_FLAGS};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2630, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2634, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ENCODE_FLAGS};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2630, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2634, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2630, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2634, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2631
+  /* "_pynini.pyx":2635
  * 
  * from _pywrapfst import ENCODE_FLAGS
  * from _pywrapfst import ENCODE_LABELS             # <<<<<<<<<<<<<<
@@ -46355,22 +46408,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ENCODE_LABELS};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2631, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2635, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ENCODE_LABELS};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2631, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2635, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2631, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2635, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2632
+  /* "_pynini.pyx":2636
  * from _pywrapfst import ENCODE_FLAGS
  * from _pywrapfst import ENCODE_LABELS
  * from _pywrapfst import ENCODE_WEIGHTS             # <<<<<<<<<<<<<<
@@ -46379,37 +46432,37 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ENCODE_WEIGHTS};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2632, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2636, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ENCODE_WEIGHTS};
     __pyx_t_3 = 0; {
-      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2632, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2636, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2632, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_6) < (0)) __PYX_ERR(0, 2636, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2641
+  /* "_pynini.pyx":2645
  * 
  * 
  * def _copy_patch(fnc):             # <<<<<<<<<<<<<<
  *   @functools.wraps(fnc)
  *   def patch(arg1, *args, **kwargs):
 */
-  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_55_copy_patch, 0, __pyx_mstate_global->__pyx_n_u_copy_patch, NULL, __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[97])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2641, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_7_pynini_55_copy_patch, 0, __pyx_mstate_global->__pyx_n_u_copy_patch, NULL, __pyx_mstate_global->__pyx_n_u_pynini, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[97])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2645, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_copy_patch, __pyx_t_5) < (0)) __PYX_ERR(0, 2641, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_copy_patch, __pyx_t_5) < (0)) __PYX_ERR(0, 2645, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2650
+  /* "_pynini.pyx":2654
  * 
  * 
  * arcsort = _copy_patch(Fst.arcsort)             # <<<<<<<<<<<<<<
@@ -46417,9 +46470,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * connect = _copy_patch(Fst.connect)
 */
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2650, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2654, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_arcsort); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2650, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_arcsort); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2654, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __pyx_t_8 = 1;
   {
@@ -46428,13 +46481,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2650, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2654, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_arcsort, __pyx_t_5) < (0)) __PYX_ERR(0, 2650, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_arcsort, __pyx_t_5) < (0)) __PYX_ERR(0, 2654, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2651
+  /* "_pynini.pyx":2655
  * 
  * arcsort = _copy_patch(Fst.arcsort)
  * closure = _copy_patch(Fst.closure)             # <<<<<<<<<<<<<<
@@ -46442,9 +46495,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * decode = _copy_patch(Fst.decode)
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2651, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2655, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_closure); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2651, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_closure); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2655, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_8 = 1;
   {
@@ -46453,13 +46506,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2651, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2655, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_closure, __pyx_t_5) < (0)) __PYX_ERR(0, 2651, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_closure, __pyx_t_5) < (0)) __PYX_ERR(0, 2655, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2652
+  /* "_pynini.pyx":2656
  * arcsort = _copy_patch(Fst.arcsort)
  * closure = _copy_patch(Fst.closure)
  * connect = _copy_patch(Fst.connect)             # <<<<<<<<<<<<<<
@@ -46467,9 +46520,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * encode = _copy_patch(Fst.encode)
 */
   __pyx_t_7 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2652, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2656, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_connect); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2652, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_connect); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2656, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_t_8 = 1;
   {
@@ -46478,13 +46531,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2652, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2656, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_connect, __pyx_t_5) < (0)) __PYX_ERR(0, 2652, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_connect, __pyx_t_5) < (0)) __PYX_ERR(0, 2656, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2653
+  /* "_pynini.pyx":2657
  * closure = _copy_patch(Fst.closure)
  * connect = _copy_patch(Fst.connect)
  * decode = _copy_patch(Fst.decode)             # <<<<<<<<<<<<<<
@@ -46492,9 +46545,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * invert = _copy_patch(Fst.invert)
 */
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2653, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2657, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_decode); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2653, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_decode); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2657, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __pyx_t_8 = 1;
   {
@@ -46503,13 +46556,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2653, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2657, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_decode, __pyx_t_5) < (0)) __PYX_ERR(0, 2653, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_decode, __pyx_t_5) < (0)) __PYX_ERR(0, 2657, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2654
+  /* "_pynini.pyx":2658
  * connect = _copy_patch(Fst.connect)
  * decode = _copy_patch(Fst.decode)
  * encode = _copy_patch(Fst.encode)             # <<<<<<<<<<<<<<
@@ -46517,9 +46570,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * minimize = _copy_patch(Fst.minimize)
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2654, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2658, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_encode); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2654, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_encode); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2658, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_8 = 1;
   {
@@ -46528,13 +46581,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2654, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2658, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_encode, __pyx_t_5) < (0)) __PYX_ERR(0, 2654, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_encode, __pyx_t_5) < (0)) __PYX_ERR(0, 2658, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2655
+  /* "_pynini.pyx":2659
  * decode = _copy_patch(Fst.decode)
  * encode = _copy_patch(Fst.encode)
  * invert = _copy_patch(Fst.invert)             # <<<<<<<<<<<<<<
@@ -46542,9 +46595,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * optimize = _copy_patch(Fst.optimize)
 */
   __pyx_t_7 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2655, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2659, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_invert); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2655, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_invert); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2659, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_t_8 = 1;
   {
@@ -46553,13 +46606,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2655, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2659, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_invert, __pyx_t_5) < (0)) __PYX_ERR(0, 2655, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_invert, __pyx_t_5) < (0)) __PYX_ERR(0, 2659, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2656
+  /* "_pynini.pyx":2660
  * encode = _copy_patch(Fst.encode)
  * invert = _copy_patch(Fst.invert)
  * minimize = _copy_patch(Fst.minimize)             # <<<<<<<<<<<<<<
@@ -46567,9 +46620,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * project = _copy_patch(Fst.project)
 */
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2656, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2660, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_minimize); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2656, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_minimize); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2660, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __pyx_t_8 = 1;
   {
@@ -46578,13 +46631,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2656, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2660, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_minimize, __pyx_t_5) < (0)) __PYX_ERR(0, 2656, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_minimize, __pyx_t_5) < (0)) __PYX_ERR(0, 2660, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2657
+  /* "_pynini.pyx":2661
  * invert = _copy_patch(Fst.invert)
  * minimize = _copy_patch(Fst.minimize)
  * optimize = _copy_patch(Fst.optimize)             # <<<<<<<<<<<<<<
@@ -46592,9 +46645,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * relabel_pairs = _copy_patch(Fst.relabel_pairs)
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2657, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2661, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_optimize); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2657, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_optimize); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2661, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_8 = 1;
   {
@@ -46603,13 +46656,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2657, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2661, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_optimize, __pyx_t_5) < (0)) __PYX_ERR(0, 2657, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_optimize, __pyx_t_5) < (0)) __PYX_ERR(0, 2661, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2658
+  /* "_pynini.pyx":2662
  * minimize = _copy_patch(Fst.minimize)
  * optimize = _copy_patch(Fst.optimize)
  * project = _copy_patch(Fst.project)             # <<<<<<<<<<<<<<
@@ -46617,9 +46670,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * relabel_tables = _copy_patch(Fst.relabel_tables)
 */
   __pyx_t_7 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2658, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2662, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_project); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2658, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_project); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2662, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_t_8 = 1;
   {
@@ -46628,13 +46681,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2658, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2662, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_project, __pyx_t_5) < (0)) __PYX_ERR(0, 2658, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_project, __pyx_t_5) < (0)) __PYX_ERR(0, 2662, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2659
+  /* "_pynini.pyx":2663
  * optimize = _copy_patch(Fst.optimize)
  * project = _copy_patch(Fst.project)
  * relabel_pairs = _copy_patch(Fst.relabel_pairs)             # <<<<<<<<<<<<<<
@@ -46642,9 +46695,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * reweight = _copy_patch(Fst.reweight)
 */
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2659, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2663, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_relabel_pairs); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2659, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_relabel_pairs); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2663, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __pyx_t_8 = 1;
   {
@@ -46653,13 +46706,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2659, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2663, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_relabel_pairs, __pyx_t_5) < (0)) __PYX_ERR(0, 2659, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_relabel_pairs, __pyx_t_5) < (0)) __PYX_ERR(0, 2663, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2660
+  /* "_pynini.pyx":2664
  * project = _copy_patch(Fst.project)
  * relabel_pairs = _copy_patch(Fst.relabel_pairs)
  * relabel_tables = _copy_patch(Fst.relabel_tables)             # <<<<<<<<<<<<<<
@@ -46667,9 +46720,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * rmepsilon = _copy_patch(Fst.rmepsilon)
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2660, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2664, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_relabel_tables); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2660, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_relabel_tables); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2664, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_8 = 1;
   {
@@ -46678,13 +46731,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2660, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2664, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_relabel_tables, __pyx_t_5) < (0)) __PYX_ERR(0, 2660, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_relabel_tables, __pyx_t_5) < (0)) __PYX_ERR(0, 2664, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2661
+  /* "_pynini.pyx":2665
  * relabel_pairs = _copy_patch(Fst.relabel_pairs)
  * relabel_tables = _copy_patch(Fst.relabel_tables)
  * reweight = _copy_patch(Fst.reweight)             # <<<<<<<<<<<<<<
@@ -46692,9 +46745,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * topsort = _copy_patch(Fst.topsort)
 */
   __pyx_t_7 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2661, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2665, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_reweight); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2661, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_reweight); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2665, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_t_8 = 1;
   {
@@ -46703,13 +46756,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2661, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2665, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_reweight, __pyx_t_5) < (0)) __PYX_ERR(0, 2661, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_reweight, __pyx_t_5) < (0)) __PYX_ERR(0, 2665, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2662
+  /* "_pynini.pyx":2666
  * relabel_tables = _copy_patch(Fst.relabel_tables)
  * reweight = _copy_patch(Fst.reweight)
  * rmepsilon = _copy_patch(Fst.rmepsilon)             # <<<<<<<<<<<<<<
@@ -46717,9 +46770,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * 
 */
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2662, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 2666, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_rmepsilon); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2662, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_rmepsilon); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2666, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __pyx_t_8 = 1;
   {
@@ -46728,13 +46781,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2662, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2666, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_rmepsilon, __pyx_t_5) < (0)) __PYX_ERR(0, 2662, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_rmepsilon, __pyx_t_5) < (0)) __PYX_ERR(0, 2666, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2663
+  /* "_pynini.pyx":2667
  * reweight = _copy_patch(Fst.reweight)
  * rmepsilon = _copy_patch(Fst.rmepsilon)
  * topsort = _copy_patch(Fst.topsort)             # <<<<<<<<<<<<<<
@@ -46742,9 +46795,9 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
  * 
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2663, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_copy_patch); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2667, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_topsort); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2663, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(((PyObject *)__pyx_mstate_global->__pyx_ptype_7_pynini_Fst), __pyx_mstate_global->__pyx_n_u_topsort); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 2667, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_8 = 1;
   {
@@ -46753,13 +46806,13 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2663, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 2667, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_topsort, __pyx_t_5) < (0)) __PYX_ERR(0, 2663, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_topsort, __pyx_t_5) < (0)) __PYX_ERR(0, 2667, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2669
+  /* "_pynini.pyx":2673
  * 
  * 
  * from _pywrapfst import compact_symbol_table             # <<<<<<<<<<<<<<
@@ -46768,22 +46821,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_compact_symbol_table};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2669, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2673, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_compact_symbol_table};
     __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2669, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2673, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2669, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2673, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2670
+  /* "_pynini.pyx":2674
  * 
  * from _pywrapfst import compact_symbol_table
  * from _pywrapfst import merge_symbol_table             # <<<<<<<<<<<<<<
@@ -46792,22 +46845,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_merge_symbol_table};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2670, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2674, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_merge_symbol_table};
     __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2670, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2674, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2670, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2674, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2676
+  /* "_pynini.pyx":2680
  * 
  * 
  * from _pywrapfst import divide             # <<<<<<<<<<<<<<
@@ -46816,22 +46869,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_divide};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2676, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2680, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_divide};
     __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2676, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2680, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2676, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2680, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2677
+  /* "_pynini.pyx":2681
  * 
  * from _pywrapfst import divide
  * from _pywrapfst import power             # <<<<<<<<<<<<<<
@@ -46840,22 +46893,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_power};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2677, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2681, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_power};
     __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2677, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2681, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2677, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2681, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2678
+  /* "_pynini.pyx":2682
  * from _pywrapfst import divide
  * from _pywrapfst import power
  * from _pywrapfst import plus             # <<<<<<<<<<<<<<
@@ -46864,22 +46917,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_plus};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2678, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2682, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_plus};
     __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2678, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2682, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2678, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2682, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2679
+  /* "_pynini.pyx":2683
  * from _pywrapfst import power
  * from _pywrapfst import plus
  * from _pywrapfst import times             # <<<<<<<<<<<<<<
@@ -46888,22 +46941,22 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_times};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2679, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2683, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_times};
     __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2679, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2683, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2679, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2683, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2684
+  /* "_pynini.pyx":2688
  * # Custom types.
  * 
  * from _pywrapfst import ArcMapType             # <<<<<<<<<<<<<<
@@ -46912,108 +46965,12 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ArcMapType};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2684, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ArcMapType};
-    __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2684, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2684, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2685
- * 
- * from _pywrapfst import ArcMapType
- * from _pywrapfst import ComposeFilter             # <<<<<<<<<<<<<<
- * from _pywrapfst import DeterminizeType
- * from _pywrapfst import EpsNormalizeType
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ComposeFilter};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2685, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ComposeFilter};
-    __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2685, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2685, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2686
- * from _pywrapfst import ArcMapType
- * from _pywrapfst import ComposeFilter
- * from _pywrapfst import DeterminizeType             # <<<<<<<<<<<<<<
- * from _pywrapfst import EpsNormalizeType
- * from _pywrapfst import FarType
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DeterminizeType};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2686, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DeterminizeType};
-    __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2686, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2686, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2687
- * from _pywrapfst import ComposeFilter
- * from _pywrapfst import DeterminizeType
- * from _pywrapfst import EpsNormalizeType             # <<<<<<<<<<<<<<
- * from _pywrapfst import FarType
- * from _pywrapfst import ProjectType
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EpsNormalizeType};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2687, __pyx_L1_error)
-  }
-  __pyx_t_5 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_5);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EpsNormalizeType};
-    __pyx_t_3 = 0; {
-      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2687, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2687, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-  /* "_pynini.pyx":2688
- * from _pywrapfst import DeterminizeType
- * from _pywrapfst import EpsNormalizeType
- * from _pywrapfst import FarType             # <<<<<<<<<<<<<<
- * from _pywrapfst import ProjectType
- * from _pywrapfst import QueueType
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FarType};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2688, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FarType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ArcMapType};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2688, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47024,20 +46981,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2689
+ * 
+ * from _pywrapfst import ArcMapType
+ * from _pywrapfst import ComposeFilter             # <<<<<<<<<<<<<<
+ * from _pywrapfst import DeterminizeType
  * from _pywrapfst import EpsNormalizeType
- * from _pywrapfst import FarType
- * from _pywrapfst import ProjectType             # <<<<<<<<<<<<<<
- * from _pywrapfst import QueueType
- * from _pywrapfst import RandArcSelection
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ProjectType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ComposeFilter};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2689, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ProjectType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ComposeFilter};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2689, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47048,20 +47005,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2690
+ * from _pywrapfst import ArcMapType
+ * from _pywrapfst import ComposeFilter
+ * from _pywrapfst import DeterminizeType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import EpsNormalizeType
  * from _pywrapfst import FarType
- * from _pywrapfst import ProjectType
- * from _pywrapfst import QueueType             # <<<<<<<<<<<<<<
- * from _pywrapfst import RandArcSelection
- * from _pywrapfst import ReplaceLabelType
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_QueueType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DeterminizeType};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2690, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_QueueType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_DeterminizeType};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2690, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47072,20 +47029,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2691
+ * from _pywrapfst import ComposeFilter
+ * from _pywrapfst import DeterminizeType
+ * from _pywrapfst import EpsNormalizeType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import FarType
  * from _pywrapfst import ProjectType
- * from _pywrapfst import QueueType
- * from _pywrapfst import RandArcSelection             # <<<<<<<<<<<<<<
- * from _pywrapfst import ReplaceLabelType
- * from _pywrapfst import ReweightType
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RandArcSelection};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EpsNormalizeType};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2691, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RandArcSelection};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_EpsNormalizeType};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2691, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47096,20 +47053,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2692
+ * from _pywrapfst import DeterminizeType
+ * from _pywrapfst import EpsNormalizeType
+ * from _pywrapfst import FarType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ProjectType
  * from _pywrapfst import QueueType
- * from _pywrapfst import RandArcSelection
- * from _pywrapfst import ReplaceLabelType             # <<<<<<<<<<<<<<
- * from _pywrapfst import ReweightType
- * from _pywrapfst import SortType
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReplaceLabelType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FarType};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2692, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReplaceLabelType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_FarType};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2692, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47120,20 +47077,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2693
+ * from _pywrapfst import EpsNormalizeType
+ * from _pywrapfst import FarType
+ * from _pywrapfst import ProjectType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import QueueType
  * from _pywrapfst import RandArcSelection
- * from _pywrapfst import ReplaceLabelType
- * from _pywrapfst import ReweightType             # <<<<<<<<<<<<<<
- * from _pywrapfst import SortType
- * from _pywrapfst import StateMapType
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReweightType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ProjectType};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2693, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReweightType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ProjectType};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2693, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47144,20 +47101,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2694
+ * from _pywrapfst import FarType
+ * from _pywrapfst import ProjectType
+ * from _pywrapfst import QueueType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import RandArcSelection
  * from _pywrapfst import ReplaceLabelType
- * from _pywrapfst import ReweightType
- * from _pywrapfst import SortType             # <<<<<<<<<<<<<<
- * from _pywrapfst import StateMapType
- * from _pywrapfst import WeightLike
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SortType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_QueueType};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2694, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SortType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_QueueType};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2694, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47168,20 +47125,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2695
+ * from _pywrapfst import ProjectType
+ * from _pywrapfst import QueueType
+ * from _pywrapfst import RandArcSelection             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ReplaceLabelType
  * from _pywrapfst import ReweightType
- * from _pywrapfst import SortType
- * from _pywrapfst import StateMapType             # <<<<<<<<<<<<<<
- * from _pywrapfst import WeightLike
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateMapType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RandArcSelection};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2695, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateMapType};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_RandArcSelection};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2695, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47192,20 +47149,20 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "_pynini.pyx":2696
+ * from _pywrapfst import QueueType
+ * from _pywrapfst import RandArcSelection
+ * from _pywrapfst import ReplaceLabelType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import ReweightType
  * from _pywrapfst import SortType
- * from _pywrapfst import StateMapType
- * from _pywrapfst import WeightLike             # <<<<<<<<<<<<<<
- * 
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WeightLike};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReplaceLabelType};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2696, __pyx_L1_error)
   }
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WeightLike};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReplaceLabelType};
     __pyx_t_3 = 0; {
       __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2696, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
@@ -47215,65 +47172,161 @@ __Pyx_RefNannySetupContext("PyInit__pynini", 0);
   }
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2703
+  /* "_pynini.pyx":2697
+ * from _pywrapfst import RandArcSelection
+ * from _pywrapfst import ReplaceLabelType
+ * from _pywrapfst import ReweightType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import SortType
+ * from _pywrapfst import StateMapType
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReweightType};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2697, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_ReweightType};
+    __pyx_t_3 = 0; {
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2697, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_7);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2697, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2698
+ * from _pywrapfst import ReplaceLabelType
+ * from _pywrapfst import ReweightType
+ * from _pywrapfst import SortType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import StateMapType
+ * from _pywrapfst import WeightLike
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SortType};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2698, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_SortType};
+    __pyx_t_3 = 0; {
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2698, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_7);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2698, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2699
+ * from _pywrapfst import ReweightType
+ * from _pywrapfst import SortType
+ * from _pywrapfst import StateMapType             # <<<<<<<<<<<<<<
+ * from _pywrapfst import WeightLike
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateMapType};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2699, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_StateMapType};
+    __pyx_t_3 = 0; {
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2699, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_7);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2699, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2700
+ * from _pywrapfst import SortType
+ * from _pywrapfst import StateMapType
+ * from _pywrapfst import WeightLike             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WeightLike};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_pywrapfst, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2700, __pyx_L1_error)
+  }
+  __pyx_t_5 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_5);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_WeightLike};
+    __pyx_t_3 = 0; {
+      __pyx_t_7 = __Pyx_ImportFrom(__pyx_t_5, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 2700, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_7);
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_3], __pyx_t_7) < (0)) __PYX_ERR(0, 2700, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "_pynini.pyx":2707
  * 
  * 
  * import typing             # <<<<<<<<<<<<<<
  * 
  * 
 */
-  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_typing, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2703, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_typing, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 2707, __pyx_L1_error)
   __pyx_t_5 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_5);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_typing, __pyx_t_5) < (0)) __PYX_ERR(0, 2703, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_typing, __pyx_t_5) < (0)) __PYX_ERR(0, 2707, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "_pynini.pyx":2706
+  /* "_pynini.pyx":2710
  * 
  * 
  * CDRewriteDirection = """typing.Literal["ltr", "rtl", "sim"]"""             # <<<<<<<<<<<<<<
  * CDRewriteMode = """typing.Literal["obl", "opt"]"""
  * FarFileMode = """typing.Literal["r", "w"]"""
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CDRewriteDirection, __pyx_mstate_global->__pyx_kp_u_typing_Literal_ltr_rtl_sim) < (0)) __PYX_ERR(0, 2706, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CDRewriteDirection, __pyx_mstate_global->__pyx_kp_u_typing_Literal_ltr_rtl_sim) < (0)) __PYX_ERR(0, 2710, __pyx_L1_error)
 
-  /* "_pynini.pyx":2707
+  /* "_pynini.pyx":2711
  * 
  * CDRewriteDirection = """typing.Literal["ltr", "rtl", "sim"]"""
  * CDRewriteMode = """typing.Literal["obl", "opt"]"""             # <<<<<<<<<<<<<<
  * FarFileMode = """typing.Literal["r", "w"]"""
  * 
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CDRewriteMode, __pyx_mstate_global->__pyx_kp_u_typing_Literal_obl_opt) < (0)) __PYX_ERR(0, 2707, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_CDRewriteMode, __pyx_mstate_global->__pyx_kp_u_typing_Literal_obl_opt) < (0)) __PYX_ERR(0, 2711, __pyx_L1_error)
 
-  /* "_pynini.pyx":2708
+  /* "_pynini.pyx":2712
  * CDRewriteDirection = """typing.Literal["ltr", "rtl", "sim"]"""
  * CDRewriteMode = """typing.Literal["obl", "opt"]"""
  * FarFileMode = """typing.Literal["r", "w"]"""             # <<<<<<<<<<<<<<
  * 
  * FstLike = """typing.Union[Fst, str]"""
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_FarFileMode, __pyx_mstate_global->__pyx_kp_u_typing_Literal_r_w) < (0)) __PYX_ERR(0, 2708, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_FarFileMode, __pyx_mstate_global->__pyx_kp_u_typing_Literal_r_w) < (0)) __PYX_ERR(0, 2712, __pyx_L1_error)
 
-  /* "_pynini.pyx":2710
+  /* "_pynini.pyx":2714
  * FarFileMode = """typing.Literal["r", "w"]"""
  * 
  * FstLike = """typing.Union[Fst, str]"""             # <<<<<<<<<<<<<<
  * TokenType = """typing.Union[SymbolTableView, typing.Literal["byte", "utf8"]]"""
  * 
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_FstLike, __pyx_mstate_global->__pyx_kp_u_typing_Union_Fst_str) < (0)) __PYX_ERR(0, 2710, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_FstLike, __pyx_mstate_global->__pyx_kp_u_typing_Union_Fst_str) < (0)) __PYX_ERR(0, 2714, __pyx_L1_error)
 
-  /* "_pynini.pyx":2711
+  /* "_pynini.pyx":2715
  * 
  * FstLike = """typing.Union[Fst, str]"""
  * TokenType = """typing.Union[SymbolTableView, typing.Literal["byte", "utf8"]]"""             # <<<<<<<<<<<<<<
  * 
  * 
 */
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_TokenType, __pyx_mstate_global->__pyx_kp_u_typing_Union_SymbolTableView_typ) < (0)) __PYX_ERR(0, 2711, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_TokenType, __pyx_mstate_global->__pyx_kp_u_typing_Union_SymbolTableView_typ) < (0)) __PYX_ERR(0, 2715, __pyx_L1_error)
 
-  /* "_pynini.pyx":2720
+  /* "_pynini.pyx":2724
  * # process instead of raising a Python exception (e.g. Fst.__init__ with a
  * # garbage arc type).
  * fst.FST_FLAGS_fst_error_fatal = False             # <<<<<<<<<<<<<<
@@ -47562,25 +47615,25 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 10; } index[] = {{1},{28},{5},{27},{4},{179},{16},{605},{11},{13},{25},{29},{34},{33},{25},{18},{45},{40},{14},{20},{14},{1},{2},{2},{1},{1},{8},{6},{7},{31},{7},{6},{22},{2},{9},{8},{4},{63},{65},{14},{35},{28},{24},{22},{61},{11},{26},{8},{10},{7},{18},{20},{25},{9},{17},{20},{12},{17},{19},{15},{16},{3},{12},{10},{17},{18},{13},{12},{15},{6},{13},{16},{21},{23},{15},{12},{13},{14},{8},{5},{8},{20},{8},{12},{16},{14},{11},{7},{3},{13},{12},{21},{23},{7},{12},{9},{10},{8},{9},{12},{8},{11},{11},{8},{8},{8},{9},{3},{11},{17},{10},{13},{7},{10},{13},{25},{14},{11},{10},{8},{18},{12},{9},{8},{20},{10},{9},{15},{14},{20},{15},{10},{28},{14},{15},{24},{33},{35},{26},{20},{20},{21},{7},{19},{22},{19},{19},{12},{14},{16},{18},{18},{10},{14},{11},{13},{8},{13},{11},{9},{15},{14},{15},{10},{28},{14},{22},{14},{23},{32},{34},{23},{19},{19},{20},{23},{41},{43},{11},{20},{9},{24},{16},{16},{12},{18},{20},{20},{21},{6},{8},{14},{12},{19},{37},{39},{24},{25},{27},{27},{28},{25},{24},{27},{27},{28},{25},{26},{27},{11},{15},{10},{18},{9},{10},{17},{20},{8},{15},{27},{6},{10},{5},{3},{8},{10},{12},{8},{6},{7},{4},{4},{10},{7},{18},{4},{1},{17},{9},{9},{18},{5},{6},{7},{3},{11},{26},{20},{7},{14},{15},{14},{29},{13},{6},{7},{10},{4},{11},{26},{6},{5},{4},{6},{7},{18},{28},{27},{27},{11},{8},{5},{10},{17},{32},{9},{12},{6},{7},{4},{6},{9},{18},{12},{5},{10},{5},{6},{3},{8},{9},{8},{8},{4},{8},{4},{3},{14},{15},{3},{4},{5},{4},{5},{4},{4},{5},{8},{9},{17},{7},{7},{7},{12},{2},{2},{7},{8},{5},{16},{9},{6},{2},{13},{10},{7},{8},{5},{8},{16},{3},{6},{1},{5},{4},{9},{17},{8},{17},{5},{5},{3},{8},{18},{13},{8},{4},{10},{12},{11},{12},{15},{2},{8},{4},{7},{7},{4},{8},{2},{3},{7},{4},{8},{5},{2},{7},{8},{17},{5},{5},{6},{5},{7},{5},{11},{10},{15},{11},{11},{16},{4},{3},{5},{11},{7},{5},{4},{7},{10},{14},{12},{11},{10},{18},{30},{29},{14},{12},{10},{1},{14},{7},{4},{5},{17},{16},{8},{10},{17},{13},{13},{14},{7},{5},{6},{10},{13},{19},{12},{7},{8},{18},{9},{4},{4},{12},{10},{12},{19},{16},{23},{38},{12},{10},{8},{18},{5},{8},{6},{11},{10},{5},{8},{11},{3},{2},{8},{5},{5},{10},{11},{7},{9},{6},{5},{22},{6},{5},{12},{5},{6},{6},{7},{7},{5},{8},{5},{1},{687},{13},{33},{22},{7},{28},{32},{107},{41},{25},{15},{20},{97},{11},{19},{15},{19},{19},{19},{13},{169},{16},{112},{20},{20},{20},{20},{20},{26},{14},{30},{24},{26},{24},{26},{22},{22},{30},{24},{11},{69},{136},{29},{53},{53},{37},{175},{274},{33},{33},{59},{53},{66},{22},{9},{15},{11},{60},{95},{91},{38},{119},{45},{33},{2},{11},{9},{133},{83},{63},{226},{2},{117},{57},{55},{57},{9},{7},{17},{130},{17},{17},{41},{51},{39},{65},{45},{29},{57},{66}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (5086 bytes) */
-const char* const cstring = "BZh91AY&SYJ\214\254\001\000\004\306\377\377\377\377\377\377\377\377\377\377\377\377\377\377\277\377\377\376\300@@@@@@@@@@@@\000@\000`\025\007\037u\026\303Z\355w}\317W{\241\320r}\032{y\351\275R\322\322\354\302\270\001\2621\226\267n\272u\252\352\315\275\203\3168h\000\372\316}|%\010\221\244\214Li\244i\204\314\201\247\251?I\201\006\251\342jcF\"g\251\210\324\362F\r\021\352bz\230F\236\203LSF\020I\020\t\240 B\247\352\236Si\246\022<\247\2506\203Q\352\001\265\000\032\000\320\000\000\003@\006\200\365\0004h\"R\001\243#A\240\007\250\311\2404\03244\000\000\000\000\032\001\265\000\000\000\000HHA\004\236\243*x\321\252lDz\236\223\310\215\036\2404m#G\250\032\000\000\000\r\000h\323M4\014\236\247\250\003EH\320i\372\221\210mLM\001\241\240d`\023@h\320\320\000\0322h\320\r\014\2312\031\032\000\000\022$M\0014\032M\030\215\023\010\302MS\365<S\311\246\246DcD\032\000\006@\r\001\221\211\246CG\251\246\020\030\304\233;nG*\322l\243\007*\2459\360\005y\016\316}+K\3141\213\374)\0218\201\366\253q\014\"\247&5\262y-\032\031\026\212\252\347\245\317\315!7\017/\241\235v\206\367\2117V\370\201\335\235\235Mm\316\327Y\326<V8\274>\017\014p\377'\200.\217\364\254\013\302\030\312xQ|b\000\350c\243\003\222\326\245iY\"\310\377o8D\332\025\377\342?\353\001\266&\200\017\020rH9\221\257LA\335Em3\335\213\346-\032A\233\001\241\240D`\320\306\232i\356a\014\202\320\2641-V\305\210\002\361\261\212\340\242(\247\000\377\306\t]\221D\356\220\303%\035J\252\341\220M\023\363\3200\232\n\315/\2500J\372\333l\030\323\304D/hZZ\225\202\315\230\300\325jP\nX\014\014\0100(\200\260-\247\241\237\264\014\004\2753\365\267\311\365?\217\205Q\277\256\327\026\334\314-\215\271-\243@(8\205\305\014\2607\001#\202W\222d\260A\005\013\304G\273T\242\230D\227?\024H\n\3240\303\221\036\360\264\310\260Z\226l\n\356@\321\007\320\\\264F\tnie\216i#\363\221553\225U\255,\224\306!\307\270,\030\3170\311\217.h\250\306(\353\\\310(\367\217,V\310J\023n\000f\205\216\307\024\367\033B>\217 TKnj*\235\010\255\325\023\202\346\2711n[B\307\210*\030\227\347\\\216\030j\024\242\3504""\314(P\316YT\370\034\r\231Hj\325\022S[^\306`QP\272\345#K\007\010o\003\0075C\017\301Q\023\306f8\360\232/\267\212\213\302\027\\c\273G\370\201l\032Y\352g)S\215\rJ\351Eyz\305S\364\361\017\"\021\310\205\343\361\243\250=\207\253\341=\262\374/\335A8\203J\265\331\241\335\360\026\356z\253?\032\366E\226\024\315\300\272P\300\312D>\013\227b?6\224c\032\372\274G\203B\032\353\307\353~\370\025\371\260\360Q\264k7\277Y\226\033&\n\367k\373\232\234E\007\365V\226\264g\t\333\3749\224G\365'\316m\303\201\215mx,-m\364\202\241jZL\356\365\267f\262\031`\262$\027O\341|\005\273\034\211Io\211\212\201S\255\035~\354I\215\237Z!\302\345R@\213\311\367\341\335\301\335\014\274\274\245hKR\324p\201\203\005\265QRe;\342@I\024\020(\246\304\315\n7\212\346\243\004X3\246\360\"\252\223\024\254[\246a\334\200\320\315\374\313~cxX{\255-8o\367m\265lE\306s\341V\017\257\260\375c\247\ra\374x\006\027\366\330\207>q\240L\350\006\350\r\202\202\347\317\261\330\017\2576^?\006\013\\I\351\365O\022\364\372\306|\320\205b\020\216\r\304\304KE@`\212\343^*I$\225\004\357\311H|\260\033E\211\204%Io(\024@D\226\220\252LQ\372\247_\026\\\255\251RP\212\267|\272\271\223\022\023\007\032/\244\355\022\235\234\273C\017\226\227\030A\340O\025\356\345\227\262\324t\210W\243>\023\255\2347N\340I\327\021\204\2053\331T\222Z9\211\2141'\305\035\rYC\343P\253\360D\210\310)\271\334v\030\310v\227\235\307\273\370A\315\233D\305$n\241\021\233\000\3111\010-X\230\330(\230\252\023rTb\320\030\263\023I>\236\374\327\271\322'\234\nQ\231\022H\314\312\267%\321:\334\\{\313\233\323\355\343\277\331\351\315\006F~w\33636\215t*\262\332\277\013\003\345\326\252\206%I\237\213\005%\356\2633\374{\273&5\227\374\317\250\214W\267^\325o\257\312\332\363>\346s\"h\375\301\034Y\"\355]\237?\367\222\361\323Mr\341\266D\331\265\344\314\245\233f\361\370\022\264 u\261\336\020\355\326\347\356l\262\372}Nm\362\024\367!\224o\247A\225E\212\304\340\242\372\371\254\006\212q\365t\333\324j\3609\3727 j\000\350A0\372=3&\350AO\\D\234\307\303\370Dg\330\021\376\230\331\366\376-u\326'\267\303\230S\232\371\004""\314+\334\270\347\"\226\270\350Jc\014W\177\227\016]\372\2005\336\261\2536`\307\2450\316\357<D/\352c4Y\374\331m[\216\177\265\331\376\307\330d_\330#_\373\245#\374\004a\211Y\246r#\240Q\250Z$\2164\202\300\326\007\240B\353\232\266\347\272\243\304D\247\243\223\207C\344\335\351\376\317\321\350\\\274\247G\213Y\310\033dg\220xLnN1\350\221\017'JB\203\372%\022\252\2165\331\221\347\252\306\325\035=\"\322\215&\237\016\277\273\316\227?\221?%\312\312\317\232H\333\325\370\022\307\022\303\346\255\375G2\346\016\260\220A\315\t#BR\027\245v\326\2178x\364Hv\256m\202\266Sp35G\313I\177i\317\031##o\"\344iIK\324L\274FK \316k\"\003\302]\374\005\034\022c\334\310\026\223#\330\034\331\375\033\203\253e^\337o\273\030\317\245\302\007>\311h\265\355J uy\030P\271\345Q\346qg\345a\220\327Ru\314D\246\033\255\247k\277\333\325\027\351\310]r\351\"]\224\355p;\322\003>w\212\340\252M\302\332\270p\254\351\3477|\2365\264\332\2227\375\014RE`M` \367\200;\371\235\033\031\320\364\275\017'R,x\374\003Df^\277\213\243Y\341\261\270Q\330\246\257\206\232Q\264T\225`J^\320\201HhW\002\211T(\024:D[\277\274\264\210\0274B\351J\003\266s\305$u\325\225B\204\220\352l8\266\356\215\274~ia\320|\212\365\340\333\007\333\247\311^b\203\t\032\205(cO\200\021\t\020\023}\340\343\3159\r<\275\354%\331\243^\271\200~\337\222\257Uf\227\316\215\374g~\241H^\320\324\216Po\211 \222H\323\346s\216a#\273\321~s\026gs\t\310q\2459\023\372\200sWt=\260d\345\311\316\352\177G\271\007r;\215\253\273\276\207Z5\346\331\240\363s\374\243(Jx\231\263f\334\214\026\002\241R<\263\326\361\256\347\334\316>)\343\304+\3577\255\204\245\350\025|\334\032\242\312Y\315\013\202\355\321r:\374*\227pAr\024v\270\322y\231e@\233}\314tx\214\362\t\343\305UR=43\017+\310\036\025'\327\253\325\345ga\206j+F\323\032\263\254IZ\036\0021jn\255$\247E=\026\236\326G\346<.\263y\351\236\273\352\211\332\266\275=I8\375\35388\341m<\257\033\213s\266\372y\033\003d\353\032\324\033,\352\n(7f\033.\301\241n\357\201\202\014bF\025&\262A\250\262\306T_!|\275\001c|\203v-\220\326/\2315m\034\276Eb\310\333\353\326\377""\036\322\024gGc[l\247\302\212\226\330\013\010\264\362\212G\331yZ(>\255*\342]\376\2156`\323\342\"\0315\243\013\225\3228\021\273\"L\231\202\355\252\226\256\025\320\231\265CV\301\347\263\020\203\301\215\362\271\211?\237\247g\323_Y\303t@X\361\030\020Z\3642@]k\211L\372\216\305T\360\266\355\225\211\nx^\204\343\004\267\326\360\2034\034h\271\025\026\254\272\027\231\227X\301%\326\254i3\007\177\033\2035\002\361\207)>:\221\361\261e\370]\356\332Ww\322\026y\207\237\327(\023<d&rvK\337En\230\271\371\253\222p\273\334\304\271\321\351W\2704f\202\020\0374\221\251s\321k\033\233\216<\031.\360\201\264\355\023\006\362\362$H\300\351\223\003d\373*6\032\363X\204E\001cv\327\"\2178\005iWV\003n\246$s\320M\325\360{\307]\373\347\361\354\210+\026\003\274\250\252\357\024\345y\227\240\304(\352\034:\352\374\373%~FG\206\300\357@G?\231z\323SH\034\220\274\264G\237\347\021\304\202\235\260\0247M*\216J\030N\376wk1\002\216!\rZ\313\234\264$\035\207\033\317[\264p\230}\263y^7\202\246\037bqi}\205\263<[)M6\252\273\263\230}\366\023\261\025\225\n\246\206\226\264\261e\271\014\2625w\203\273#1\231\215As\004\nX$\032[\3219\325,D\332q\252L\250GZ\370\267\272\\\213Q\211\262p#Z_a%h}a\347\210\014\303*\374L\275\211*B\033\014\374\266\354\0103H\242\014\274\235\302\362WZx6\234\034\307\233X\272\222\201tN\216\262\356F\242\304a&\212\211\001lr\320R*_:K\211\271\375g,\270\020FNk\242\235L\307T\202\362\357'ib3\031\031Z=vl\313J\273\322\315\2661\266\314-f\265\006\313I\325\317a\267\3106\240\263\301\305\235o\233\341\345\355\363E\246\024\251V$@&\271\332J\01683\316\320\242\n\315\262\307Z\222\316\310!\265\211\006\036\222;\214\302\236$\370\241\217\016\212\355\020V0\3120\r\372\253&\005\035\251\024\360\304\323\212\231\t\302\316bL\352*E \362\036\035\225~7\246/\007\300\217\021\221[\327~\021\205\353\222\317\203\230\266l\242\302\332NFN\027\337\025\004\203\272\266\236\225\271\306\314\271W\\\250\330Syove4\227#\0337q\361$\rUp\311\0310\362\016\231\255\3113\023\316\0359e\n\215FI\316k\005\331\240\263\026R\202a\346\273eyl$\213\t\211\374\346\247-\252\235""\034=\343\244\374\334\305\204\255\354\026\374d\203\231d\242\223(\312Mi\245Jx\320.\272<\356\213\2426\201S\205\311,\002T\036\256\303##\317\261 \344c\030\220\306xY,\rZ\373\361\242\235\036y.!+\230\302\2441\261\260\207\237\315M\210\030\003C\302 \0300\3668hF\266\222\2325\316M\246\316q/\217b\360\343\314\215\307\027fdO\252fK\306\365\325\214\277\\T]\033@\233F\263\273o\300o\263:\365\363\n\362\321\311\266v\340O\025\235\327\205f\376*\207`\020\325\351J\000M\203ca\026#\276\301\224\212\327`|fQW\006\213\032lc\0261\332`fy\315[Y\006b\314f_Vi#\\\337?Q\213x \235\327.0\235\333\r8l8\257\324\342\034vm\003aw>\\\246\212\222L\322\246\213@g\305\326\270\353w\351\222\014\t\206vD\206\027\251\276E\232\246\345\312\007\233\270c\013\252\330\234\211uS\247\354\031\261\334L\334r\356\312\373\257\275eg\232\263]\256\303Z\213t}\344;\351[\002\311^\265[5Re'\201\001\264\005D\274\336\230Mk\"\232\363\332\212L\342\352\361\300\314\313\010\343\314\204\302\347\215%v\034uU\325\224\266\003\234\322\227r\304B\250<v{>\334\334\362cQ\306\262\2036P\243\022\217iQ\216\240(\313\303n\274\256\357\237r\2146u\370\035Ka]6kQ\217\235Q\347\006\211\317\341U\214\2346Cq\n@\2251|\2516\243\005\207 \256@qE\341^\354\017\205\227\360\002\253\325\344Z\262p\230\260\231 hi\215\311(\022!\250\255\222\331M\333\032''E\250\345\277o\"Vuo\031\360\267\0047b\337\303\337O\022\303\314\301j<B9\263D\231D\267fG[c\021\227\005\335L!\201[\214\024\206\177C\207\230\305\3475GH\301\240\306&\231e]\232<\331\233u\035`*\361(\200\253\014\223&\221bj\032\326\007/;*pC\276\346I\266\232\213o1\223\361P\275`\323\351\325]\243\322af\016\320)\350\352\370\031\260\361d\237 \337\216^\251o\326\033\333\242\013\240\304\302>.\357%\355:=}\331\275\235W\030\363\330\000gfvTp\203e\331M\316'\005\020qd\2620U\001p\027k'\302f\260.\300\232\3641\321dh\346\347\355\31336{&\203%\ri\213\304V\004L\264\245\323\002.\364\367\347I\203\201\202\0348Dl\004H\024d\207AI\016\254\014\310\232\225U\252L\234{\254\233%5KMO\0261\261\232{&\246\333Cm\203\006\2306\2137#it\035*w\242\n2\231N\016Qj\r\222\360\021Q41\2006\267""\326\037\244\206\033\232o`qv>H\351\246!R]\007P\274:\267Y&\022%\020\214\363\310\244\265T)\224N\274\356u\361\330b6rL.\3112\006\222F\234\217sJ\315\007\212\ri\364ysw%\327)b#\013\212\235\202\353lM\031\307\264\211\267!\211\233\343H\256'\311M\345G\032\276\352\351U\030=\340/B\200\n\262\227tH\253\213\026\222%r\204\330X\3025X(\207+\375\n\260\255\255\r\0312\"\030\315\266\343\"\375qXZ\030\tT\321c7\r\205\353[\\\214\240\033\026\324\337\243\353z\016\360\313\0160\307Z\032\320\303,\343x\360\025Y\030\022\017b\256 \026@4\306\223\n\332\271[\237\227\022\030\251\2522\366\004\325\201\227\027mNHr\335\\\245\302\273\343\031\216\355\337~V\307'7\3469p\366\264\225I\350\236\010\323\217I\307$m\033sP\213\211\\p&9L\235W\326]J\306 \2149U91\014<\231w\321\020<:\351l\224\245\262\2639,\302\305\357\035\345-$\307\004\331\251\335\027N\222\252\216AuA\270\255\236\335+5\231\356\014\031\316\362Hpb\0365\310H\335t[uR\306\251\366\311\223li\264\263x\270\327x\016\307\"f\373\222\243\216\021\030g\030<\324\203\"!}0\272\030\244\222\304\314:d \315\004\346\220Y%\0330[\257\310\317\022M\244\340\0206\312\210\tl\330j\303\021Z\321\202\335\246\002\355Y\204\212\247QUx\311\317m\325m\035t\242\350\2611\214\001\244\262\030\256i\212\303\341t\025\303}*\231\240\252\n\n\010\252-\216\250^d\"D\027\330\3469\317\010\343\222`\317\377\202m\311~\201\304.#s\037\352\225\221\351\202\235\n\306\306\207\275>\220\315|\373\363oR\235}\031\342\306IO\225p\321\252\017|\317\036b\342%\033\315\307i\2439\025z\234\226\225:\266\240\340[\302\356\013\232Y\257\303<\013\235\355\344\210\344\317ZDw \241EF\331Vt\275_\031:\333@0md\317C!\241Qdj<Kz\364\323q\t\304\241Gp\032\022\251L\341\250\366\214\023L`0E\253\337\241\340\n\264\020\304\035\272\022\343w\241.^\344[Akc\215\210\243\342\320\016~\000\222\340\265\267,\340\254\025.\356TP\303C\256\003\2534(1\016Z\t \255h\264/K\317\022\017\010\036\277j\016\330P\033m$\326~\242\200\307 \210\3750h\007\315\024\324\213\3227\005\210\206\003\000\364\217\021\250\233\"#\365\321\003\270\177\205\022\364g\251\347\t\220M\250\270R\365\216\367N""\336\211oC\367\177?Nu\230\347(\352\256\2065=\014\000\317\313\324\374\374\312\320\0143\016d\346\355\027\227\252\027\314=\200k\353\010{D\343O\233\241\324\355\r\274,\237\32107r'\342\262\n=\223\350\221=\346\3562'\215E\261\360\303Q\016\352*\242\276\212*\261\356\245\256\337(j\201\300\022\001\320%#\317!_\346\365\322\247\362O\365A\277\265\360\325\026L\221\222P\271K\004\232\235TC(]\001\231\031\023\3029\\\305j\234\034\003\262\221G0\031\252\214j\371~&Z\341\010X\n\035\307\271y\210bQ\302\214U\022\031\025F\277\030m}\037l>h\304B(\251\2404\223\212\027\247\252\271\367y:\005\234\034$\251\031\320\371\212\251\365\3203\212\375\223\336\255#<2\315\315\000e\257\304\331\350\326\0162\242\231\215]\365\352\224\222\245\214\305T\342vQ\340+*\006\370\242\357\265l\017\206\263\005L\266l\314\274\326\202i\006YE\314\242\213V\252\255F\203\252\025E\354)\351\242V-\236\261\223\204\333\240\315Tb\200\367\252=\347\241\3343}\210\264XT(\275\356TX\272(}\205\341\240\264\021rm \203Ug!\246F\210\305\003%\316\223@\374O\242\323\363%1\207@\363\205\307]G\206\241\211\262)N\317$),\212\243\"8\225\n\352\306\355\212F\245&\222\376z)\324\243\267\265M\3224\351\230\2422\235KU\213\342\231&\220\342\212\240\313\353L~\331\032\2525\030\333G\231\366\030\240F\235B=\"?^\302\224\250 \311\021\232\036\325\213!4\216P\323\375\361\334\241\032\232\330\307I\223Y\\c\355dP\214\257\022\364\305\357:`\365\350\336\344d)\220\016\305;\235\223\223\214\273\330X\234\274\367.\213\023\3400q\023Nv\001\302\277\314\357\035\301\347\347M\234\354\341S\017\002i7\007/?\271\330\327\325\234\335\257\264\353\343\352o\352V\213\353:\244\323\311~\267\275\371\371>M|6\t{\334xC\273\335\204\217\366\335\214)\323l \277\330P/M{\257*\255\0022\270(eZ`J\"A\024p`\343\2203HD\001\371b\266#\322\013\202\336!\224o\271\005\217\001\r\352x\363\262\302}j\033}(\257?\212\227\272\205\202\343o\340\232rQ$\252\204\274%sWw:\013\250$J\213C\212R\271\271$\273\262\222D\300\314\300gS*\032*\003%\034\263\303\255\253\206y\224\250z\302*\253\254-R\001\242\370\033\272\316\313+\212\365aYw\016\035\nq\216\212*""\260j\254B\317\300\256X\310\330fB\325\264\312\367\320\274\306\227L\305U\313/>iY`0\251XQ\225\225\025rB\364\3233;\205\351/\263?c\035\353\002md\315\364\2263\331dnT\215no\234k9s?\226\253\364\373S\374>\377\342\366yV\356\327\237-\231\316\357\326\356\003\361r&Y,\025H\253ZS\266,\254\271\237=\254(4\230\304\0201\264\306\236\217\347\346\357\276\342\357\036\242v\273\375_\376.\344\212p\241 \225\031X\002";
-    PyObject *data = __Pyx_DecompressString(cstring, 5086, 2);
+    const struct { const unsigned int length: 10; } index[] = {{1},{28},{5},{27},{4},{179},{16},{605},{11},{13},{25},{29},{34},{33},{25},{18},{45},{40},{14},{20},{14},{1},{2},{2},{1},{1},{8},{6},{7},{31},{7},{6},{22},{2},{9},{8},{4},{63},{65},{14},{35},{28},{24},{22},{61},{11},{26},{8},{10},{7},{18},{20},{25},{9},{17},{20},{12},{17},{19},{15},{16},{3},{12},{10},{17},{18},{13},{12},{15},{6},{13},{16},{21},{23},{15},{12},{13},{14},{8},{5},{8},{20},{8},{12},{16},{14},{11},{7},{3},{13},{12},{21},{23},{7},{12},{9},{10},{8},{9},{12},{8},{11},{11},{8},{8},{8},{9},{3},{11},{17},{10},{13},{7},{10},{13},{25},{14},{11},{10},{8},{18},{12},{9},{8},{20},{10},{9},{15},{14},{20},{15},{10},{28},{14},{15},{24},{33},{35},{26},{20},{20},{21},{7},{19},{22},{19},{19},{12},{14},{16},{18},{18},{10},{14},{11},{13},{8},{13},{11},{9},{15},{14},{15},{10},{28},{14},{22},{14},{23},{32},{34},{23},{19},{19},{20},{23},{41},{43},{11},{20},{9},{24},{16},{16},{12},{18},{20},{20},{21},{6},{8},{14},{12},{19},{37},{39},{24},{25},{27},{27},{28},{25},{24},{27},{27},{28},{25},{26},{27},{11},{15},{10},{18},{9},{10},{17},{20},{8},{15},{27},{6},{10},{5},{3},{8},{10},{12},{8},{6},{7},{4},{4},{10},{7},{18},{4},{1},{17},{9},{9},{18},{5},{6},{7},{3},{11},{26},{20},{7},{14},{15},{14},{29},{13},{6},{7},{10},{4},{11},{26},{6},{5},{4},{6},{7},{18},{28},{27},{27},{11},{8},{5},{10},{17},{32},{9},{12},{6},{7},{4},{6},{9},{18},{12},{5},{10},{5},{6},{3},{8},{9},{8},{8},{4},{8},{4},{3},{14},{15},{3},{4},{5},{4},{5},{4},{4},{5},{8},{9},{17},{7},{7},{7},{12},{2},{2},{7},{8},{5},{16},{9},{6},{2},{13},{10},{7},{8},{5},{8},{16},{3},{6},{1},{5},{4},{9},{17},{8},{17},{5},{5},{3},{8},{18},{13},{8},{4},{10},{12},{11},{12},{15},{2},{8},{4},{7},{7},{4},{8},{2},{3},{7},{4},{8},{5},{2},{7},{8},{17},{5},{5},{6},{5},{7},{5},{11},{10},{15},{11},{11},{16},{4},{3},{5},{11},{7},{5},{4},{7},{10},{14},{12},{11},{10},{18},{30},{29},{14},{12},{10},{1},{14},{7},{4},{5},{17},{16},{8},{10},{17},{13},{13},{14},{7},{5},{6},{10},{13},{19},{12},{7},{8},{18},{9},{4},{4},{12},{10},{12},{19},{16},{23},{38},{12},{10},{8},{18},{5},{8},{6},{11},{10},{5},{8},{11},{3},{2},{8},{5},{5},{10},{11},{7},{9},{6},{5},{22},{6},{5},{12},{5},{6},{6},{7},{7},{5},{8},{5},{1},{687},{13},{33},{22},{7},{28},{32},{107},{41},{25},{15},{20},{97},{11},{19},{15},{19},{19},{19},{13},{169},{16},{112},{20},{20},{20},{20},{20},{26},{14},{30},{24},{26},{24},{26},{22},{22},{30},{24},{11},{69},{136},{29},{53},{53},{37},{175},{274},{33},{33},{59},{53},{66},{22},{9},{15},{11},{60},{95},{91},{38},{119},{45},{33},{2},{11},{9},{133},{83},{63},{226},{2},{117},{57},{55},{57},{9},{7},{17},{130},{17},{17},{71},{51},{39},{65},{45},{29},{57},{66}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (5112 bytes) */
+const char* const cstring = "BZh91AY&SY\032|^\033\000\004\314\377\377\377\377\377\377\377\377\377\377\377\377\377\377\277\377\377\376\300@@@@@@@@@@@@\000@\000`\025'7\325\r\016\354\367\275\357_w\257.\366\256\264\263oCu\276\365\267\215T-\235\332\025\000]-lQ-i\003mS\320=\343\233>\340\nn}\365\330I\022\t\t\275Dz5<\206A\223F\215'\3514\320\230T\374\224\365?I\223hS\317T\324\364\036\223Q\264\332M=F\217SI\3524\364d\237\251\2422h$\210\004\320\024\301\023S\322\206\321\211\036\246\206\217S\322\017P\321\246\322i\265\000h\000\000\320\001\240\032\000h\001\251\344$\321H\017Pz\232\000\003&@z\200\320h\000\000\000\032\000\001\240\000\000\036\240\002BI\244\231S\364\215'\251\221\352y\032\206M\003A\243\324zL\206\200\000\000\006\200\365\000\000\321\246\236\220\321\243OP\006\222i\030\241\241\243\324\365\000\006M\003\324\006\214\201\223\020\003CA\246\232\003\322\006\200\003@\323@h\r\002D\202\002i0#\024`MSzdj\236\251\266\251\351\341A\351Cz\243\324\3021\006@\r\0003@\231\0034\203LB\321.\037?\013\026j\370\006wO^\366\224a\273$7\242\326\233*\310\346^|\226\340G\026#Q\241@e\316\235\260b1\223\320\222ff\204K\034\375U\003\214\372}\017\014\204r\371\027#V#\207{\341\341\357\361\373\335\270_\362_\350ntw#\207\362tC\004\177J\300\267\002\370\315\304a{\300\035\014t\256GkR\264\254Qd\177o$\"m\013\017\361\037\353\001\266&\200\016\000\343\273\214\3640\350\020wQ\014J\231NUJ\314\220U\200d2\004;\003C\032i\247\275\2042\013\202\340\310\271]\026\240\014\006\306+\302\210\242\234\003\377,\022\273\"\211\335!\206J:\225U\303 \255\021O,C\023Ai\241\365\006)ccm\203\032y\010\205\351\013\213\222\264Yddj\265(\005,\006\006\004\030\024@X\026\327\335g\345\006\002_D\375m\362\275OW\276\250\337\327k\213nL-\215\270\255\243@(:>\003!\034P\312\346\340&pK\031&J\350 \241\214Dy\212\224S\010\222\350\342\211\001Z\206\030r#\355E\256E\202\311e\211L\0202\034\363WT\321\212],\226\374\362\2027\"**&\252\303M,T\275\341\247\234,\027\311\2201c\307Z*/z5\3601\n6]'\013\271(M\267\201\232\026;\034\023\334m\010\374> \250\226\334\250\252t\"\267TN\013\225\311\245\314\266\205\2178*\030\227""\347\\M\370j\024\242\3504\314(P\316YT\363\367\2332\220\325*\211)\255\257c0(\250]q\221\245\203|7\001\203\232\241\207\336\250\211\3433\034w\315\027\333\316\242\357\205\327\010\363h\376\210[\006\226z\231\3129q\3451Id\221a\030Je'r`\320B)\241Y\262\212\341\262^\376\006\3249\233rA8\203B\273\006\345\345\365\027y>%\227\376/1r\276\314\240\014\022\225\346j\022\370 \301\223\364\251F1\257\253\241\376l9\206\033\377\267\250\341\017Nm2\006#*\266x=&\314<\310w\227\36404(?\363ZZ\321\234'o\360\346Q\037\324\2379\266\375\3465\265\340\260\265\267R\n\205uW\005'6\222\260#\026\t\213o\365x\026\220\274\256V\264\227\322\003[\303\324l\3610e\177\207\257\301({=\272\010\273N8l\\\330\014y\030\312\320%\251e\034 \\\271l\252*LA\243\222@\224`Aux)u.\3454\036\354v\363\254W\374S3\024\230\331:\013l\370({=\177\312i\360\234\002\323\327qq\313\303\327\272\345\265\027\231\317\226\255\037\213\254\372gN:\303\371\261\014o\333\252\034\371\306\2013\240\033\2406\n\013\237?\037\307\017\2616^\267\273\301k\211=>\261\355_\301\320e\307\365\215x\343\217\330\3768Ki\201\303\036G\274\311q\361\361\024\375E\230\365\351\037~\230>\267\027\033\023@\340k\252I\230\2260F\010\315\261UMe\022\004\273\270\302\216\211%\310,\016 \"\344\360\005\333Ef,\323Ts\303\306\274\225x\360~\354B\022Pn\r*\007ox\177r\210\254Q\234$c}\331\211I\252\033\330BO\020t5e\017\032\205[Q\"2\ngx\016\303\031\013K\203\033\017\323\036M{\246\211'\"-\233\221\216\251\"<G)>rZ,\025\365Xr`s!x\027\245\235W\270\263\246\253\204\023\261A\335\335\212\220\217\007\222!\353\364\337\231#4\335\311\370;]\023\021\221\237{\357\231\233F\272\025Yk_C\003\346V\252\206%I\237\213\005%\324\230\233\317\320\262M)\205\273\333D\313k\032\242\300\330\266\314\272Mi\212\250\211\036\370\214z(\301\350g\341\305\"p\315\252J\246\324\212,\364\342\316p\032\"\021\255Q\363#\265\014\002\021\035\333oE@\335r\016\204\220\231JG\240\377U\357\302\241j\2658*\277\2575\240\321^>\256\233\272\215=\3077>\364\r@\031\210\"\016\266tDM \344\233\016\360h\206\255\342\021\211H\037\3255\017F\3664\262\211\252i\325\024\346\276!3\0337""\2569\310\255\3169\322\230\303%\333\344\307\301\303H\006\274\026T\315\230&\316L\030\215\204f\216\274\3141\213C\345\243Qd\031\177f\177\254\363\260\370Y\3421\275\211@\345\021\216e\r\237\2027\0200\010\272H\336\220D\031Lk\003\222]P\306\271A\332GC\311v\235l\306\247\221\255\311\303\230\262\262\214\314\334b\230T\201\211\000\323\210f\203<\331\220!\352u\254(?\252Q*U\306\273u\036jZ\332\253\257\272-\010\320h\356\361\177\2272\\\336\342z\030*\204\246\371\002\245\177\301)\246(\033\353&\271UU\013\001\000r\253\244\214T\240-e\243*.\005\234X\r\200\252\322\026\004\"g\030\303\214\327I}\006[\321E\022\2455M\222\222\227\234\231\200\215KPg5\221\001\335.\336QG*L{\331\002\320j>Hui\345u\203\261\262\257o\267\354\343\031\364\270@\347\331-\026\275\251D\016\277\023\n\027<j<\316\014\374l2\032\352N\271\021)\2075\264\355w{z\242\3759\013\260]$K\262\235\256\004\361\20157y\\\216\014\316\252*\325\2453\262\314\217\306\312\250TI\031<\023$\211@\211b \362\200v\370][\031\316\364>'\251\321\026\274\275CDf^\367\314\347\326wmn)\302V]\211\327\335W\007\033\272$\r\37601\302\260v\014VE\020\313,0\370|\233\273\022\037\002\027JP\035\223\236I#\305MT\024$\207F\303f\355\361\273\217\276X\363\237\022\301w6\301\366h\367,\314Ta#H\245\014i\362\201\020\221\0017\332\016;\347!\247\253\313\214\272\370\265\353\230\007\357{\224\363\330h|\310\341\306v\351\024\205\351\r(\360\003{\n\005\022F\177\335\344 \276\207\227v\034\206-\304\027\326\204\016\225\241'\210\016\215\016\2046\234\242\320\247\226\321\267Z\322\013H\264\252+ZR\026\021\215\207K\024\351e\352\224](\346e\226]db\261\024\311#\271\035\355\2350o!\216\\#\237\001^\347J\342B\036P\245\253Y\224\212\2161\222\024L\210[\302\356s2\310\216<p\273\305\355ZF\336\r\302\275j\220\237A\342#\355&6\331>\026\031\007\213\234\211ZW\252\330\266)t1\215\330\256\235\325\035\265\266b+l \356X\226t\223\026\014k\225x\t\03439gI\245t\263\034\314\025\373\331{\224\223O\214\315'\034-\241\305\340\356\263\273h\323\304\314\031\246\271\226\240\331gPQ@K\220/!\203A\312\340\005\010(\333\306\025S\244\320T\025\326\306G\312""\236\335A2\356G\316>\030%2\226\221{h\337\337*\315\030\377\324\262\355\234A\"\331\0357\317\t=\022*[0+\242\323\212R9O\033E\007\253J\267K\305\337Se\315\017\r\020\305\255\006\t\020\3476#vD\2313\005\333U-\\+\2413j\206\255\203\317f!\007\203\033\245s\022?\013n>z\372l\354\323@U\263\030\007,\332\261\0000\263<\"xZ\252Q\306\334\333+\022\024\360\275\t\306\tn\255\341\006h8\321r*-Yt/>n\202\364\227E\203I\230\2748\334\031\252\030\014<\004\370\350\217k\026\257\370x;\253L<\002\322!\345\366\n\004\317X\204\316.\311y\261\\\323\027?*\344\234.\3671.n\372v\371\007:\240\224\210\311$q\030\0379\334i{1\326\322\370\342\007\237\334*\017\307\221\"F\007L\030\0161\361\344q7\345T!\346\013<:\032\004\333@\n%Jb6\350\304\215(#4\276g\260\350~\247\360M\020)\223\003\330\244J^\302N%\363i \254\025t\034;)\360[,5\032\216\355\241\332\200\216n\365\357&\246\2209!y*\2177\260\215\210+\331\001S|\322\241\311S\031\341\314\356f@U\304!\253\231{\227\022A\322\341\273o\243F\210\253\362\031\022\361~YE_Lg\272\230\023\264\352\232x2fP\2576s\017M\204\354EeB\251\241\245\255,Ys!\226F\256\360x\321\2426\314\240\265\221\002\225\311\006\226\212&\356\245\210\233N5I\222\202\034\257\352\245\022\330\257\030\233#A\r]L\010\211\\}q\333X\006U\222\246vRe\025\222\226\201\306\335\035b\014\222,A\233\247H\272WEoy\365\301\215\274\203\251D\230e\022\321Rn\350i\253\223\t\252\214\245\000\326\351\241J(\2378\223\211\363\177\256\253`I\3123\341d\3755\032\020A'\223Q\242\361\035\211\320\244]\260\275\351iQ\3356\333\030\333eU\361|\240l\234G\202\334\014{\314PM\324\317l\262|\334\367\270\371\202\323\nT\253\022 \023\\\355%\007\034\031\347hQ\005f\331c\255Igd\020\332\304\203\017\222\216\3430\247\211>\010c\277\242\273D\025\2142\214\003v\252\311\201GjE<14\340\246Bp\263\230\223:\225\"\220z\367\207e_\205\351\213\301\360#\300dV\365\335\204az\344\263\336\346-\233(\260\266\223\221\223\205\367EA \362\255\025\317m\rl\263z\350%\r\204\233\263'6I\244\2661\2636\274\351\003(Cj#&\036A\3235\314\2231<\341\323\226P\250\324d\234\345`\2734\026B\315I&<\327\355\263V\322H\264\230\237""\261\251\313r\257?/\224\351=\374\305\244\256\353\027\014\244\203\302\265(\254\312\262\263Z+E<\252\027\337\036gU\317\033\200\243\205\311,BU\036\236\263Q\250\363mH9\030\306$1\235\326\313\023N\276\334\252\247W\236K`\225\354aD1\261\260\207\237\276\273P0\006\207\214@0a\362\\4#[IM\032\347&\323g0\227\267j\356\343\314\215\346\316\274\310\237T\315K\343=t\312_PU\\\373\200\233F\263\307\273\324p\267:\367\274\"\300\270rm\235\230\223\311gvca\303e\007h\020\326\tJ\000M\203ca\026\243\266\321\225\213\027X{MQNV\213Zlc\026Q\330bfy\315;\231\006b\334\246aL\322F\271\276n\243&\361A;\357\\a;\366\2321\332l\303K\210q\327\270\r\245\374\332\274\006\262I1\262\212,\003\036\373\306\\\250\327\332\0101\"\0320\360\030.\242\334\353>\r\326\250\035\376q\2140U\2319\022\325N\236\365\231\236\002fsS>8g\226j\221j\250\265\332\3545\250\271\243\360a\335J\330\026J\365\252\331\252\223)<\010\r\240*%\356za5\254\212k\317j)3\213\257\303\0033,#\217$&\027<i+\261\010\262-\376\030f\0075\245.%\210\205Pw\341\360\373c;\305\215G\032\306\014\302B\206%\017\022P\307(\005\014\244\030\337\275\321\351\241\"\255\235\032\016\023\272\3016e\250\307\273\250\362A\242o4\252\257\213\206hg!H\022\246/E\337\024L\210\320\n@\016\017p\247[\023\276\305\372\340J\352\343\331ngL,fH\032\032crJ\004\210j,d\266\327~\326\211\311\325i<\030n\344J\336\256\003>[pCv\256\034\276\204\362-;\330-'@\217\016h\223*\226\374\310\36161\031\265\257*b\030+\266IPq\351\327\347f\025\252\262\022/rf&\231e]\232<\2636\352u\200\253\300\242\002\2542L\232E\211\250kX\034{\331SZ\"4\264\233i\250\273\003)>\212\230,Z}:l\270z\014m\305\334\005~GW\251\233N\215I\354\033\355)),\257\203&\344@\26510\207\237\364\366Rq\307\321\232\327\207\201\303\035\273@\014\354\316\312\034\260m\277T\334\342pU\006\315KQ\212\240\030\001\206\362;\346k\002\354\t\257C\035\026F\216s?nY\231\263\3314\031(kL^\"\260%\276k\204\0078\373\036\343\366{\276Ot\211\021(y)H\244\024\242\212L\233\221\025\251Z*X\2532q\353\266l\224\325n4\274\230\306\306h\353\232\233m\r\266\014\032`\332,\334\215\245\322\272T\360\242\n2\231N\016$NA""\266]\302(M\014`\r\256\026\007\320C\r\3557\2646u\267;\370\263\314$\227A\324^\035{\254\223\t\022\210Fy\344RZ\252\024\312'bw:\261\3202wA&\027\352L\201\244\221\243Q\353i[\304tA\255>\177&o\032^)K!\030\336Q\332/\023bh\316=\304M\271\014L\341\032\005y>J\360$rW\302\223\225 G\240x\321\320\025\203<b\224\253\022\315I\223m\235\354\360y(V\003\022\211OBX\321\226\254\215\314;\273\014t[8\027\336\364\013\006\"RdU\216\260\314/\021\265\310\312\001\261mM\332>\267\240\357\014\260\341\014u\241\255\0142\3167\216\361U\221\211\000\357*;\202\334\003&\031&\n2\301[O\0231\330S\346}\335\340\212\2602\340\355\251\305\016[\257\224\267\327tc1\335\273\257\306\330\344\346\354\307.\036\336\222\251\035c\2126\317\3059A\035\0033E:0!\201\327\"4\"FW\304\313|F \2145\0259/\013\274Y\203\337\010\035\335t\371\245)ll\315\223a2\230\017\002\267\022c\202l\322\357\213\347YR\256A}\003yc=;,\253\246\001\213\032\373A\315\230CO\n\t\031I\021\312\020S\3017pz30\323iZ\353\200\360\211\020\315\245MX\024\262\010\t\214p0\367\222\014\304B\372at1I%\211\230t\310A\232\t\315 \262J6`\267c\211\236%\036z\310 m\224 %\267i\247\034\205sF+~\210\013\364\346\022):\024\263)9\356\276S\271\313\222\027\033\023\030\300\032J\301\212\205\325\225^\212 \207>h(=\0043\003\003\002f\032\377\272\031Z\200[\n\332f\231\322\t\347\224\351\355\374\301\325\260\346A\260[\r\354\177\266XG\273\005y\325\255\215\017\202}!\233\t\366\346\340\245;9\363\305\254\222\237\201r\361i\203\320g\216\362\362%\034\r\347a\305\234\212y\334\226\205:nA\312]\313\177*\360\3136\030\347\201s=\334\221\034\231\354H\217\032\n\225Um\224\316\007\237\332N\306\320\014\033Z\231\362\031\r\n\253Q\244\350\\\027\273]\344'\022\205\03608\222\242\231\313\244\364\214\023L`0E\313\321S\270\025\210!\210;8\222\343|\242\323='\302\216\317G\332\367\331\370\345B:(\025\211\221/\206q)\220\341\024\356\350\212\22449\323\271f\202\024C\246\204\220F\225\032\223\325{\213!\341\016n\332>\026\3306\332I\254\233j\003\034\202#\346\203@=h\246R.a\234,D4\332\030\0070\340\rD\331\021\037\360\210\034C\367Q.\\\333\360\204\310&\324ZT""\272\007'\250\267,\267\315\367s\271\263]\216j\016\253\0011\223\362H\003\036l\237\242\253<c\216\344\035d\361\031UX+9\023\200\365\257\243\357\027\265~\260\241\303\357\017\3124\276e\233\311\251\245\242\350b'_\262\267\024G%\244\274\2545\377e\226\021\211\"d_W\"P\370\\\345\253\264\327\000\304\017\230\023\001\336W\007\212e\361}75\227e\371 \237\223\332\356Fc\211\026\200\366^\030\354x\351\033#\344\222(\226\321N\241\335ls\371\345l\246T\003\216\324<\257\243\3668\317\2730x\014\265\216s\365\024\300\272\260\317\211\227(\214`\353\230=\354\226\362 ~H\004\214O\202\t\017t\321)\030!\344w\341\243/`\2437\251\362\207E1\361\274n\367\217[<\233\341\264q\365\001\330\335\374\237}=\363\332k\261\266\373\261n\354\032\313^\376\3332\374\241\323<f\313 \365\0147\251\366s}\235\367\r}\247}\263kq\343\256G\264]\203\260\303ll3k\274~\350l\r\335c\355\272l\234\370\232r\300\2747\035\366\007.\021D\312(\217D9\253\375\311\256\270\310\273\024Pd\326\370\021\373\215\315q\256&\325\2328\373Ma\035\222t\234\270j\302\022\334>#\366k\336uxr\021\304s@\356\014D\034&\207\3021{\017T5\232M\201\322\201\201A\273S\303\301\254p\353<\261t\223\035\213\255\341\342\275\024\235\233\306\210\235\216\306#[\377kT\353\220.\262\035\275+O\337'fOvw\352\324\375\307.\023\256\301?\\\237\323\340cZ\342\035[7\003\357kz\213\256b\217\245\353\237\035\023\261\337\264u\235w\332\006\237\026\245\311\315\333m\356\r\375\241H\211\270*\352j1\250\020\321>\016\361\316\264\334\271\372\024\367\340\335W4\2433\264\027f\306i\314\337\342\307\226\211\365fW\261\r\341\225\234\332\343j\353\354-HP\340\267CG\371\275P\230$\345\273^c{\306\302=Y\252cY\334\307\206\341\000\025\350\227^\016\304\"\267\343\344\234/^|\360\313\3600\025O\351\321\372Y\256&Z\013\211c\260r\245\316K\347\030o\235\014\335\023\302\035U\324\272\233\272T)q\235v\334\371\213\3762\205U\345\336\332\r-\233\236\036\265\274\257\263^\257\t|\243\312\375W\221\212X\266\032|'S\221Z\370o\260\275\331\327\036lY5o$\265\251\311\013\340j@g*d4P\006\225N\231\341\315\365\214\363\234\232\200\322$Is\006\222\202\252>\007\356\263""\261\231\355\275\030Rn\341\303\3101D\026\014\031\246,\223\204\034\335\224\210\224.Tr0\304\244\245bO;I18BDW\205\355\nL&\240\242(d\254\221*\021\005$\323-<\245,\247\330\257|\365+\312\273\223\177\304\261\256\205\230\322\251\032\334\3358\326r\344\376B\257\324\355O\360\370<=\2360\313\310\360\274jk\340\206[\r\330\240\364\242\231\nEZ\322\235\257ee\255\274\215\253\2504\230\304\020ci\215=\337\301\255\333\205\345\377\033I;\236\036\177\377\027rE8P\220\032|^\033";
+    PyObject *data = __Pyx_DecompressString(cstring, 5112, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (4953 bytes) */
-const char* const cstring = "x\332\315Y\313[\333\326\266\347\341\020 9%N\010!I\333\310\204\000!\204\204\226<\232\246\351q\300$\356!\030\260I\332\323\323\253O\3302\250\330\222-\311<z\357\371.C\017=\324PC\017=\364\320\303\0165\324\220?\201?\341\376\326\336\222-\033C\317\351\235\234|FZ{\355\327\332\353\361[k+ob\207\0059m\312\031\301,\025r\262\240e\205\234\254\356\230\273\202y\240\t+\222.\304\237$\004\255 \353\222\251h\252\200_:\247\031\030\277\022\335\\\323TyM3e\301\334\225La\351\310\334E\267b\010\0319\247l\323\0149w$\030\246\256`\003\235\006\251\302zl\375\361\342\313EAR3\202.\377\212\255\r\301(m\247s\222a\310\006m\277]Rr\246\242\n\346QA6\346\205xV8\322J\202*\223\210\232P\300\270\340\004sWV\005C6\211\020\246%U\325L&\250\210\351\212\2723-d\024\035\233(\3732\315^\221r\206<\237h\236&+)99\223\330\227u]\311\310l\215\214\234\225J9\254\247\355\311l\025Y(\321q\267\217\204\365#UQ\025![R\3234\333`\207\360\004\231\037\036\026\204\250\220\326TS>4\205\274\244J;83\033\341\3612rZ\303\276\232N\222\230r\276\200\226\256@CZ\227\375\261\332\237\222@\3371^\341\035\234\375\nr\221\021\324\035AQ3J\032G\007\271\253\035\260\375\374\036\203\244\332\226IZ\260J\314%\262\272\226g\213\321?IO\0139i[\316\031\217\037?\206\341a\253W\302\304\366\221)O\0103\n\216\250\027t\031\326l\215\023$C\320\245\003\201\306\030\017\347\232+M\224\314\354\313\213&m\251JZ\313\220,x\0244\214\303t\001\212\223\232k$\217\362\333Z.%m\347dv\360M\331,\351\252w\366h7\235\223\213v\323\272q\221\331\331rM\305\363\235$\005\332\346\033\255\030&4\036\323uM\177\005\251\367T\355@\345K0\367\235g\202I\031\317\317\002\344+!\311\365\236\326\362\005%\027\364F\257#/\025\272t\246 jN;\200gmk%\330>_2L\262\032\"\213\264\t\227\363\245X_N\261\371\210U!\213\210\242\000d\316\020\034P\220t\343L\007\331\242\235\343i\363qF.\310jFVM\204\356\201\256 \360\275\350\322\324\177ep\036\346l\215ko\265\224\366J\370\304F\373\212z=#>\024\347\277\2272\031Q%\254\201\031\237\036N\363\327k\346\255\334Ep\216\200S|T\344\003Hg\020-\253\354yh\312\252AQ\363D,ps\026\216\016w\322\260&\353\317\3141\221""\204i\354\002D\311e\347\305\202d\356\032B\232\241\212\027\033p\032\223#\221\004\247`\200\247m\023\214\tY8YAI\357\345`=>\335`\342\374\251\005^\363\2604\264\222\236\226\337p,\233_\205Zt)\367\363D\316\324'\346\204\t\335\314\321\313P\362\023\277t\016\321\266Y\237V0\317\366\261\311\007M>\242MS\177\206+\317\021\030\264s;4:'t\256\305\342\177\316\013\351_~\021\027$}\207\364\226\336\r\220\363\257sZ\032\320\373f\2365\243KK\261\365Tb\223\336\311d\374\355j,\272\364\323\322j|)\272\274,F7\227\304\365\315\304zl3\025\217%\211\223LES\261N\336\026\032+\361\265\350j\260\003SWV\243\357\030\021\027W\243oc\253\342\307\350\352V\214\030k\261\037S\336Z-^B\\\212.\275gt\242sB2\261\231\352X\235\365\265\366\370\024\213\277{\237\362f\350i\021\177q\322\013\360\006\344\007\251\220\202?\277\205\224\233?\005\026ZZ\336\344\001\261\354\007O\223\363\001\016\270\224h\351e)\261\3366\223ii\211G\365\n\013\352%\036m\313>\316-\307Vc8a\273\026=f\247\"\227e,\220G \374&\223\240\261\265\245\304\262w:\217f\032\361\033\374\264\311\330z2\276\232XK\30667\023\233\261\037\327\243k\313\261e\350v3\276\226\214\007w\215\345rJ\301P\214\230J8\016m \355\306\n\306\232\246\347\245\234\267\347J2\250b\224\0338\025\323\002H\326\017\216\244\317\213\242L\001.\212^\343P1}Z\2273\245\264,\246Y(\371L\024\004\006\352\200v6\020\204\275`(\223/=\317J\231&\301\2723Hm\364\226\t\324\211\310Jzs|\026\t\224\336;\262)f\r\323'\367\344#\"\363\\\356yU\312\3637\014Co]\206<\210\257@\266\000\371V\312|\222\225\235]\323g\304\023M\n\270y\3507V\225=\031\257D\301g\254\353T\216\231\212l\240\301\263\305R+Q\370\243Z\252\021\251E\007,\3512#5\0255\000\247\nG\364\246<\017L<\320\245B\226\2119\017\334P\362\260\021\321\014\005\211\320\221\277\374\267\310\346p\224\"^\213*\021p\304\327\342\2518\202\323\013l\277\351\267\316:K\\\\\206\213n~\300\310d\nCD\337\315\3748\216\257}\214n\306\243k\251\266I\274\217\"5\266\374a=c\256K:<e\027\n7:\232\320\207\302\\\350,\277\303\205\316\0168\343N\235C(9A\001(\240;{H\305\235<\322_'\217\207\377V*\212\250\027?\224LB\334\000\234\254\305""\336\211\244\264v$YK\254\211\035\212#V\242\223\225\022}\310\365i\016/\324\n\302\r\265\333uJ\234\304\031N\222DyGT*\261\336\3447M\0062\036l\260\351x\267\215\340`\024\247y\311\237>\274M\254\256m\255\006\301\034\367\212x\036\n\315S\344g:\216\324Z)q\201{\264\013\276\236HvQa\273\031\316q\231?\362\230?v\230.\376R\220\024\275\213\263t\361\225n\256\"\256\363\232\247#A\237\303>+\362\371\003\317\312\256kT\237\020\034\243qt\210\277e\334\350\3045\300\333\246\234\335(\311%\206\345\233\037\272\247\345M\\R\340\312I9\307\263\335\246\\\310Iiy\225\312}6O>`8Ht2\226\352\310]\304\351\\\221x\360\237\266\364\314\375\251#gsGMj:\227>I\347\362C\2125\274\034-r\030]\007\322\371\335]X]\264\330u\320\031\rv\033Fy\246\033\237\345\235n\035\n\277\037u\355\342\350{AW\367i\270\016u\355\240\304\325\215\257\235/\202v\276\010\332\005\"\260\324\330\255\203\273\304\371=F\300q;|\270\205Ig\303=E\327\014\262\370\326\032/gb\313-\212\245\247XrK5J\005\\\023\tv\374/\005\376\220\216\241^\001\330\r|xn\347OJ\341R:-\027\020\367~\350\267R\206(z\237-\210\362\212\023\274q\001\304\323\200\034\250\243\251\2266p\315WvT\002D\211\253T2\216\324\264\242\0017t\255\204[\275lH%SK\243\324\316\261\225\230\2710.\235\361\256`\242\310>\026\320\013\243E\0057]\035\241\270-\245\367X\005\304\313 \257VH\303\322t\203\364\312\371\026\331Q\316S\207\004<\340\327\035\221\245.\357\346\351\275D~\001\025\317i\266\326o\266\272lQ\202\370\005\224>\006\257_\360T\201'\336m3\247l\023x\212\354\341\257\347\223\235\213\001SM9\255k\206\221\221L\211>\021dd\357\376\357\275\304\326g\200\263\234V5\332\275\217\025\247]\273Pj\263\256f\331\215\006!)\177e\224lV\006\314\003_\002$?L'\243\343H\315k8\335x\363\333\312N\t'\314(\373J\206\266\320\322\364Pq\017\246\2236\245\227Q\234\347\000O\370\351\034\222\301Q\375\352\\.\226\244\034\036\312>^4\001\260$\033i\251\200\213t\032?v&z\243\277$\373\307\366\213\345\254\222\325`e\231Ja*\232\263j\272\275\310\024\333\233\374\267@E\365\002\376\276\022\375\007~\006\375}\205\265Kj\232?M\r\327\352\035Ye\237\0303\376=\233\030\207\005\335""\253\315\275\272\\\024w|4\206\376\225\214\217\242\236-\024\265@\201\203G\300R,1\032\244Pv[W4Q\241H\360bL1\264\274\246\027v\225\264\207\255>\304r8\365J\206=(\023\246jfm\210\262w@A\234c\002\344\344\254I\177b\276\220\341\004\033\013\007\207\272\0169\203:T\005\013\344\216\374\340\240\2505\330\367\237\234\211M\362\022\"X\314\3138s[\364\021\317\224\274P'O\243R>\317l\217g\211\r\300\362\376\252\214\206\352\220\247\031\251\313\373t~\014\3225r\026\035W\r4J\242H\346\344O\350\001\007\203\014*\212\016\221%\014\377Y\322\266s^\246\300EE\365\257\022\"\010C3\274l\2405?p\230\355\312'l4\2302\330\303`\376MW\020q'\315n\"\001\301[r\023\305?f\361E\330)\230O\007\016D\244\261K\300n\230\264T!W2\n\032\240\376\200\016\002\325\323\216D\260z\247\240\227T\271P2v\275\257E\001\337\005y(\246w\345\364\236Q\312\363\026b\203\302\235\321\236\273\021i\262\242\211\250\222\312\276\355\310t\025\355\340t\334\005:z\273u\356{f\026E\212Rn\225\"\325alC]\207FZ\241K-\304\006\273\265\265\036\201\373[\2676_\337\277A\236-||\206|H$\2636Kk\206\337`\022\032\236\021X\232\347*\362\024\0055z\0247\263\316\276\337\266e-\217\305\232\236\005u\257T\324Yq\020\014\031=\357\301\031}z3d5\303\3120\317aA\371x\334*\316\304.\205\232\357\035\200QS\"\260=\303\340p\334\235\335\001\312AWC\342\316K\344\030:M\310Hz\206h\377\010<X\230(\354\201\324\357\205\007/\252\010I=\222\272J0\261\017zT\001\354\352\032%\023\023\311\177[\024i\r<\301<@\340\241\321\014\255@\224\231\310\243\220\256\231\375\371g=vug\217\326Q<T-\025\220+\345\022}\303)\001\032|\3151\360g\017\303\253\330\370\313+\322(`\014\252<\310\031X\005r\270\r\354\026f\370\1771\010\334\233\265\355_\305\205\247\201\370Z1La\226}\215\374\343A\000ko\204\261\247\024\220(9bt\316.\230\"\241o\373\022,\307\t\263\315!8\270\224c\343\036\366\310j)/`\320\253Wm\337\333H\364\314\253W\206\377\365\236>?O\005G7\257C\1778\262\363\036\324u\302\234@\n{\330\303f\030i\024\214x\363\252r\211\360\375\234I\353G\t\376Qy\366aOOp\304LG\317E\032\366>C0E\007\346\375\377t\356!\302yZ'\213\364P\316\356(\0269\257\205q\274\355-&z""\220\323\344\007\024$\3426\205\332\247+\3777Y\327zXn1\275|\324\323$\274\245\217#\2473=\227\256\226\277\267\"\326\002\032wz.\r\225\007+\303\326\003\347\336B-\\\233\252\367\272\241A\306\341\003F\317\0168\216\270\241+et\236\204\306\234\261\331j\244\272\340\206.\037\027\313C\225q+\314\373zO\205\036\020\017+\013n\337\r\347\306\264]\254\366\272}C\345\233\345l\345mE:\356=\231\270\357>\236w'\037\234~\325\323\177\303\271>eKv\321\355\033\255,U\212V\310\212\333\033'}\227\217\367\313\033\356\200`\367\332\367j\275\265\361z\270\036q#\023\364\353\373\254,\225\367+)\3547r\263\262A\217\217\326\242U\344\255\276Ag\020\263h\303\260\3237\341L|][8\375Go\317\245k\345b%TY\261&\255\214=]\205\254\336@\377<\243\316\350L\265\267\312\016\3615v8\250\354Z\022\235\367\252sU\260C\316\344b-z\314\326\275g\365Zw\354Eg\372e\275\267\036\306y\356O\272s\217O\027/>\214\363\331}{\301\216WI\304roy\254lBAC#\345b\363\301\317\304Z\301S\300\022W\311n\213\345b\333\376v\251\032\255n\264z\017*i\213\006_\367\233\031k\302\212\331gX+v\244\223\365\336\216\202%\020\353Y\245\267\022vz\236\325\376\321\010\237\256\366\366\364\337qn?\256nT%\267\357\266u\227\313\177\235\037\023\373\273}\327\234k\223v\324N\222\215\2034W\000\210\031g\346\257\215\336\306\370\357aw\340\262\333\367\245\363%\371\322L=R\207\177\\\257D*\317\255Qk\303\275q\333\272n-\004^w\355(\275\306,\323F{\264\365k\327\r\231\353Y\245\2572\345\214?\251BA'#\327\\\366;}y\216=\334\276/\234/\236\3256j\331\372\352\357\275\356\363\027M\003M\330\021\373\033g\356M]j\331\350\245\365\334\276S}^\033\253\231\365\305\372~\243\335\303\310 \375\307\337\224Wp\216\205\323\301\236\376\341N\336g]x\327\272\360\256v\341\r3\236\323\367M=\354.>;]\201\027_u\256|iI\326\276\363\340E\255\350\331\314\271\362\271\025\265\310\023>\247\210\275Z\211\"\016\230\027k\326\006\274}\246:S\213\370\001\337\354],\037VJ\026\331}\242\033\237\255wv\306\241E\273N\006\370\204\030!\220[V\304\307\214@\317\245\312F\027\356\000`\240=\344\234+\236\347To\325\006\tg\230Ws\356\026`\346\273\372\245\372V#\002\375\204""\346\340\366\037k\2043\363\014g\234\033\036\307\267\362%\353'\033\026$X\032(\313\314\2027\355\335j\266\266R\237d\246\r\332\357t\240'|\335\275\026>}\323\271\3305D\302\315J\326Z\266Cv\254:V5\317\3540\353\314F\033pk\002\244b[\230\257T#l\375\362\024i\300\035\276\346\277z\3511\200\240\213x\255+\276\034S\235\373\023b\356T6HU\024\255L\201\004\266f\371E\345>V\033\370K9\005\324\275mG\334\241\277\224?\221`\001\036&]\373\367'y\201\013+\223\202\240(8\233\017\376\375\365\005\216\252=\202=\342<YiH\247o\201\0177\375@GT\001\"k\037\353\257\033E\367\331\363\223\276\031\302\201K\307?W\372\201t!\200\306\003\004_h\304\031!\355_\016W\302\2259\353W\214\t\301}\335\020\300\343\276\375\2553\017\2608\t]\257<\261\303p\\\312/}c\225< \200k\331\035\270\212\340\230\254H\004&\354\007\003\366\017y\026\275t\234*\303\233\206\235a2B\324\017\321/\357\271S\323\356\364\314\351{\310;\013\177\353\273\344\\\032#\270tC\343\316\370#Jb\330>b\207\231X\316\365I\373\007\000^\010x\340\206\302Nx\322\231|\346<{\327(\236\204\306\255\021\344\263A\244\244\360I\337Co\251[\025\003\366\014\335vn\303x\035K=\260\377^-\272!\310\343/\365\334y\376\376w\234\361\266u\017\356>\016\335FN\372\006\216w\313\022\031\3527\250e\n\352\3049\177\250H\320\354 R`\370\244\2559f\233\325\227-o\344\007w\206n[a\210qG\260\007\354\014\374\357\316\335\326/4\\~D\256\344'\024\204\374\230s\023\362W\247j\241Z\274\276\341\303\3504\255\201\001\203=\360\212\270ss\276*U\367k\033\301\244\270kK\335\006\020\224?\263\006\2007\223\266\014\300\034e\263\332\343z\260\321{v*i\"l=\260\366\355Tu\264\332}R/\252\005\262\341\354#2\343\0170\343\225\362D\371\035\257.\006\252r\355E}\246\301B\356F9a-PB\203\257=\230j\376\034\362F\312g\010\211a\002W\257V\3614\303\361\346\263\362F9C\332'>%\275,K\371\327\302\356\2439z\002%6/\330\372s\246\341\261[\315\037\242z\220VMU\356\260\002%t\265\374\256\262\200\032d\316f\266\336G\000\306X\366\033\204\366\334\301[\225\342\t=XI\345\016\"R\236\302:\321\332\247\372\337\032\007\277K'\355\234bk\371\360\237X\372\t\001Z\355]\375\333\306\316\357\033'""\355\034\017r\356\333O\274\312\213i\211\252\223\026\301K=O\200ql\365#\354w\247\266X\373\227\317iZ\337\330\357\252\317j\375\230t\324\270\334\010\0107i/3\353_\251\277hDN\3329\013\\\270\273\326\264=\016\007f\302\315\220\325X<\215V?\325\226\353}\365\351\206/\343I_\277;\360\005\304\333 \314\036.\317\021\372:w)\352y4\220\265\021\260\366T\225\325\267\203\310\032\250R\335)\324\001\247\177\355\375w\323B\263veI\331e\230\370c}\243.]\220\020.\312\n\201\"f\334\352\207o/\333C\204;\323\366~u\253\326L3H\301\3560\031xx\244\374O\340\351\360(\253u\261+\352\327I\302B:\271\304\252\363\363\352\"\177\245\367\250\021g\253+\300\374P=\332Y\357\334\023\020\202\356\314\303\323\377\372\017\005S\377PCv\330\003\306;\270\320|\307\n\215\273\021\006\236\013\356\335\317[?\370\317,\253M\350\204\325\242\003\325\026O\227\001\025\217\310\271.\037\3777\317\234\250V\320\341\016`c:\313\320\r\270\370\252=\2141\003\310\222\356\000Kp?;O\337\302c\007F+\td\240\367T\241\237\260\364\373-\320{\337J\301eoV\225\332?\033\321&\302\373n\032\272g\025\035\341)<\374\333\306\236\263\261\351\206nT\276\367r \226\370\237\312\013\350e\020\271\330\371j\271\261\346l&/\232\3705\335^\254b`\"\222\257\235\255\256\325#\027M{\343\207Ts\332\323Z\257\263\360\2661\357\254oxW%\212\220\221J\221\210\021\272\222 \231\240L\035\303\365j\0201\210\362\340\373z\321}8{\372\272'4T\276\354\214\314\260\250\204vo\363\233D\256~\277\376S\243\025'\3434\313%kW\177DU.\371\366\353\007<D\375+\302\r\213\335\006\274W\373\335\000\351\243\313\205\t{\243|\377\312\253K\003\214\217\354r\013\306 \314\302\257M\2430\314\255j?\024=\340a\t\035r\250\342\335\235\006;\313\2471h\266\263|\002\357\004\244W\206\323\224\357\255\207\360\201\017\360\311G\365\024\325\211\314\340\316-v#\306\260\2516\204\205\2238W\356\322\231\355_j\021\200\312\375\031\244\027\311\177y\336\362\277,l\271!\274}\250\374G\370\332y\200\367\337\352fc\301\235\244\312\253s7\234c\302\376\262zX+\326{;`\234\211\022\350$\177}C\365\240\375\035\305\246\033\231\202\347D\273\211p\022\232\345\336Be\313dEe\241\036\010""\207T\365\013\036\240\201\200Ha\305\020\241\350\027\226\364\177\032\036\005\037";
-    PyObject *data = __Pyx_DecompressString(cstring, 4953, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (4965 bytes) */
+const char* const cstring = "x\332\315Y\313{\323\326\266\317\303\204$p\n\206\020\002\264E\016!\t!\004\322\206G)\245\307$\016\270'\304I\354@{zz\365)\266\234\250\330\222-\311y\364\336\363]\206\036z\250\241\206\036z\350\241\207\035j\250a\376\204\374\t\367\267\366\226lY1\3519\275\223\303\347Hk\257\375Z{=~km\3612qX\222\263\246\234\023\314J\251 \013Z^(\310\352\256\271'\230\007\232\260*\351B\362aJ\320J\262.\231\212\246\n\370e\013\232\201\361\253\361\255uM\225\3275S\026\314=\311\024\226\217\314=t+\206\220\223\013\312\016\315\220\013G\202a\352\n6\320i\220*l$6\036,=[\022$5'\350\362\257\330\332\020\214\312N\266 \031\206l\320\366;\025\245`*\252`\036\225dcAH\346\205#\255\"\2502\211\250\t%\214\013N0\367dU0d\223\010aFRU\315d\202\212\230\256\250\2733BN\321\261\211\262/\323\354U\251`\310\013\251\366i\362\222R\220s\251}Y\327\225\234\314\326\310\311y\251R\300z\332\007\231\255\"\013\025:\356\316\221\260q\244*\252\"\344+j\226f\033\354\020\236 \013\243\243\202\020\027\262\232j\312\207\246P\224Ti\027gf#<^N\316j\330W\323I\022S.\226\320\322\025hH\353\261?V\373S\022\350\273\306s\274\203\263\237C.2\202\272+(jN\311\342\350 \367\264\003\266\237\337c\220T;2I\013V\205\271D^\327\212l1\372'\351Y\241 \355\310\005\343\301\203\0070<l\365\\\230\33492\345IaV\301\021\365\222.\303\232\235q\202d\010\272t \320\030\343\336|{\245\311\212\231\177v\326\244mU\311j9\222\005\217\222\206q\230.@qR{\215\364QqG+d\244\235\202\314\016\276%\233\025]\365\316\036\357\245sr\321^Z7\3162;[\256\255x\276\223\244@\333|\243U\303\204\306\023\272\256\351\317!\365\007U;P\371\022\314}\027\230`R\316\363\263\000\371\\Hs\275g\265bI)\004\275\321\353(J\245\036\235\031\210Z\320\016\340Y;Z\005\266/V\014\223\254\206\310\"m\302\345|)6V2l>bU\310#\242(\000\2313\004\007\224$\3358\325A\266\350\346x\332|\220\223K\262\232\223U\023\241{\240+\010|/\2724\365_\031\\\2049;\343\272[\035\245=\027\336\263\321\276\242^\314\212\367\304\205\357\245\\NT\tk`\306G\2073\374\365\202y+w\021\234#\340\024\357\024\371\000\322\031D\313*{\036\232\262jP\324<\024K\334\234\245\243\303\335,\254\311""\372s\363L$a\006\273\000Q\n\371\005\261$\231{\206\220e\250\342\305\006\234\306\344H$\301)\030\340i;\004cB\036NVR\262\037\n\260\036\237n0q\376\324\002/xX\032ZE\317\312/9\226-\254A-\272T\370y\262`\352\223\363\302\244n\026\350e(\305\311_\302C\264\035\326\247\225\314\323}l\362A\233\217h\323\324\237\341\312\363\004\006\335\334\220F\347\205\360Z,\376\347\275\220\376\345\027qQ\322wIo\331\275\000\271\360\242\240e\001\275/\027X3\276\274\234\330\310\244\266\350\235N'_\255%\342\313?-\257%\227\343++b|kY\334\330Jm$\2662\311D\2328\351L<\223\010\363\266\321XM\256\307\327\202\035\230\272\272\026\177\315\210\244\270\026\177\225X\023\337\305\327\266\023\304XO\374\230\361\326\352\360R\342r|\371\r\243S\341\t\351\324V&\264:\353\353\354\361>\221|\375&\343\315\320\263\"\376\222\244\027\340\r\310\267R)\003\177~\005)\267~\n,\264\274\262\305\003b\305\017\2366\347-\034p9\325\321\313rj\243k&\323\3222\217\352U\026\324\313<\332V|\234[I\254%p\302n-z\314\260\"Wd,PD \374&\223\240\211\365\345\324\212w:\217f\032\361\033\374\264\351\304F:\271\226ZO'\266\266R[\211\0377\342\353+\211\025\350v+\271\236N\006wM\024\nJ\311P\214\204J8\016m \355&J\306\272\246\027\245\202\267\347j:\250b\224\0338\025\323\002H\326\017\216\244/\210\242L\001.\212^\343P1}Z\227s\225\254,fY(\371L\024\004\006\352\200n6\020\204\275`(\223/\275\300J\2316\301\272sHm\364\226\t\324\211\310Kz{|\036\t\224\336\273\262)\346\r\323'?\310GD\026\271\334\013\252T\344o\030\206\336\272\014y\020_\201l\001\362\225\224{/+\273{\246\317H\246\332\024p\363\320o\254)\037d\274R%\237\261\241S9f*\262\201\006\317\026\313\235D\341\217\352\250F\244\026\035\260\242\313\214\324T\324\000\234*\035\321\233\362<0\361@\227Jy&\346\002pC)\302FD3\024$BG\376\362\337\"\233\303Q\212x\035\252B\300\221\\Of\222\010N/\260\375\246\337:\355,Iq\005.\272\365\026#\323\031\014\021}7\363\3438\271\376.\276\225\214\257g\272&\361>\212\324\304\312\333\215\234\271!\351\360\224=(\334\0105\241\017\205\271\320i~\310\205N\0178\345N\341!\224\234\240\000\024\320\341\036Rq\230G\372\013\363x\370og\342""\210z\361m\305$\304\r\300\311z\342\265HJ\353F\222\365\324\272\030R\034\261RaVF\364!\327\2479\274P+\0107\324\356\326)qR\2478i\022\3455Q\231\324F\233\3376\031\310d\260\301\246\343\3355\202\203Q\222\346\245\177z\373*\265\266\276\275\026\004s\334+\222E(\264H\221\237\013\035\251\263R\352\014\367\350\026|#\225\356\241\302n3|\302e\376\310c\376\330az\370KIR\364\036\316\322\303Wz\271\212\270\301k\236P\202\376\004\373\264\310\237\036xZv]\243\372\204\340\030\215\243C\374\255\340F'\256\003\336\266\344\374fE\2560,\337z\333;-o\341\222\002WN\313\005\236\355\266\344RA\312\312kT\356\263y\362\001\303A\242\323\211L(w\021'\274\"\361\340?]\351\231\373S(gsGMk:\227>M\347\362C\2125\274\034-r\030\335\000\322\371\335=X=\264\330s\320)\r\366\032Fy\246\027\237\345\235^\035\n\277\037\365\354\342\350{FW\357i\270\016\365\354\240\304\325\213\257}Z\004\355\323\"hg\210\300Rc\257\016\356\022\237\3561\002\216\033\362\341\016&\235\016\367\014]3\310\342\333\353\274\234I\254t(\226\236\022\351m\325\250\224pM$\330\361\277\024\370CBC\275\002\260\027\370\360\334\316\237\224\302\245lV.!\356\375\320\357\244\014Q\364>[\020\345\025'x\343\002\210\247\0019PGS-m\340\232\257\354\252\004\210\022W\251d\034\251YE\003n\350Z\005\267z\331\220*\246\226E\251]`+1sa\\6\347]\301D\221},\240\027F\213\nn\272:BqG\312~`\025\020/\203\274Z!\013K\323\r\322+\347;d\250\234\247\016\tx\300\257;\"K]\336\315\323{\211\374\002*~\242\331Y\277\335\352\261E\005\342\227P\372\030\274~\301S\005\236x\267\315\202\262C\340)\262\207\277\236O\206\027\003\246\232rV\327\014#'\231\022}\"\310\311\336\375\337{\211\235\317\000\2479\235j\264w\037+N{v\241\324f]\355\262\033\rBR\376\312)\371\274\014\230\007\276\004H~\2300#t\244\3665\234n\274\305\035e\267\202\023\346\224}%G[hYz\250\270\007\323I\333\322\313(\316\013\200'\374t\016\311\340\250~u.\227+R\001\017e\037/\232\000X\222\215\254T\302E:\213\037;\023\275\321_\221\375c\373\305r^\311k\260\262L\2450\025\315y5\333]d\212\335M\376[\244\242z\021\177_\211\376\003?\203\376\276\302\332\0255\313\237\246\206k\365\256\254""\262O\2149\377\236M\214\303\222\356\325\346^].\212\273>\032C\377J\316GQ\317\026\212Z\242\300\301#`)\226\030\rR(\273\255+\232\250P$x1\246\030ZQ\323K{J\326\303V\037b9\234z%\303\007(\023\246jgm\210\362\341\200\202\270\300\004(\310y\223\376\304b)\307\t6\026\016\016u\035r\006u\250\n\026(\034\371\301AQk\260\357?\005\023\233\024%D\260X\224q\346\256\350#\236)y\241N\236F\245|\221\331\036\317\n\033\200\345\375U\031\r\325!O3R\227\367\351\374\030\244k\344,:\256\032hTD\221\314\311\237\320\003\016\006\031T\024\035\"K\030\376\263\242\355\024\274L\201\213\212\352_%D\020\206fx\331@k\177\3400\273\225O\330h0e\260\207\301\374\233\256 \342n\226\335D\002\202w\344&\212\177\314\342\213\260S0\237\016\034\210Hc\217\200\3350i\251R\241b\2244@\375\001\035\004\252\247\035\211`\365NI\257\250r\251b\354y_\213\002\276\013\362P\314\356\311\331\017F\245\310[\210\r\nwF{\356F\244\311\212&\242**\373\266#\323U4\304\t\335\005B\275\275:\367=3\213\"E)\267J\231\3520\266\241\256C#\235\320\245\026b\203\335\332:\217\300\375\255W\233\257\357\337 O\027>>C>$\222Y\233\2455\303o0\t\r\317\010,\315s\025y\212\202\032=\212\233Yg\337o\273\262\226\307bM\317\202\272W*\352\2548\010\206\214^\364\340\214>\275\031\262\232ce\230\347\260\240|<\356\024gb\217B\315\367\016\300\250)\021\330\236bp8\356\315\016\201r\320\325\220\270\213\0229\206N\023r\222\236#\332?\002\017\026&\n{ \365{\341\301\213*BR\217\244\256\nL\354\203\036U\000{\272F\311\304D\362\337\021EZ\003O0\017\020xh\264C+\020e&\362(\244kg\177\376Y\217]\335\331\243s\024\017U+%\344J\271B\337p*\200\006_s\014\374\331\303\360*6\376\362\2124\n\030\203*\017r\006V\201\034\356\000\273\205Y\376_\014\002\367fm\347Wq\361Q \276V\rS\230c_#\377x\020\300\332\033a|PJH\224\0341\302\263K\246H\350\333\275\004\313q\302\\{\010\016.\025\330\270{}\262Z)\n\030\364\374y\327\3676\022=\367\374\271\341\177\275\247\317\317\323\301\321\355\353\320\037\216\014\337\203zN\230\027Ha\367\372\330\014#\213\202\021o^U.\023\276\177b\322\306Q\212\177T\236\273\327\327\027\0341\033\3529K\303\336g\010\246\350\300\274""\377\237\316=D\370\224\326\311\"}\224\263C\305\"\347u0\216\267\275\305D\017r\332\374\200\202D\334\246P\373\364\344\377&\353Z\037\313-\246\227\217\372\332\204\267\364\307\330\311l\337\271\213\325\357\255\230\265\210\306\315\276s#\325\341\332\250u\327\271\275\330\2106\246\233\375nd\230q\370\200\261\323\003>\306\334\310\205*:\217#\343\316\370\\=V_t#\347?\226\253#\265\t+\312\373\372O\204>\020\367j\213\356\300U\347\352\214]\256\367\273\003#\325k\325|\355UM\372\330\177<y\307}\260\340N\335=\371\252o\360\252se\332\226\354\262;0V[\256\225\255\210\225\2647\217\007\316\177\334\257n\272C\202\335o\337n\3647&\232\321f\314\215M\322o\340\263\252T\335\257e\260\337\245k\265Mz\274\263\226\2542o\r\014;\303\230E\033F\235\201Ig\362\353\306\342\311?\372\373\316]\256\226k\221\332\2525e\345\354\231:d\365\006\372\347\031s\306f\353\375uv\210\257\261\303Am\317\222\350\274\027\235\213\202\035q\246\226\032\361\217l\335\333V\277u\323^rf\2365\373\233Q\234\347\316\224;\377\340d\351\354\3038\237\335\261\027\355d\235D\254\366W\307\253&\0244r\251Zn?\370\231X+x\nX\342\"\331m\251Z\356\332\337\256\324\343\365\315N\357A-k\321\340+~3gMZ\t\373\024k\325\216\205Yo\3548X\002\261\036\327\372kQ\247\357q\343\037\255\350\311Z\177\337\340M\347\306\203\372f]r\007nX\267\270\374W\3701\261\277;p\331\271<e\307\3554\3318Hs\005\200\230uf\377\332\352oM\374\036u\207\316\273\003_:_\222/\3156cM\370\307\225Z\254\366\304\032\2636\335\2537\254+\326b\340u\313\216\323k\3342m\264\307:\277n\335\220\271\036\327\006j\323\316\304\303:\024t|\351\262\313~'\317>a\017w\340\013\347\213\307\215\315F\276\271\366{\277\373\344i\333@\223v\314\376\306\231\177\331\224:6zf=\261o\326\2374\306\033fs\251\271\337\352\36602\310\340\307o\252\2538\307\342\311p\337\340h\230\367Y\017\336\345\036\274\213=x\243\214\347\014|\323\214\272K\217OV\341\305\027\235\013_Z\222\265\357\334}\332({6s.|n\305-\362\204\317)b/\326\342\210\003\346\305\232\265\to\237\255\3176b~\300\267{\227\252\207\265\212Ev\237\354\305g\353\235\236qh\321\256S\001>!F\004\344\266\025\3631#\320s""\256\266\331\203;\004\030\350\0169\347\202\3479\365\353\215a\302\031\346\325\234\273\r\230\371\256y\256\271\335\212A?\221y\270\375\273\006\341\314\002\303\031\347\252\307\361\255|\316\372\311\206\005\t\226\206\2522\263\3405{\257\236o\2546\247\230i\203\366;\031\352\213^q/GO^\206\027\273\214H\270V\313[+v\304N\324\307\353\346\251\035\346\234\271x\013nM\200T\356\n\363\325z\214\255_\235&\r\270\243\227\375W?=\206\020t1\257u\301\227c:\274?!\346nm\223TE\321\312\024H`kV\237\326\356`\265\241\277T3@\335\033v\314\035\371K\365=\t\026\340a\322\345\177\177\222\027\270\2602)\010\212\202\263\371\340?\330\\\344\250\332'\330\227\234\207\253-\351\344\025\360\341\232\037\350\210*@d\343]\363E\253\354>~r<0K8p\356\343\317\265A ]\004\240q\027\301\027\271\344\\\"\355\237\217\326\242\265y\353W\214\211\300}\335\010\300\343\216\375\255\263\000\2608\216\\\251=\264\243p\\\312/\003\343\265\" \200k\331\035\272\210\340\230\252I\004&\354\007\003\016\216x\026=\3671S\2057\215:\243d\204\270\037\242_\336v\247g\334\231\331\2237\220w\016\3766p\31697Np\351F&\234\211\373\224\304\260}\314\2162\261\234+S\366\017\000\274\010\360\300\215D\235\350\2243\365\330y\374\272U>\216LX\227\220\317\206\221\222\242\307\003\367\274\245\256\327\014\3303r\303\271\001\343\205\226\272k\377\275^v#\220\307_\352\211\363\344\315\3578\343\r\3536\334}\002\272\215\035\017\014}\334\253Jd\250\337\240\226i\250\023\347\374\241&A\263\303H\201\321\343\256\346\270m\326\237u\274\221\037\334\031\271aE!\306M\301\036\262s\360\277\233\267:\277\310h\365>\271\222\237P\020\362\343\3165\310_\237nD\032\311\346\246\017\2433\264\006\006\014\367\301+\222\316\265\205\272T\337ol\006\223\342\236-\365\032@P\376\330\032\002\336L\3312\000s\214\315\352\216\353\341V\377\351\251\244\211\250u\327\332\2673\365\261z\357I\375\250\026\310\206s\367\311\214?\300\214\027\252\223\325\327\274\272\030\252\313\215\247\315\331\026\013\271\253\325\224\265H\t\r\276vw\272\375s\310\033)\237!$F\t\\\275Z\305\323\014\307\233\317\252\233\325\034i\237\370\224\364\362,\345_\216\272\367""\347\351\t\224\330:c\353\317\231\206\307\257\267\177\210\352aZ5S\273\311\n\224\310\305\352\353\332\"j\220y\233\331z\037\001\230`\331o\030\332s\207\257\327\312\307\364`%\225;\214Hy\004\353\304\033\357\233\177k\035\374.\035ws\312\235\345\243\177b\351\207\004h\215\327\315o[\273\277o\036ws<\310\271c?\364*/\246%\252N:\004/\365<\001&\260\325\217\260\337\315\306R\343_>\247i}c\277\256?n\014b\322Q\353|+ \334\224\275\302\254\177\241\371\264\025;\356\346,r\341nY3\366\004\034\230\t7KVc\3614V\177\337Xi\0164gZ\276\214\307\003\203\356\320\027\020o\2230{\264:O\350\353\334\242\250\347\321@\326F\300\332\323uV\337\016#k\240Ju\247Q\007\234\374\265\377\337M\013\355\332\225%e\227a\342\217\315\315\246tFB8++\004\212\230\tk\020\276\275b\217\020\356\314\330\373\365\355F;\315 \005\273\243d\340\321K\325\177\002OG\307X\255\213]Q\277N\021\026\322\311%V\235\177\252.\362Wz\203\032q\256\276\n\314\2174\343\341z\347\266\200\020tg\357\235\374\327\177(\230\372\207\032\261\243\0360\336\304\205\346;Vh\334\2121\360\\to}\336\371\301\177\346XmB'\254\227\035\250\266|\262\002\250\270O\316u\376\343\177\363\314\211j\005\035\356\0206\246\263\214\\\205\213\257\331\243\0303\204,\351\016\261\004\367\263\363\350\025<vh\254\226B\006zC\025\3721K\277\337\002\275\367\255\014\\\366Z]i\374\263\025o#\274\357\246\221\333V\331\021\036\301\303\277m}p6\267\334\310\325\332\367^\016\304\022\377S{\n\275\014#\027;_\255\264\326\235\255\364Y\023\277\246\333\213U\016LD\362\265\363\365\365f\354\254i/\375\220jO{\324\350w\026_\265\026\234\215M\357\252D\021r\251V&\342\022]I\220LP\246\216\343z5\214\030Dy\360}\263\354\336\233;y\321\027\031\251\236w.\315\262\250\204vo\360\233D\241y\247\371S\253\023'\0234\313%k\327\177DU.\371\366\033\004<\304\375+\302U\213\335\006\274W\367\335\000\351\243\307\205\t{\243|\377\312\253K\003\214w\354r\013\3060\314\302\257Mc0\314\365\372 \024=\344a\t\257\231B\275(5\316_\240tA*\030\251y7\253\341pq5\016\275\207\213+\360\216AzE:M\371\336\272\007\017y\013\217\275\337\314P\025\311\334\301\271\316\356\313\0306\335\205""\277\220\306\271p\2134b\377\322\210\001r\356\314\"\371H\376\313\363\245\377eA\315\315\344\355C\227\003\004\267]\004\264\377\255i\266\026\335)\252\313\302\273\341\034\223\366\227\365\303F\271\331\037\002y&J\240\223\024\363\222\252E\373;\212\\76\r\277\212\367\022\34182\307}\211\212\232\251\232\312\200 \020,\231\372\027<|\003\341\222\301\212\021\302\330/,\351\377\000\260\277\020\023";
+    PyObject *data = __Pyx_DecompressString(cstring, 4965, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (11700 bytes) */
-const char* const bytes = ">Expected tuple of length two Far I/O operation on closed FARNoneNote that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Operation failedOverride the default token_type used by Pynini functions and classes.\n\n  A context manager and context decorator to temporarily override the default\n  token_type used by Pynini functions and classes.\n\n  Args:\n    token_type: A string indicating how the string is to be constructed from\n        arc labels---one of: \"byte\" (interprets arc labels as raw bytes),\n        \"utf8\" (interprets arc labels as Unicode code points), or a\n        SymbolTable.\n\n  Returns:\n    A context decorator that temporarily overrides the default token_type used\n    by Pynini.\n\n  Raises:\n    FstArgError: Unknown token type.\n  Read failedRead failed: String compilation failedString map compilation failedThe lower bound must be an integerUnknown PDT compose filter type: Unknown PDT parser type: Unknown arc type: Unknown context-dependent rewrite direction: Unknown context-dependent rewrite mode: Unknown mode: Unknown token type: Write failed: <(_)_.?add_note at 0x' at 0x<const pointer SymbolTableView disableenableextensions/_pynini.pyxgcisenabled, mode 'not self._paths cannot be converted to a Python object for picklingself._symbols cannot be converted to a Python object for pickling<stringsource>typing.Literal[\"ltr\", \"rtl\", \"sim\"]typing.Literal[\"obl\", \"opt\"]typing.Literal[\"r\", \"w\"]typing.Union[Fst, str]typing.Union[SymbolTableView, typing.Literal[\"byte\", \"utf8\"]]_1arg_patch_1arg_patch.<locals>.patchACCEPTORACCESSIBLEACYCLICADD_ARC_PROPERTIESADD_STATE_PROPERTIESADD_SUPERFINAL_PROPERTIESARC_FLAGSARC_I_LABEL_VALUEARC_NEXT_STATE_VALUEARC_NO_CACHEARC_O_LABEL_VALUEARC_SORT_PROPERTIESARC_VALUE_FLAGSARC_WEIGHT_VALUEArc_ArcIteratorArcMapTypeBINARY_PROPERTIESCDRewriteDirectionCDRewriteModeCOACCESSIBLECOPY_PROPER""TIESCYCLICComposeFilterContextDecoratorDELETE_ARC_PROPERTIESDELETE_STATE_PROPERTIESDeterminizeTypeENCODE_FLAGSENCODE_LABELSENCODE_WEIGHTSEPSILONSERROREXPANDEDEXTRINSIC_PROPERTIESEllipsisEncodeMapperEpsNormalizeTypeFST_PROPERTIESFarFileModeFarTypeFarFar.__enter__Far.__exit__Far.__reduce_cython__Far.__setstate_cython__Far.addFar.arc_typeFar.closeFar.closedFar.doneFar.errorFar.far_typeFar.findFar.get_fstFar.get_keyFar.modeFar.nameFar.nextFar.resetFstFstArgErrorFstBadWeightErrorFstIOErrorFstIndexErrorFstLikeFstOpErrorFstPropertiesFstStringCompilationErrorFst.__reduce__Fst.closureFst.concatFst.copyFst.from_pywrapfstFst.optimizeFst.pathsFst.readFst.read_from_stringFst.stringFst.unionINITIAL_ACYCLICINITIAL_CYCLICINTRINSIC_PROPERTIESI_DETERMINISTICI_EPSILONSI_LABEL_INVARIANT_PROPERTIESI_LABEL_SORTEDMPdtParenthesesMPdtParentheses.__iter__MPdtParentheses.__reduce_cython__MPdtParentheses.__setstate_cython__MPdtParentheses.add_tripleMPdtParentheses.copyMPdtParentheses.readMPdtParentheses.writeMUTABLE_MutableArcIteratorNEG_TRINARY_PROPERTIESNON_I_DETERMINISTICNON_O_DETERMINISTICNOT_ACCEPTORNOT_ACCESSIBLENOT_COACCESSIBLENOT_I_LABEL_SORTEDNOT_O_LABEL_SORTEDNOT_STRINGNOT_TOP_SORTEDNO_EPSILONSNO_I_EPSILONSNO_LABELNO_O_EPSILONSNO_STATE_IDNO_SYMBOLNULL_PROPERTIESNotImplementedO_DETERMINISTICO_EPSILONSO_LABEL_INVARIANT_PROPERTIESO_LABEL_SORTEDPOS_TRINARY_PROPERTIESPdtParenthesesPdtParentheses.__iter__PdtParentheses.__reduce_cython__PdtParentheses.__setstate_cython__PdtParentheses.add_pairPdtParentheses.copyPdtParentheses.readPdtParentheses.write_PointerSymbolTableView_PointerSymbolTableView.__reduce_cython___PointerSymbolTableView.__setstate_cython__ProjectType__Pyx_PyDict_NextRefQueueTypeRM_SUPERFINAL_PROPERTIESRandArcSelectionReplaceLabelTypeReweightTypeSET_ARC_PROPERTIESSET_FINAL_PROPERTIESSET_START_PROPERTIESSTATE_SORT_PROPERTIESSTRINGSortType_StateIteratorStateMapType_StringPathIterator_StringPathIterator.__reduce_cython___StringPathIterator.__setstate_cython___StringPathIterator.""done_StringPathIterator.error_StringPathIterator.ilabels_StringPathIterator.istring_StringPathIterator.istrings_StringPathIterator.items_StringPathIterator.next_StringPathIterator.olabels_StringPathIterator.ostring_StringPathIterator.ostrings_StringPathIterator.reset_StringPathIterator.weight_StringPathIterator.weightsSymbolTableSymbolTableViewTOP_SORTEDTRINARY_PROPERTIESTokenTypeUNWEIGHTEDUNWEIGHTED_CYCLESUnsupportedOperationWEIGHTEDWEIGHTED_CYCLESWEIGHT_INVARIANT_PROPERTIESWeightWeightLikeaccepaddadd_pairadd_triple__annotate__arc_typearcmaparcsortarg1argsassignmentastringasyncio.coroutinesautoccall_arc_labelingcdrewrite__class__cline_in_tracebackcloseclosedclosurecls_comp_patch_comp_patch.<locals>.patchcompact_symbol_tablecomposecompose_filter_compose_filter_compose_patch_compose_patch.<locals>.patchcompute_propsconcatconnectcontextlibcopy_copy_patch_copy_patch.<locals>.patchcreatecrossdatadecodedefaultdefault_token_typedefault_token_type.__enter__default_token_type.__exit__default_token_type.__init__determinize__dict___dictdifference_difference_patch_difference_patch.<locals>.patchdirectiondisambiguatedivide__doc__doneencode__enter__epsilon_on_replaceepsnormalizeequalequivalenterrorescapeexcexc_typeexc_value__exit__far_typefifofilenamefindfncfrom_pywrapfst_from_pywrapfstfstfst1_fst1fst2_fst2_fstfstsfsts2__func__functoolsgenerated_symbolsgenexprget_fstget_key__getstate___iidilabels__init__inputinput_token_typeintersectinvertio_is_coroutineisomorphicistringistringsitems__iter__keep_parentheseskeykwargsllabelleftleft_mpdtleft_paren_prefixleft_pdtleniently_composelineslowerltr__main__merge_symbol_table__metaclass__minimizemode__module__mpdt_composempdt_expandmpdt_reverse__mro_entries__mu__name__nameneither__new__next__next__nuoblolabelsopenoptimize_optsosostringostringsoutput_token_typepairsparenparenspatchpath_gcpathspdt_composepdt_expandpdt_parser_typepdt_replacepdt_reversepdt_shortestpathpluspoppower__prepare__projectprunepush_pynini_pywrapfst__pyx_checksum__pyx_r""esult__pyx_state__pyx_type__pyx_unpickle_Far__pyx_unpickle_MPdtParentheses__pyx_unpickle_PdtParentheses__pyx_vtable____qualname__queue_typerrandequivalentrandgenread_read_read_from_stringread_from_stringreadable__reduce____reduce_cython____reduce_ex__relabel_pairsrelabel_tablesreplaceresetresultresult_fstresult_parensreturn_arc_labelingreturn_labelreversereweightright_paren_prefixrmepsilonselfsend__set_name__setdefault__setstate____setstate_cython__shortestdistance_shortestdistance_patch_shortestdistance_patch.<locals>.patchshortestpathsigma_starstandardstart_paren_labelsstatestatemapstringstring_filestring_mapsuper_symbolssynchronizetautb__test__throwtimestoken_type_token_typetopsorttracebacktypingunionunion.<locals>.genexprupdateupperuse_setstatevaluevaluesweight_weightweightswrapswritablewritexbool (struct __pyx_obj_10_pywrapfst_Fst *, struct __pyx_obj_10_pywrapfst_Fst *, int __pyx_skip_dispatch, struct __pyx_opt_args_10_pywrapfst_equal *__pyx_optional_args)\000enum fst::ComposeFilter (std::string const &)\000enum fst::QueueType (std::string const &)\000enum fst::ReplaceLabelType (std::string const &, bool)\000fst::script::WeightClass (std::string const &, PyObject *)\000\000std::string (PyObject *)\000\000struct __pyx_obj_10_pywrapfst_MutableFst *(PyObject *, int __pyx_skip_dispatch, struct __pyx_opt_args_10_pywrapfst_replace *__pyx_optional_args)\000equal\000_get_compose_filter\000_get_queue_type\000_get_replace_label_type\000_get_WeightClass_or_one\000_get_WeightClass_or_zero\000path_tostring\000tostring\000replace\200!\360(\000\005\014\210?\230!\2301\200!\360\032\000\005\t\210\010\220\n\230%\320\0371\260\021\260&\270\001\330\004\010\210\010\220\n\230!\2301\200!\360\024\000\005\t\210\010\220\n\230%\320\0371\260\021\260&\270\001\200!\330\004\013\2101\200!\340\004\026\320\026*\250!\2501\330\004\007\200q\210\t\220\030\230\021\330\004\013\2101\200\001\360 \000\004\013\210)\2201\330\002\023\320\023'\240q\250\001\330\002\t\210\025\210f\220B\220a\200\001\340\"#\330-.""\330$%\3602\000\003\023\320\022&\240a\240q\330\002\024\220C\220q\230\004\230I\240Q\340\002\007\200v\210Q\330\006 \240\001\240\037\260\001\260\030\270\021\270!\330!\"\330!\"\330\002\016\210a\210v\220T\230\021\330\017\025\220Q\330\017\025\220V\2304\230q\330\017\025\220Q\330\002\010\320\010 \240\001\330\002\t\210\021\320\002\"\320\"3\2601\360\\\001\000\005\020\210q\220\004\220F\230$\230d\240'\250\021\330\004\010\320\010 \240\001\330\004\013\2101\200!\340\004\024\320\024(\250\001\250\021\330\004\013\2103\210a\210w\220h\230a\200!\330\004\014\320\014 \240\004\320$4\260A\200\001\330\002\t\210\037\230\001\230\032\2404\320'8\270\001\270\021\200\001\340#$\330,-\3604\000\003\023\320\022&\240a\240q\330\002\024\220C\220q\230\004\230I\240Q\340\002\007\200v\210Q\320\016#\2401\240I\250Q\330\002\010\210\001\210\026\210t\2201\330\t\017\210q\330\t\017\210q\330\t\017\210v\220T\230\021\330\t\017\210q\330\002\010\320\010 \240\001\330\002\t\210\021\200!\360\014\000\005\014\2104\210q\200\001\330\002\t\210\037\230\001\230\032\2404\240u\250A\250Q\200!\360\014\000\005\014\2104\210w\220c\230\021\200!\360\022\000\005\014\2104\210w\220d\230\"\230E\240\021\200!\360\022\000\005\014\2104\210w\220d\230\"\230F\240!\200!\360\022\000\005\014\2104\210w\220d\230\"\230H\240A\200!\360 \000\005\014\2105\220\001\220\021\320\0005\260\\\300\021\360L\001\000\003\032\320\031-\250Q\250a\330\002\031\230\033\240I\250Q\330\002\022\320\022&\240a\240u\250A\330\002\020\320\020$\240A\240S\250\001\330\002\020\320\020$\240A\240S\250\001\330\002\024\220C\220q\230\001\330\002(\320(@\300\001\300\030\310\021\330\006\007\330\002\036\320\0361\260\021\260(\270!\2701\330\002\022\220!\2206\230\024\230Q\330\023\031\230\022\2301\330\023\031\230\022\2301\330\023\031\230\033\240A\330\023\031\230\026\230t\2401\330\023\024\330\023\024\330\023\024\330\023\024\330\002\010\320\010 \240\001\330\002\t\210\021\200!\330\004\013\2105\220\002\220&\320\030/\250q\200\001\340\017\020\330\017\020\330\017\020\3608\000\003\023\320\022&\240a\240q\330""\002\024\220C\220q\230\004\230I\240Q\330\002\035\320\0355\260Q\260f\270L\310\001\33067\340\002\007\200v\210Q\320\016\"\240!\2409\320,>\270a\330\002\010\210\001\210\026\210t\2208\2306\240\032\2506\260\026\260t\2704\270v\300Q\330\002\010\320\010 \240\001\330\002\t\210\021\200\001\330\002\003\2009\210F\220!\2201\360\010\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\016\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\020\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\014\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\n\000\003\n\210\021\320\0029\270\021\33045\360F\001\000\005\014\320\013\036\230a\230v\320%7\260q\200!\360 \000\005\014\320\013\034\230A\230Q\200!\360\034\000\005\t\210\014\220A\220Q\330\004\013\2103\210o\230Q\230d\240(\250(\260!\200!\360\032\000\005\t\210\014\220A\220Q\330\004\013\2104\210x\220u\230A\200!\360\"\000\005\t\210\014\220A\220Q\330\004\013\2104\210x\220u\230A\230Q\200!\360\032\000\005\t\210\014\220A\220Q\330\004\013\2104\210x\220x\230q\200!\360$\000\005\t\210\014\220A\220Q\330\004\010\210\010\220\004\220A\220U\230!\200!\360\024\000\005\t\210\014\220A\220Q\330\004\010\210\010\220\005\220Q\200!\360\024\000\005\t\210\014\220A\220Q\330\004\010\210\010\220\006\220a\200!\340\004\024\320\024(\250\001\250\021\330\004\013\320\013$\240A\240S\250\001\250\027\260\010\270\001\200!\360\014\000\005\014\320\013$\240A\240U\250!\250=\270\005\270U\300!\200\001\330\004,\250A\250V\2601\200\001\360.\000\004\013\210)\320\023,\250A\250V\2601\330\002\024\220C\220q\230\005\230Y\240a\330\002\007\200q\210\006\210e\2208\2306\240\025\240h\250f\260F\270$\270a\330\002\010\320\010 \240\001\330\002\t\210\021\200\001\360\006\000\021\022\330\020\021\360>\000\004\013\210)\320\023,\250A\250V\2601\330\002\020\220\001\220\025\220f\230D\240\004\240E\250\026\250t\2601\330\002\024\220C\220q\230\005\230Y\240a\330\002*\320*A\300\021\330\006\016\210a\210q\340\002\007\200v\210Q\320\016#\2401\240F\250!\330\002\t\210\021\210&\220\005""\220Q\330\n\020\220\005\220Q\330\n\020\220\001\330\n\020\220\006\220d\230!\330\n\020\220\001\330\n\013\330\002\t\210\021\200\001\360&\000\004\013\210)\320\023,\250A\250V\2601\330\002\t\210\025\210g\220Q\220a\200!\360\022\000\005\t\210\014\220A\330\004\007\200t\2107\220#\220Q\330\006\r\210T\220\030\230\031\240!\330\t\r\210W\220C\220q\330\006\r\210T\220\030\230\031\240!\200!\360\020\000\005\t\210\014\220A\330\004\007\200t\2107\220#\220Q\330\006\r\210T\220\030\230\031\240!\330\t\r\210W\220C\220q\330\006\r\210T\220\030\230\031\240!\200\001\330\002\024\220C\220x\230q\240\001\330\002\010\320\010\036\230a\320\0371\260\021\260&\270\003\2701\330\002\t\210\021\320\000 \240\017\320/F\300a\360B\001\000\003\025\220C\220q\230\001\330\002\035\320\0354\260A\260V\270<\300q\33056\340\002(\250\001\330\002\005\200[\220\003\2201\330\004\022\320\022%\240Q\330\004\017\320\017 \240\001\330\007\021\220\021\220,\230j\250\001\330\004\034\230A\330\004\020\320\020#\240;\320.@\300\001\340\004\022\220/\240\021\240(\250!\2501\330\002\026\220m\2401\330\006\016\210a\210q\330\006\014\210F\220$\220a\330\006\007\330\006\007\330\006\007\360\006\000\003\t\320\010 \240\001\330\002\005\200T\210\021\330\004\n\320\n#\2401\240A\330\002\t\210\021\200\001\330\036\037\330&'\330'(\360H\001\000\003*\250\021\330\002\005\320\005\026\220c\230\021\330\004\030\320\030+\2501\330\004\020\320\020!\240\021\330\007\021\220\021\320\022$\240J\250a\330\004\"\240!\330\004\021\320\021$\320$5\3205G\300q\340\004\030\230\017\240q\250\010\260\001\260\021\340\002)\250\021\330\002\005\320\005\027\220s\230!\330\004\031\320\031,\250A\330\004\020\320\020!\240\021\330\007\021\220\021\320\022%\240Z\250q\330\004#\2401\330\004\021\320\021$\320$6\3206H\310\001\340\004\031\230\037\250\001\250\030\260\021\260!\340\002\006\200h\210a\330\004\007\200z\220\021\220&\230\001\330\006\014\210J\220a\220q\230\010\240\001\240\021\340\006\014\210J\220a\220q\230\010\240\001\240\026\240t\2508\2601\330\002\024\220C\220q\230\001\330\002\005\200T\320\t\031\230""\021\230!\330\032 \240\006\240d\250!\330\032\033\330\032\033\330\032\033\330\032\033\330\004\n\210+\220Q\220a\330\002\t\210\021\200!\360\"\000\005\026\320\025)\250\021\250&\260\004\260I\270Q\330\004\013\2105\220\002\220'\230\021\230!\200!\360\010\000\006\r\210I\320\025.\250a\250v\260Q\330\004\013\2103\210a\210w\220h\230h\240a\200!\360\010\000\006\r\210I\320\025.\250a\250v\260Q\330\004\022\220!\2205\230\006\230d\240$\240e\2506\260\024\260Q\330\004\013\320\013$\240A\240S\250\001\250\027\260\010\270\010\300\001\200!\360\010\000\006\r\210I\320\025.\250a\250v\260Q\340\004\031\230\021\230%\230v\240T\250\024\250Q\330\004\013\320\013$\240A\240S\250\001\250\027\260\010\270\010\300\001\200\001\330$%\330&'\330*+\330'(\360J\001\000\003\013\210\"\210G\320\023'\240q\250\006\250e\2607\270(\300!\330\002\t\210\023\210O\2301\230H\240A\240Q\330%&\330%&\330%&\330%&\320\002(\250\001\360L\001\000\005\t\210\n\220!\2201\330\004\013\2101\200\001\330\004\n\210+\220Q\200!\360\014\000\005\016\210Q\210d\220&\230\001\200\001\330\004-\250Q\250f\260A\200\001\330\020\021\330+,\330\020\021\330\020\021\360R\001\000\003\013\210\"\210G\320\023'\240q\250\006\250e\2607\270(\300!\330\002\t\210\034\220Q\220a\330\026\027\330\026\027\330\026\027\330\026\027\200\001\360\010\000\005\016\210T\220\032\2304\230q\330\004\014\210G\2201\220F\230,\240a\330\004\007\200v\210W\220E\230\024\230Q\330\010\022\220!\330\010\027\220q\340\010\027\220q\330\004\007\200q\330\010\017\320\0170\260\004\260A\260W\270K\300w\310a\340\010\017\320\0170\260\004\260A\260W\270K\300q\200\001\360\010\000\005\016\210T\220\021\330\004\014\210G\2201\220F\230,\240a\330\004\007\200v\210W\220E\230\024\230Q\330\010\022\220!\330\010\027\220q\340\010\027\220q\330\004\007\200q\330\010\017\320\017/\250t\2601\260G\270;\300g\310Q\340\010\017\320\017/\250t\2601\260G\270;\300a\200!\360\022\000\005#\240/\260\030\270\021\270!\330\004\n\210+\220T\230\021\330\004\n\210+\220T\230\021\330\004\013\2101\200\001\360\010\000\005\016\210T\220\030\230\024\230X\240T""\250\032\2604\260q\330\004\014\210G\2201\220F\230,\240a\330\004\007\200v\210W\220E\230\024\230Q\330\010\022\220!\330\010\027\220q\340\010\027\220t\2309\240G\2505\260\003\2604\260y\300\007\300q\330\004\007\200q\330\010\017\320\017$\240D\250\001\250\027\260\013\2707\300!\340\010\017\320\017$\240D\250\001\250\027\260\013\2701\200!\360\022\000\005\033\230'\240\030\250\021\250!\330\004\n\210(\220&\230\001\230\037\250\001\250\024\250W\260D\270\002\270'\300\021\330\004\013\2101\200\001\340\002\003\330\006\035\230X\240Q\240a\330\002\n\210,\220d\230!\320\033+\2501\330\002\t\210\021\200!\200\001\330\004!\240\021\240&\250\001\200!\330\004\010\210\006\210a\200\001\330&>\270a\360@\001\000\004\013\210)\320\023,\250A\250V\2601\330\002\020\220\001\220\025\220f\230D\240\004\240E\250\026\250t\2601\330\002\024\220C\220q\230\005\230Y\240a\340\002\007\200v\210Q\330\006\034\230A\230Q\330\0354\260A\260X\270Q\270a\330\002\t\210\021\210&\220\005\220Q\330\n\020\220\005\220Q\330\n\020\220\001\330\n\020\220\001\330\n\020\220\006\220d\230!\330\n\020\220\001\330\n\013\330\002\t\210\021\200\001\360&\000\003\023\320\022&\240a\240q\330\002\030\230\003\2301\230D\240\t\250\021\330\002'\240v\250U\260!\330\002\t\210\021\210&\220\004\220A\330\n\027\220q\330\n\017\210}\230A\330\n\024\220F\230$\230a\330\002\014\320\014$\240A\330\002\n\210,\220a\200\001\360 \000\003\023\320\022&\240a\240q\330\002\024\220C\220q\230\004\230I\240Q\330\002\t\210\021\210&\220\004\220H\230F\240*\250F\260&\270\004\270A\330\002\010\320\010 \240\001\330\002\t\210\021\200\001\330\037 \330'(\330()\360^\001\000\003*\250\021\330\002\005\320\005\026\220c\230\021\330\004\030\320\030+\2501\330\004\020\320\020!\240\021\330\007\021\220\021\320\022$\240J\250a\330\004\"\240!\330\004\021\320\021$\320$5\3205G\300q\340\004\030\230\017\240q\250\010\260\001\260\021\340\002)\250\021\330\002\005\320\005\027\220s\230!\330\004\031\320\031,\250A\330\004\020\320\020!\240\021\330\007\021\220\021\320\022%\240Z\250q\330\004#\2401\330\004\021\320\021$\320$6""\3206H\310\001\340\004\031\230\037\250\001\250\030\260\021\260!\330\002\024\220C\220q\230\t\240\021\330\002\005\200T\320\t\032\230!\230=\250\001\250\021\330\033!\240\026\240t\2501\330\033\034\330\033\034\330\033\034\330\033\034\330\004\n\210*\220A\220Q\330\002\t\210\021\250q\320\002'\240q\360D\001\000\005+\250!\330\004\007\200{\220#\220Q\330\006\024\320\024'\240q\330\006\021\320\021\"\240!\330\t\023\2201\220L\240\n\250!\330\006\036\230a\330\006\022\320\022%\240[\3200B\300!\340\006\024\220O\2401\240H\250A\250Q\340\004\007\200t\210;\220a\220v\230T\240\030\250\025\250i\260}\300A\330\006\014\210J\220a\220q\330\004\013\2101\200\001\340\004\037\230q\320 0\260\013\270;\300k\320QR\330\004\023\220?\240(\250!\2501\330\004\007\200|\2207\230!\330\0101\260\021\3202D\300N\320RS\330\004\013\2101\200\001\340\004\037\230q\320 0\260\013\270;\300k\320QR\330\004\023\2203\220h\230a\230q\330\004\007\200|\2207\230!\330\010%\240Q\240f\250N\270!\330\004\013\2101\200\001\340\004\037\230q\320 0\260\013\270;\300k\320QR\330\004\023\220>\240\030\250\021\250!\330\004\007\200|\2207\230!\330\0100\260\001\3201B\300.\320PQ\330\004\013\2101\200!\330\004\010\210\017\220q\200!\330\004\017\210q\200\001\360\"\000\003\n\210\026\210q\220\010\230\001\230\021\320\000?\270q\330)*\360<\000\004\t\210\007\320\017(\250\001\250\024\250Q\330\002\031\320\031-\250Q\250l\270#\270Y\300a\340\002\007\200v\210Q\330\006\030\230\001\230\021\330\031,\250A\250X\260Q\260a\330\002\024\220C\220q\230\003\2309\240A\330\002\022\220!\2206\230\023\230A\330\023\031\230\023\230A\330\023\031\230\033\240A\330\023\031\230\026\230t\2401\330\023\031\230\021\330\002\010\320\010 \240\001\330\002\t\210\021\200!\360\014\000\005\t\210\007\210t\2202\220U\230!\200!\360\014\000\005\t\210\007\210t\2202\220V\2301\200!\360\014\000\005\010\200t\2104\210w\220c\230\024\230T\240\027\250\003\2501\330\006\n\210(\220&\230\001\330\004\010\210\t\220\021\200!\360\022\000\005\010\200t\2107\220#\220Q\330\006\r\210T\220\030\230\026\230q\330\t\r\210W\220C\220q\330""\006\r\210T\220\030\230\026\230q\340\006\r\210Q\200!\360\034\000\005\010\200t\210?\230)\2401\240M\260\021\260+\270T\300\021\330\006\014\210J\220a\320\027'\240q\250\001\200!\360&\000\005#\240/\260\030\270\021\270!\330\004\007\200t\320\013\033\2309\240A\240]\260!\2601\330#(\250\006\250a\330#(\250\006\250a\330\006\014\210J\220a\220\177\240a\240q\330\004\013\2101\200!\360\034\000\005\010\200t\320\013\034\230I\240Q\240m\2601\260K\270t\3001\330$(\250\001\330\006\014\210J\220a\320\027'\240q\250\001\200!\360\022\000\005\"\240\036\250x\260q\270\001\330\004\n\210+\220T\230\021\330\004\013\2101\200!\360&\000\005\"\240\036\250x\260q\270\001\330\004\007\200t\210>\230\031\240!\240=\260\001\260\021\330!&\240f\250A\330\006\014\210J\220a\220\177\240a\240q\330\004\013\2101\200!\340\004*\250!\330\004\007\200z\220\021\220$\220n\240J\250a\330\006\036\230a\330\006\022\320\022%\240T\250\035\3206H\310\001\340\006\024\220O\2401\240H\250A\250T\260\021\330\004\020\220\001\220\035\230a";
+    #else /* compression: none (11730 bytes) */
+const char* const bytes = ">Expected tuple of length two Far I/O operation on closed FARNoneNote that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Operation failedOverride the default token_type used by Pynini functions and classes.\n\n  A context manager and context decorator to temporarily override the default\n  token_type used by Pynini functions and classes.\n\n  Args:\n    token_type: A string indicating how the string is to be constructed from\n        arc labels---one of: \"byte\" (interprets arc labels as raw bytes),\n        \"utf8\" (interprets arc labels as Unicode code points), or a\n        SymbolTable.\n\n  Returns:\n    A context decorator that temporarily overrides the default token_type used\n    by Pynini.\n\n  Raises:\n    FstArgError: Unknown token type.\n  Read failedRead failed: String compilation failedString map compilation failedThe lower bound must be an integerUnknown PDT compose filter type: Unknown PDT parser type: Unknown arc type: Unknown context-dependent rewrite direction: Unknown context-dependent rewrite mode: Unknown mode: Unknown token type: Write failed: <(_)_.?add_note at 0x' at 0x<const pointer SymbolTableView disableenableextensions/_pynini.pyxgcisenabled, mode 'not self._paths cannot be converted to a Python object for picklingself._symbols cannot be converted to a Python object for pickling<stringsource>typing.Literal[\"ltr\", \"rtl\", \"sim\"]typing.Literal[\"obl\", \"opt\"]typing.Literal[\"r\", \"w\"]typing.Union[Fst, str]typing.Union[SymbolTableView, typing.Literal[\"byte\", \"utf8\"]]_1arg_patch_1arg_patch.<locals>.patchACCEPTORACCESSIBLEACYCLICADD_ARC_PROPERTIESADD_STATE_PROPERTIESADD_SUPERFINAL_PROPERTIESARC_FLAGSARC_I_LABEL_VALUEARC_NEXT_STATE_VALUEARC_NO_CACHEARC_O_LABEL_VALUEARC_SORT_PROPERTIESARC_VALUE_FLAGSARC_WEIGHT_VALUEArc_ArcIteratorArcMapTypeBINARY_PROPERTIESCDRewriteDirectionCDRewriteModeCOACCESSIBLECOPY_PROPER""TIESCYCLICComposeFilterContextDecoratorDELETE_ARC_PROPERTIESDELETE_STATE_PROPERTIESDeterminizeTypeENCODE_FLAGSENCODE_LABELSENCODE_WEIGHTSEPSILONSERROREXPANDEDEXTRINSIC_PROPERTIESEllipsisEncodeMapperEpsNormalizeTypeFST_PROPERTIESFarFileModeFarTypeFarFar.__enter__Far.__exit__Far.__reduce_cython__Far.__setstate_cython__Far.addFar.arc_typeFar.closeFar.closedFar.doneFar.errorFar.far_typeFar.findFar.get_fstFar.get_keyFar.modeFar.nameFar.nextFar.resetFstFstArgErrorFstBadWeightErrorFstIOErrorFstIndexErrorFstLikeFstOpErrorFstPropertiesFstStringCompilationErrorFst.__reduce__Fst.closureFst.concatFst.copyFst.from_pywrapfstFst.optimizeFst.pathsFst.readFst.read_from_stringFst.stringFst.unionINITIAL_ACYCLICINITIAL_CYCLICINTRINSIC_PROPERTIESI_DETERMINISTICI_EPSILONSI_LABEL_INVARIANT_PROPERTIESI_LABEL_SORTEDMPdtParenthesesMPdtParentheses.__iter__MPdtParentheses.__reduce_cython__MPdtParentheses.__setstate_cython__MPdtParentheses.add_tripleMPdtParentheses.copyMPdtParentheses.readMPdtParentheses.writeMUTABLE_MutableArcIteratorNEG_TRINARY_PROPERTIESNON_I_DETERMINISTICNON_O_DETERMINISTICNOT_ACCEPTORNOT_ACCESSIBLENOT_COACCESSIBLENOT_I_LABEL_SORTEDNOT_O_LABEL_SORTEDNOT_STRINGNOT_TOP_SORTEDNO_EPSILONSNO_I_EPSILONSNO_LABELNO_O_EPSILONSNO_STATE_IDNO_SYMBOLNULL_PROPERTIESNotImplementedO_DETERMINISTICO_EPSILONSO_LABEL_INVARIANT_PROPERTIESO_LABEL_SORTEDPOS_TRINARY_PROPERTIESPdtParenthesesPdtParentheses.__iter__PdtParentheses.__reduce_cython__PdtParentheses.__setstate_cython__PdtParentheses.add_pairPdtParentheses.copyPdtParentheses.readPdtParentheses.write_PointerSymbolTableView_PointerSymbolTableView.__reduce_cython___PointerSymbolTableView.__setstate_cython__ProjectType__Pyx_PyDict_NextRefQueueTypeRM_SUPERFINAL_PROPERTIESRandArcSelectionReplaceLabelTypeReweightTypeSET_ARC_PROPERTIESSET_FINAL_PROPERTIESSET_START_PROPERTIESSTATE_SORT_PROPERTIESSTRINGSortType_StateIteratorStateMapType_StringPathIterator_StringPathIterator.__reduce_cython___StringPathIterator.__setstate_cython___StringPathIterator.""done_StringPathIterator.error_StringPathIterator.ilabels_StringPathIterator.istring_StringPathIterator.istrings_StringPathIterator.items_StringPathIterator.next_StringPathIterator.olabels_StringPathIterator.ostring_StringPathIterator.ostrings_StringPathIterator.reset_StringPathIterator.weight_StringPathIterator.weightsSymbolTableSymbolTableViewTOP_SORTEDTRINARY_PROPERTIESTokenTypeUNWEIGHTEDUNWEIGHTED_CYCLESUnsupportedOperationWEIGHTEDWEIGHTED_CYCLESWEIGHT_INVARIANT_PROPERTIESWeightWeightLikeaccepaddadd_pairadd_triple__annotate__arc_typearcmaparcsortarg1argsassignmentastringasyncio.coroutinesautoccall_arc_labelingcdrewrite__class__cline_in_tracebackcloseclosedclosurecls_comp_patch_comp_patch.<locals>.patchcompact_symbol_tablecomposecompose_filter_compose_filter_compose_patch_compose_patch.<locals>.patchcompute_propsconcatconnectcontextlibcopy_copy_patch_copy_patch.<locals>.patchcreatecrossdatadecodedefaultdefault_token_typedefault_token_type.__enter__default_token_type.__exit__default_token_type.__init__determinize__dict___dictdifference_difference_patch_difference_patch.<locals>.patchdirectiondisambiguatedivide__doc__doneencode__enter__epsilon_on_replaceepsnormalizeequalequivalenterrorescapeexcexc_typeexc_value__exit__far_typefifofilenamefindfncfrom_pywrapfst_from_pywrapfstfstfst1_fst1fst2_fst2_fstfstsfsts2__func__functoolsgenerated_symbolsgenexprget_fstget_key__getstate___iidilabels__init__inputinput_token_typeintersectinvertio_is_coroutineisomorphicistringistringsitems__iter__keep_parentheseskeykwargsllabelleftleft_mpdtleft_paren_prefixleft_pdtleniently_composelineslowerltr__main__merge_symbol_table__metaclass__minimizemode__module__mpdt_composempdt_expandmpdt_reverse__mro_entries__mu__name__nameneither__new__next__next__nuoblolabelsopenoptimize_optsosostringostringsoutput_token_typepairsparenparenspatchpath_gcpathspdt_composepdt_expandpdt_parser_typepdt_replacepdt_reversepdt_shortestpathpluspoppower__prepare__projectprunepush_pynini_pywrapfst__pyx_checksum__pyx_r""esult__pyx_state__pyx_type__pyx_unpickle_Far__pyx_unpickle_MPdtParentheses__pyx_unpickle_PdtParentheses__pyx_vtable____qualname__queue_typerrandequivalentrandgenread_read_read_from_stringread_from_stringreadable__reduce____reduce_cython____reduce_ex__relabel_pairsrelabel_tablesreplaceresetresultresult_fstresult_parensreturn_arc_labelingreturn_labelreversereweightright_paren_prefixrmepsilonselfsend__set_name__setdefault__setstate____setstate_cython__shortestdistance_shortestdistance_patch_shortestdistance_patch.<locals>.patchshortestpathsigma_starstandardstart_paren_labelsstatestatemapstringstring_filestring_mapsuper_symbolssynchronizetautb__test__throwtimestoken_type_token_typetopsorttracebacktypingunionunion.<locals>.genexprupdateupperuse_setstatevaluevaluesweight_weightweightswrapswritablewritexbool (struct __pyx_obj_10_pywrapfst_Fst *, struct __pyx_obj_10_pywrapfst_Fst *, int __pyx_skip_dispatch, struct __pyx_opt_args_10_pywrapfst_equal *__pyx_optional_args)\000enum fst::ComposeFilter (std::string const &)\000enum fst::QueueType (std::string const &)\000enum fst::ReplaceLabelType (std::string const &, bool)\000fst::script::WeightClass (std::string const &, PyObject *)\000\000std::string (PyObject *)\000\000struct __pyx_obj_10_pywrapfst_MutableFst *(PyObject *, int __pyx_skip_dispatch, struct __pyx_opt_args_10_pywrapfst_replace *__pyx_optional_args)\000equal\000_get_compose_filter\000_get_queue_type\000_get_replace_label_type\000_get_WeightClass_or_one\000_get_WeightClass_or_zero\000path_tostring\000tostring\000replace\200!\360(\000\005\014\210?\230!\2301\200!\360\032\000\005\t\210\010\220\n\230%\320\0371\260\021\260&\270\001\330\004\010\210\010\220\n\230!\2301\200!\360\024\000\005\t\210\010\220\n\230%\320\0371\260\021\260&\270\001\200!\330\004\013\2101\200!\340\004\026\320\026*\250!\2501\330\004\007\200q\210\t\220\030\230\021\330\004\013\2101\200\001\360 \000\004\013\210)\2201\330\002\023\320\023'\240q\250\001\330\002\t\210\025\210f\220B\220a\200\001\340\"#\330-.""\330$%\3602\000\003\023\320\022&\240a\240q\330\002\024\220C\220q\230\004\230I\240Q\340\002\007\200v\210Q\330\006 \240\001\240\037\260\001\260\030\270\021\270!\330!\"\330!\"\330\002\016\210a\210v\220T\230\021\330\017\025\220Q\330\017\025\220V\2304\230q\330\017\025\220Q\330\002\010\320\010 \240\001\330\002\t\210\021\320\002\"\320\"3\2601\360\\\001\000\005\020\210q\220\004\220F\230$\230d\240'\250\021\330\004\010\320\010 \240\001\330\004\013\2101\200!\340\004\024\320\024(\250\001\250\021\330\004\013\2103\210a\210w\220h\230a\200!\330\004\014\320\014 \240\004\320$4\260A\200\001\330\002\t\210\037\230\001\230\032\2404\320'8\270\001\270\021\200\001\340#$\330,-\3604\000\003\023\320\022&\240a\240q\330\002\024\220C\220q\230\004\230I\240Q\340\002\007\200v\210Q\320\016#\2401\240I\250Q\330\002\010\210\001\210\026\210t\2201\330\t\017\210q\330\t\017\210q\330\t\017\210v\220T\230\021\330\t\017\210q\330\002\010\320\010 \240\001\330\002\t\210\021\200!\360\014\000\005\014\2104\210q\200\001\330\002\t\210\037\230\001\230\032\2404\240u\250A\250Q\200!\360\014\000\005\014\2104\210w\220c\230\021\200!\360\022\000\005\014\2104\210w\220d\230\"\230E\240\021\200!\360\022\000\005\014\2104\210w\220d\230\"\230F\240!\200!\360\022\000\005\014\2104\210w\220d\230\"\230H\240A\200!\360 \000\005\014\2105\220\001\220\021\320\0005\260\\\300\021\360L\001\000\003\032\320\031-\250Q\250a\330\002\031\230\033\240I\250Q\330\002\022\320\022&\240a\240u\250A\330\002\020\320\020$\240A\240S\250\001\330\002\020\320\020$\240A\240S\250\001\330\002\024\220C\220q\230\001\330\002(\320(@\300\001\300\030\310\021\330\006\007\330\002\036\320\0361\260\021\260(\270!\2701\330\002\022\220!\2206\230\024\230Q\330\023\031\230\022\2301\330\023\031\230\022\2301\330\023\031\230\033\240A\330\023\031\230\026\230t\2401\330\023\024\330\023\024\330\023\024\330\023\024\330\002\010\320\010 \240\001\330\002\t\210\021\200!\330\004\013\2105\220\002\220&\320\030/\250q\200\001\340\017\020\330\017\020\330\017\020\3608\000\003\023\320\022&\240a\240q\330""\002\024\220C\220q\230\004\230I\240Q\330\002\035\320\0355\260Q\260f\270L\310\001\33067\340\002\007\200v\210Q\320\016\"\240!\2409\320,>\270a\330\002\010\210\001\210\026\210t\2208\2306\240\032\2506\260\026\260t\2704\270v\300Q\330\002\010\320\010 \240\001\330\002\t\210\021\200\001\330\002\003\2009\210F\220!\2201\360\010\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\016\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\020\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\014\000\003\n\210\021\200\001\330\002\003\2009\210F\220!\2201\360\n\000\003\n\210\021\320\0029\270\021\33045\360F\001\000\005\014\320\013\036\230a\230v\320%7\260q\200!\360 \000\005\014\320\013\034\230A\230Q\200!\360\034\000\005\t\210\014\220A\220Q\330\004\013\2103\210o\230Q\230d\240(\250(\260!\200!\360\032\000\005\t\210\014\220A\220Q\330\004\013\2104\210x\220u\230A\200!\360\"\000\005\t\210\014\220A\220Q\330\004\013\2104\210x\220u\230A\230Q\200!\360\032\000\005\t\210\014\220A\220Q\330\004\013\2104\210x\220x\230q\200!\360$\000\005\t\210\014\220A\220Q\330\004\010\210\010\220\004\220A\220U\230!\200!\360\024\000\005\t\210\014\220A\220Q\330\004\010\210\010\220\005\220Q\200!\360\024\000\005\t\210\014\220A\220Q\330\004\010\210\010\220\006\220a\200!\340\004\024\320\024(\250\001\250\021\330\004\013\320\013$\240A\240S\250\001\250\027\260\010\270\001\200!\360\014\000\005\014\320\013$\240A\240U\250!\250=\270\005\270U\300!\200\001\330\004,\250A\250V\2601\200\001\360.\000\004\013\210)\320\023,\250A\250V\2601\330\002\024\220C\220q\230\005\230Y\240a\330\002\007\200q\210\006\210e\2208\2306\240\025\240h\250f\260F\270$\270a\330\002\010\320\010 \240\001\330\002\t\210\021\200\001\360\006\000\021\022\330\020\021\360>\000\004\013\210)\320\023,\250A\250V\2601\330\002\020\220\001\220\025\220f\230D\240\004\240E\250\026\250t\2601\330\002\024\220C\220q\230\005\230Y\240a\330\002*\320*A\300\021\330\006\016\210a\210q\340\002\007\200v\210Q\320\016#\2401\240F\250!\330\002\t\210\021\210&\220\005""\220Q\330\n\020\220\005\220Q\330\n\020\220\001\330\n\020\220\006\220d\230!\330\n\020\220\001\330\n\013\330\002\t\210\021\200\001\360&\000\004\013\210)\320\023,\250A\250V\2601\330\002\t\210\025\210g\220Q\220a\200!\360\022\000\005\t\210\014\220A\330\004\007\200t\2107\220#\220Q\330\006\r\210T\220\030\230\031\240!\330\t\r\210W\220C\220q\330\006\r\210T\220\030\230\031\240!\200!\360\020\000\005\t\210\014\220A\330\004\007\200t\2107\220#\220Q\330\006\r\210T\220\030\230\031\240!\330\t\r\210W\220C\220q\330\006\r\210T\220\030\230\031\240!\200\001\330\002\024\220C\220x\230q\240\001\330\002\010\320\010\036\230a\320\0371\260\021\260&\270\003\2701\330\002\t\210\021\320\000 \240\017\320/F\300a\360B\001\000\003\025\220C\220q\230\001\330\002\035\320\0354\260A\260V\270<\300q\33056\340\002(\250\001\330\002\005\200[\220\003\2201\330\004\022\320\022%\240Q\330\004\017\320\017 \240\001\330\007\021\220\021\220,\230j\250\001\330\004\034\230A\330\004\020\320\020#\240;\320.@\300\001\340\004\022\220/\240\021\240(\250!\2501\330\002\026\220m\2401\330\006\016\210a\210q\330\006\014\210F\220$\220a\330\006\007\330\006\007\330\006\007\360\006\000\003\t\320\010 \240\001\330\002\005\200T\210\021\330\004\n\320\n#\2401\240A\330\002\t\210\021\200\001\330\036\037\330&'\330'(\360H\001\000\003*\250\021\330\002\005\320\005\026\220c\230\021\330\004\030\320\030+\2501\330\004\020\320\020!\240\021\330\007\021\220\021\320\022$\240J\250a\330\004\"\240!\330\004\021\320\021$\320$5\3205G\300q\340\004\030\230\017\240q\250\010\260\001\260\021\340\002)\250\021\330\002\005\320\005\027\220s\230!\330\004\031\320\031,\250A\330\004\020\320\020!\240\021\330\007\021\220\021\320\022%\240Z\250q\330\004#\2401\330\004\021\320\021$\320$6\3206H\310\001\340\004\031\230\037\250\001\250\030\260\021\260!\340\002\006\200h\210a\330\004\007\200z\220\021\220&\230\001\330\006\014\210J\220a\220q\230\010\240\001\240\021\340\006\014\210J\220a\220q\230\010\240\001\240\026\240t\2508\2601\330\002\024\220C\220q\230\001\330\002\005\200T\320\t\031\230""\021\230!\330\032 \240\006\240d\250!\330\032\033\330\032\033\330\032\033\330\032\033\330\004\n\210+\220Q\220a\330\002\t\210\021\200!\360\"\000\005\026\320\025)\250\021\250&\260\004\260I\270Q\330\004\013\2105\220\002\220'\230\021\230!\200!\360\010\000\006\r\210I\320\025.\250a\250v\260Q\330\004\013\2103\210a\210w\220h\230h\240a\200!\360\010\000\006\r\210I\320\025.\250a\250v\260Q\330\004\022\220!\2205\230\006\230d\240$\240e\2506\260\024\260Q\330\004\013\320\013$\240A\240S\250\001\250\027\260\010\270\010\300\001\200!\360\010\000\006\r\210I\320\025.\250a\250v\260Q\340\004\031\230\021\230%\230v\240T\250\024\250Q\330\004\013\320\013$\240A\240S\250\001\250\027\260\010\270\010\300\001\200\001\330$%\330&'\330*+\330'(\360J\001\000\003\013\210\"\210G\320\023'\240q\250\006\250e\2607\270(\300!\330\002\t\210\023\210O\2301\230H\240A\240Q\330%&\330%&\330%&\330%&\320\002(\250\001\360L\001\000\005\t\210\n\220!\2201\330\004\013\2101\200\001\330\004\n\210+\220Q\200!\360\014\000\005\016\210Q\210d\220&\230\001\200\001\330\004-\250Q\250f\260A\200\001\330\020\021\330+,\330\020\021\330\020\021\360R\001\000\003\013\210\"\210G\320\023'\240q\250\006\250e\2607\270(\300!\330\002\t\210\034\220Q\220a\330\026\027\330\026\027\330\026\027\330\026\027\200\001\360\010\000\005\016\210T\220\032\2304\230q\330\004\014\210G\2201\220F\230,\240a\330\004\007\200v\210W\220E\230\024\230Q\330\010\022\220!\330\010\027\220q\340\010\027\220q\330\004\007\200q\330\010\017\320\0170\260\004\260A\260W\270K\300w\310a\340\010\017\320\0170\260\004\260A\260W\270K\300q\200\001\360\010\000\005\016\210T\220\021\330\004\014\210G\2201\220F\230,\240a\330\004\007\200v\210W\220E\230\024\230Q\330\010\022\220!\330\010\027\220q\340\010\027\220q\330\004\007\200q\330\010\017\320\017/\250t\2601\260G\270;\300g\310Q\340\010\017\320\017/\250t\2601\260G\270;\300a\200!\360\022\000\005#\240/\260\030\270\021\270!\330\004\n\210+\220T\230\021\330\004\n\210+\220T\230\021\330\004\013\2101\200\001\360\010\000\005\016\210T\220\030\230\024\230X\240T""\250\032\2604\260q\330\004\014\210G\2201\220F\230,\240a\330\004\007\200v\210W\220E\230\024\230Q\330\010\022\220!\330\010\027\220q\340\010\027\220t\2309\240G\2505\260\003\2604\260y\300\007\300q\330\004\007\200q\330\010\017\320\017$\240D\250\001\250\027\260\013\2707\300!\340\010\017\320\017$\240D\250\001\250\027\260\013\2701\200!\360\022\000\005\033\230'\240\030\250\021\250!\330\004\n\210(\220&\230\001\230\037\250\001\250\024\250W\260D\270\002\270'\300\021\330\004\013\2101\200\001\340\002\003\330\006\035\230X\240Q\240a\330\002\n\210,\220d\230!\320\033+\2501\330\002\t\210\021\200!\200\001\330\004!\240\021\240&\250\001\200!\330\004\010\210\006\210a\200\001\330&>\270a\360@\001\000\004\013\210)\320\023,\250A\250V\2601\330\002\020\220\001\220\025\220f\230D\240\004\240E\250\026\250t\2601\330\002\024\220C\220q\230\005\230Y\240a\340\002\007\200v\210Q\330\006\034\230A\230Q\330\0354\260A\260X\270Q\270a\330\002\t\210\021\210&\220\005\220Q\330\n\020\220\005\220Q\330\n\020\220\001\330\n\020\220\001\330\n\020\220\006\220d\230!\330\n\020\220\001\330\n\013\330\002\t\210\021\200\001\360&\000\003\023\320\022&\240a\240q\330\002\030\230\003\2301\230D\240\t\250\021\330\002'\240v\250U\260!\330\002\t\210\021\210&\220\004\220A\330\n\027\220q\330\n\017\210}\230A\330\n\024\220F\230$\230a\330\002\014\320\014$\240A\330\002\n\210,\220a\200\001\360 \000\003\023\320\022&\240a\240q\330\002\024\220C\220q\230\004\230I\240Q\330\002\t\210\021\210&\220\004\220H\230F\240*\250F\260&\270\004\270A\330\002\010\320\010 \240\001\330\002\t\210\021\200\001\330\037 \330'(\330()\360^\001\000\003*\250\021\330\002\005\320\005\026\220c\230\021\330\004\030\320\030+\2501\330\004\020\320\020!\240\021\330\007\021\220\021\320\022$\240J\250a\330\004\"\240!\330\004\021\320\021$\320$5\3205G\300q\340\004\030\230\017\240q\250\010\260\001\260\021\340\002)\250\021\330\002\005\320\005\027\220s\230!\330\004\031\320\031,\250A\330\004\020\320\020!\240\021\330\007\021\220\021\320\022%\240Z\250q\330\004#\2401\330\004\021\320\021$\320$6""\3206H\310\001\340\004\031\230\037\250\001\250\030\260\021\260!\330\002\024\220C\220q\230\t\240\021\330\002\005\200T\320\t\032\230!\230=\250\001\250\021\330\033!\240\026\240t\2501\330\033\034\330\033\034\330\033\034\330\033\034\330\004\n\210*\220A\220Q\330\002\t\210\021\250q\320\002'\240q\360D\001\000\005+\250!\330\004\007\200{\220#\220Q\330\006\024\320\024'\240q\330\006\021\320\021\"\240!\330\t\023\2201\220L\240\n\250!\330\006\036\230a\330\006\022\320\022%\240[\3200B\300!\340\006\024\220O\2401\240H\250A\250Q\340\004\007\200t\210;\220a\220v\230T\240\030\250\025\250i\260}\300A\330\006\014\210J\220a\220q\330\004\013\2101\200\001\340\004\037\230q\320 0\260\013\270;\300k\320QR\330\004\023\220?\240(\250!\2501\330\004\007\200|\2207\230!\330\0101\260\021\3202D\300N\320RS\330\004\013\2101\200\001\340\004\037\230q\320 0\260\013\270;\300k\320QR\330\004\023\2203\220h\230a\230q\330\004\007\200|\2207\230!\330\010%\240Q\240f\250N\270!\330\004\013\2101\200\001\340\004\037\230q\320 0\260\013\270;\300k\320QR\330\004\023\220>\240\030\250\021\250!\330\004\007\200|\2207\230!\330\0100\260\001\3201B\300.\320PQ\330\004\013\2101\200!\330\004\010\210\017\220q\200!\330\004\017\210q\200\001\360\"\000\003\n\210\026\210q\220\010\230\001\230\021\320\000?\270q\330)*\360<\000\004\t\210\007\320\017(\250\001\250\024\250Q\330\002\031\320\031-\250Q\250l\270#\270Y\300a\340\002\007\200v\210Q\330\006\030\230\001\230\021\330\031,\250A\250X\260Q\260a\330\002\024\220C\220q\230\003\2309\240A\330\002\022\220!\2206\230\023\230A\330\023\031\230\023\230A\330\023\031\230\033\240A\330\023\031\230\026\230t\2401\330\023\031\230\021\330\002\010\320\010 \240\001\330\002\t\210\021\200!\360\014\000\005\t\210\007\210t\2202\220U\230!\200!\360\014\000\005\t\210\007\210t\2202\220V\2301\200!\360\014\000\005\010\200t\2104\210w\220c\230\024\230T\240\027\250\003\2501\330\006\n\210(\220&\230\001\330\004\007\200t\2104\210w\220c\230\024\230T\240\027\250\003\2501\360\006\000\007\013\210+\220Q\330\004\010\210\t\220\021\200!\360\022""\000\005\010\200t\2107\220#\220Q\330\006\r\210T\220\030\230\026\230q\330\t\r\210W\220C\220q\330\006\r\210T\220\030\230\026\230q\340\006\r\210Q\200!\360\034\000\005\010\200t\210?\230)\2401\240M\260\021\260+\270T\300\021\330\006\014\210J\220a\320\027'\240q\250\001\200!\360&\000\005#\240/\260\030\270\021\270!\330\004\007\200t\320\013\033\2309\240A\240]\260!\2601\330#(\250\006\250a\330#(\250\006\250a\330\006\014\210J\220a\220\177\240a\240q\330\004\013\2101\200!\360\034\000\005\010\200t\320\013\034\230I\240Q\240m\2601\260K\270t\3001\330$(\250\001\330\006\014\210J\220a\320\027'\240q\250\001\200!\360\022\000\005\"\240\036\250x\260q\270\001\330\004\n\210+\220T\230\021\330\004\013\2101\200!\360&\000\005\"\240\036\250x\260q\270\001\330\004\007\200t\210>\230\031\240!\240=\260\001\260\021\330!&\240f\250A\330\006\014\210J\220a\220\177\240a\240q\330\004\013\2101\200!\340\004*\250!\330\004\007\200z\220\021\220$\220n\240J\250a\330\006\036\230a\330\006\022\320\022%\240T\250\035\3206H\310\001\340\006\024\220O\2401\240H\250A\250T\260\021\330\004\020\220\001\220\035\230a";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
@@ -47757,7 +47810,7 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
     __pyx_mstate_global->__pyx_codeobj_tab[11] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_extensions__pynini_pyx, __pyx_mstate->__pyx_n_u_weights, __pyx_mstate->__pyx_kp_b_iso88591__8, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[11])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS|CO_VARARGS|CO_VARKEYWORDS), 2642};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS|CO_VARARGS|CO_VARKEYWORDS), 2646};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_arg1, __pyx_mstate->__pyx_n_u_args, __pyx_mstate->__pyx_n_u_kwargs, __pyx_mstate->__pyx_n_u_result};
     __pyx_mstate_global->__pyx_codeobj_tab[12] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_extensions__pynini_pyx, __pyx_mstate->__pyx_n_u_patch, __pyx_mstate->__pyx_kp_b_iso88591_1_q_1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[12])) goto bad;
   }
@@ -48159,15 +48212,15 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   {
     const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 2499};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self};
-    __pyx_mstate_global->__pyx_codeobj_tab[92] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_extensions__pynini_pyx, __pyx_mstate->__pyx_n_u_close, __pyx_mstate->__pyx_kp_b_iso88591_t4wc_T_1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[92])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[92] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_extensions__pynini_pyx, __pyx_mstate->__pyx_n_u_close, __pyx_mstate->__pyx_kp_b_iso88591_t4wc_T_1_t4wc_T_1_Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[92])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 2511};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 2515};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self};
     __pyx_mstate_global->__pyx_codeobj_tab[93] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_extensions__pynini_pyx, __pyx_mstate->__pyx_n_u_enter, __pyx_mstate->__pyx_kp_b_iso88591_1_3, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[93])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 2514};
+    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 4, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 2518};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_self, __pyx_mstate->__pyx_n_u_exc, __pyx_mstate->__pyx_n_u_value, __pyx_mstate->__pyx_n_u_tb};
     __pyx_mstate_global->__pyx_codeobj_tab[94] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_extensions__pynini_pyx, __pyx_mstate->__pyx_n_u_exit, __pyx_mstate->__pyx_kp_b_iso88591_a, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[94])) goto bad;
   }
@@ -48182,7 +48235,7 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
     __pyx_mstate_global->__pyx_codeobj_tab[96] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_stringsource, __pyx_mstate->__pyx_n_u_setstate_cython, __pyx_mstate->__pyx_kp_b_iso88591__9, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[96])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 2641};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 2645};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_fnc, __pyx_mstate->__pyx_n_u_patch, __pyx_mstate->__pyx_n_u_patch};
     __pyx_mstate_global->__pyx_codeobj_tab[97] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_extensions__pynini_pyx, __pyx_mstate->__pyx_n_u_copy_patch, __pyx_mstate->__pyx_kp_b_iso88591_9F_1_5, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[97])) goto bad;
   }

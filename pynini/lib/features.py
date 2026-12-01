@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Implementation of features mirroring functionality in Thrax."""
 
+from __future__ import annotations
+
 from collections.abc import Iterable
 import operator
 from typing import Optional

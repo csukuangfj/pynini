@@ -34,6 +34,8 @@ given designator. The generator main function should be have a:
 For an example, see multi_grm_example.py.
 """
 
+from __future__ import annotations
+
 from collections.abc import Callable, Mapping
 
 from absl import app

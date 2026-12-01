@@ -37,6 +37,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tarfile
 import urllib.request
 import urllib.error
@@ -65,7 +66,6 @@ OPENFST_CMAKE_ARGS = [
     "-DCMAKE_BUILD_TYPE=Release",
     "-DBUILD_SHARED_LIBS=OFF",
     "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
-    "-DCMAKE_CXX_FLAGS=-DFST_NO_DYNAMIC_LINKING=1",
     "-DBUILD_TESTING=OFF",
     "-DHAVE_BIN=OFF",
     "-DHAVE_SCRIPT=ON",
@@ -100,6 +100,16 @@ def is_windows():
 
 def is_macos():
     return platform.system() == "Darwin"
+
+
+def compiler_is_clang():
+    if is_windows():
+        return False
+    cxx = os.environ.get("CXX", "") or sysconfig.get_config_var("CXX") or ""
+    if "clang" in cxx.lower():
+        return True
+    # The Apple toolchain is clang even when it is named g++.
+    return is_macos()
 
 
 def get_windows_build_args():
@@ -220,6 +230,13 @@ def build_openfst(source_dir, install_prefix):
     cmake_args = [
         f"-DCMAKE_INSTALL_PREFIX={install_prefix}",
     ] + OPENFST_CMAKE_ARGS
+    if not is_windows():
+        # CMAKE_CXX_FLAGS is empty by default on Unix, so overriding it is
+        # safe and keeps the static libs consistent with the extension TUs.
+        # On Windows the fork's CMakeLists defines FST_NO_DYNAMIC_LINKING
+        # itself and overriding CMAKE_CXX_FLAGS would drop CMake's defaults
+        # (/EHsc /GR ...): MSVC then warns C4530 on every translation unit.
+        cmake_args.append("-DCMAKE_CXX_FLAGS=-DFST_NO_DYNAMIC_LINKING=1")
     if is_macos():
         cmake_args += osx_cmake_args()
     cmake_args += shlex.split(os.environ.get("PYNINI_CMAKE_ARGS", ""))
@@ -301,11 +318,17 @@ def compile_args():
         "-Wno-deprecated-declarations",
         "-Wno-unused-function",
         "-Wno-unused-local-typedefs",
-        # OpenFst headers compare signed StateId with size_type; the warnings
-        # fire on every template instantiation from the extension TUs.
+        # OpenFst headers trip -Wsign-compare (StateId vs size_type),
+        # -Woverloaded-virtual (MutableFst::operator= hidden) and, on GCC 12+,
+        # -Wdangling-pointer (bi-table.h's cached current_entry_). All three
+        # fire on template instantiation from the extension TUs.
         "-Wno-sign-compare",
+        "-Wno-overloaded-virtual",
         "-funsigned-char",
     ]
+    if not compiler_is_clang():
+        # GCC 12+ only; clang does not know this option (and warns about it).
+        args.append("-Wno-dangling-pointer")
     if is_macos():
         args.append("-stdlib=libc++")
     return args
