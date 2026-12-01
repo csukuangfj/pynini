@@ -41,6 +41,9 @@ class RuleCascadeTest(absltest.TestCase):
 
   @classmethod
   def tearDownClass(cls):
+    # Releases the FAR reader held by RuleCascade: on Windows the file is
+    # locked until the reader is closed and os.remove fails with WinError 32.
+    cls.cascade.far.close()
     os.remove(cls.far_path)
     super().tearDownClass()
 
