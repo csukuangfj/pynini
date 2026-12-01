@@ -33,7 +33,10 @@ class RuleCascadeTest(absltest.TestCase):
   def setUpClass(cls):
     super().setUpClass()
     fold = pynini.string_map((("A", "a"), ("B", "b"))).optimize()
-    cls.far_path = tempfile.mkstemp(suffix=".far")[1]
+    # mkstemp returns an open fd; close it or the file stays locked on
+    # Windows and cannot be removed in tearDownClass.
+    fd, cls.far_path = tempfile.mkstemp(suffix=".far")
+    os.close(fd)
     with pynini.Far(cls.far_path, "w") as far:
       far["DOWNCASE"] = fold
       far["UPCASE"] = fold.invert()
