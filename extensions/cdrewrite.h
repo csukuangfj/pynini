@@ -48,6 +48,12 @@
 #include "optimize.h"
 
 
+// The Windows SDK (rpcndr.h, pulled in via windows.h) defines OPTIONAL as an
+// empty macro, which silently deletes the OPTIONAL enumerator below and makes
+// every "CDRewriteMode::OPTIONAL" a syntax error on MSVC.
+#undef OPTIONAL
+
+
 namespace fst {
 
 enum class CDRewriteDirection { LEFT_TO_RIGHT, RIGHT_TO_LEFT, SIMULTANEOUS };

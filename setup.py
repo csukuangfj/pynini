@@ -281,12 +281,14 @@ def resolve_openfst():
 def compile_args():
     if is_windows():
         # /J: unsigned char (parity with -funsigned-char); /bigobj: the
-        # generated _pynini.cpp is huge.
+        # generated _pynini.cpp is huge. /wd4018: signed/unsigned comparisons
+        # inside OpenFst headers (the MSVC twin of -Wsign-compare).
         return [
             "/std:c++17",
             "/EHsc",
             "/bigobj",
             "/J",
+            "/wd4018",
             "/wd4244",
             "/wd4267",
             "/wd4291",
@@ -299,6 +301,9 @@ def compile_args():
         "-Wno-deprecated-declarations",
         "-Wno-unused-function",
         "-Wno-unused-local-typedefs",
+        # OpenFst headers compare signed StateId with size_type; the warnings
+        # fire on every template instantiation from the extension TUs.
+        "-Wno-sign-compare",
         "-funsigned-char",
     ]
     if is_macos():
