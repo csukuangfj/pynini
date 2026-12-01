@@ -1,1 +1,1 @@
-from _pywrapfst import *
+from pywrapfst.lib._pywrapfst import *

@@ -1676,6 +1676,7 @@ cdef class Fst:
              5,
              b"g",
              False,
+             b"svg",
              _sstrm,
              b"<pywrapfst>")
     try:
@@ -1804,6 +1805,7 @@ cdef class Fst:
              precision,
              tostring(float_format),
              show_weight_one,
+             tostring(format),
              deref(_fstrm),
              _source)
 

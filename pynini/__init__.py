@@ -1,6 +1,6 @@
 """Loads extension into `pynini` namespace."""
 
-from _pynini import *
+from pynini.lib._pynini import *
 
 # Increment after every release.
 

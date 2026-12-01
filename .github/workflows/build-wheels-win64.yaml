@@ -1,0 +1,126 @@
+name: build-wheels-win64
+
+on:
+  push:
+    branches:
+      - wheel
+    tags:
+      - '*'
+
+  workflow_dispatch:
+
+concurrency:
+  group: build-wheels-win64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_wheels:
+    name: ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022]
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # Direct setup.py bdist_wheel (kaldifst pattern) rather than
+      # cibuildwheel. pyproject.toml build-requires are NOT honored in this
+      # mode, so install Cython explicitly.
+      - name: Build wheels
+        shell: bash
+        run: |
+          pip install setuptools wheel Cython
+
+          python3 setup.py bdist_wheel
+
+          ls -lh ./dist/
+
+          unzip -l ./dist/*.whl
+
+          mv dist wheelhouse
+
+      - name: Display wheels
+        shell: bash
+        run: |
+          ls -lh ./wheelhouse/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.python-version }}
+          path: ./wheelhouse/*.whl
+
+  # Windows runners cannot usefully run linux docker containers, so the test
+  # job installs the wheel into a clean venv on the runner instead.
+  test_wheels:
+    name: test ${{ matrix.python-version }}
+    needs: [build_wheels]
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: wheel-${{ matrix.python-version }}
+          path: wheelhouse
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/Scripts/python" -m pip install ./wheelhouse/*.whl
+
+          # Run from outside the source tree so `import pynini` resolves to
+          # site-packages.
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/venv/Scripts/python" "$GITHUB_WORKSPACE/scripts/smoke_test.py"
+
+  upload_wheels:
+    name: upload
+    needs: [test_wheels]
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all wheels
+        uses: actions/download-artifact@v4
+        with:
+          path: wheelhouse
+          pattern: wheel-*
+          merge-multiple: true
+
+      - name: Display wheels
+        shell: bash
+        run: ls -lh ./wheelhouse/
+
+      - name: Publish wheels to huggingface
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
+        uses: nick-fields/retry@v3
+        with:
+          max_attempts: 20
+          timeout_seconds: 300
+          shell: bash
+          command: |
+            python3 -m pip install -U huggingface_hub
+            python3 scripts/upload_to_hf.py --repo csukuangfj/pynini ./wheelhouse/*.whl

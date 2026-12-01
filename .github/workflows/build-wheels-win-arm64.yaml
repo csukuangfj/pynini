@@ -1,0 +1,149 @@
+name: build-wheels-win-arm64
+
+on:
+  push:
+    branches:
+      - wheel
+    tags:
+      - '*'
+
+  workflow_dispatch:
+
+concurrency:
+  group: build-wheels-win-arm64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_wheels:
+    name: ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm]
+        # CPython has native Windows ARM64 builds for 3.11 and later.
+        # cp39/cp310 are skipped because actions/setup-python cannot find an
+        # arm64 interpreter for them ("The version '3.10' with architecture
+        # 'arm64' was not found for Windows Enterprise").
+        python-version: ["cp311", "cp312", "cp313", "cp314", "cp315"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # see https://cibuildwheel.readthedocs.io/en/stable/changelog/
+      # for a list of versions
+      # No cp38 split here: Windows on ARM has no CPython 3.8 (see above), so
+      # cibuildwheel 4.x can be used for every entry in this matrix.
+      - name: Build wheels
+        uses: pypa/cibuildwheel@v4.3.2
+        env:
+          CIBW_BUILD: "${{ matrix.python-version}}-* "
+          CIBW_ARCHS: "ARM64"
+          CIBW_BUILD_VERBOSITY: 3
+          # No PYNINI_CMAKE_ARGS with -A ARM64: CMake on windows-11-arm
+          # already targets the host architecture (ARM64). Passing -A makes
+          # CMake fail with "Generator does not support platform
+          # specification" when it picks Ninja.
+          # cibuildwheel 4.x runs delvewheel repair by default on Windows.
+          # The extensions are self-contained (OpenFst is linked statically),
+          # so there is nothing for delvewheel to bundle and it errors with
+          # "Unable to find library: ...". Skip the repair step entirely.
+          CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: ""
+
+      - name: Display wheels
+        shell: bash
+        run: |
+          ls -lh ./wheelhouse/
+
+          unzip -l ./wheelhouse/*.whl
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.python-version }}-win-arm64
+          path: ./wheelhouse/*.whl
+
+  # A green compile does not prove the wheel imports on ARM64 -- actually
+  # install it and exercise the FST API before publishing. Windows runners
+  # cannot usefully run linux docker containers, so this runs in a clean
+  # venv on the runner instead.
+  #
+  # The interpreter must match the wheel tag: cibuildwheel builds in its own
+  # venv, so the runner default python3 would be some other version and pip
+  # would answer "not a supported wheel on this platform".
+  test_wheels:
+    name: test ${{ matrix.python-version }}
+    needs: [build_wheels]
+    runs-on: windows-11-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        # python-version is the cibuildwheel selector; python-short is the
+        # same version in actions/setup-python form, used only by the test.
+        include:
+          - python-version: "cp311"
+            python-short: "3.11"
+          - python-version: "cp312"
+            python-short: "3.12"
+          - python-version: "cp313"
+            python-short: "3.13"
+          - python-version: "cp314"
+            python-short: "3.14"
+          - python-version: "cp315"
+            python-short: "3.15"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: wheel-${{ matrix.python-version }}-win-arm64
+          path: wheelhouse
+
+      - name: Setup Python ${{ matrix.python-short }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-short }}
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/Scripts/python" -m pip install ./wheelhouse/*.whl
+
+          # Run from outside the source tree so `import pynini` resolves to
+          # site-packages.
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/venv/Scripts/python" "$GITHUB_WORKSPACE/scripts/smoke_test.py"
+
+  upload_wheels:
+    name: upload
+    needs: [test_wheels]
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all wheels
+        uses: actions/download-artifact@v4
+        with:
+          path: wheelhouse
+          pattern: wheel-*
+          merge-multiple: true
+
+      - name: Display wheels
+        shell: bash
+        run: ls -lh ./wheelhouse/
+
+      - name: Publish wheels to huggingface
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
+        uses: nick-fields/retry@v3
+        with:
+          max_attempts: 20
+          timeout_seconds: 300
+          shell: bash
+          command: |
+            python3 -m pip install -U huggingface_hub
+            python3 scripts/upload_to_hf.py --repo csukuangfj/pynini ./wheelhouse/*.whl

@@ -612,6 +612,7 @@ cdef extern from "<fst/script/fstscript.h>" namespace "fst::script" \
                  int,
                  const string &,
                  bool,
+                 const string &,
                  ostream &,
                  const string &)
 

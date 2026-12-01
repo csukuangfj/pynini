@@ -36,6 +36,7 @@ from libcpp.utility cimport pair
 from libcpp.string cimport string
 from libcpp.vector cimport vector
 
+cimport cpywrapfst as fst
 from cpywrapfst cimport ArcSort
 from cpywrapfst cimport ArcSortType
 from cpywrapfst cimport Closure
@@ -2708,4 +2709,13 @@ FarFileMode = """typing.Literal["r", "w"]"""
 
 FstLike = """typing.Union[Fst, str]"""
 TokenType = """typing.Union[SymbolTableView, typing.Literal["byte", "utf8"]]"""
+
+
+# Masks fst_error_fatal in-module.
+#
+# _pynini statically links its own copy of OpenFst, so the same mask as in
+# _pywrapfst.pyx is needed here; otherwise FSTERROR() in this copy aborts the
+# process instead of raising a Python exception (e.g. Fst.__init__ with a
+# garbage arc type).
+fst.FST_FLAGS_fst_error_fatal = False
 

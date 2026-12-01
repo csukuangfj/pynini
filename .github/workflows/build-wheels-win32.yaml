@@ -1,0 +1,146 @@
+name: build-wheels-win32
+
+on:
+  push:
+    branches:
+      - wheel
+    tags:
+      - '*'
+
+  workflow_dispatch:
+
+concurrency:
+  group: build-wheels-win32-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_wheels:
+    name: ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest]
+        python-version: ["cp38", "cp39", "cp310", "cp311", "cp312", "cp313", "cp314", "cp315"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # see https://cibuildwheel.readthedocs.io/en/stable/changelog/
+      # for a list of versions
+
+      # CPython 3.8 is EOL and cibuildwheel 4.0 dropped support for building it
+      # (cp315 needs 4.x), so the two are split across two build steps.
+      - name: Build wheels (cp38)
+        if: matrix.python-version == 'cp38'
+        uses: pypa/cibuildwheel@v3.4.1
+        env:
+          # -A Win32 is forwarded by setup.py to the OpenFst CMake configure.
+          CIBW_ENVIRONMENT: PYNINI_CMAKE_ARGS="-A Win32"
+          CIBW_BUILD: "${{ matrix.python-version}}-* "
+          CIBW_SKIP: "*-win_amd64 cp27-* cp35-* cp36-* cp37-*"
+          CIBW_BUILD_VERBOSITY: 3
+
+      - name: Build wheels
+        if: matrix.python-version != 'cp38'
+        uses: pypa/cibuildwheel@v4.3.2
+        env:
+          CIBW_ENVIRONMENT: PYNINI_CMAKE_ARGS="-A Win32"
+          CIBW_BUILD: "${{ matrix.python-version}}-* "
+          CIBW_SKIP: "*-win_amd64 cp27-* cp35-* cp36-* cp37-*"
+          CIBW_BUILD_VERBOSITY: 3
+          # cibuildwheel 4.x runs delvewheel repair by default on Windows.
+          # The extensions are self-contained (OpenFst is linked statically),
+          # so there is nothing for delvewheel to bundle and it errors with
+          # "Unable to find library: ...". Skip the repair step entirely.
+          CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: ""
+
+      - name: Display wheels
+        shell: bash
+        run: |
+          ls -lh ./wheelhouse/
+
+          unzip -l ./wheelhouse/*.whl
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.python-version }}
+          path: ./wheelhouse/*.whl
+
+  # Windows runners cannot usefully run linux docker containers, so the test
+  # job installs the wheel into a clean venv on the runner instead. The
+  # interpreter must be 32-bit (architecture: x86) to match the wheel tag.
+  test_wheels:
+    name: test ${{ matrix.python.long }}
+    needs: [build_wheels]
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python:
+          - {long: "cp38", short: "3.8"}
+          - {long: "cp39", short: "3.9"}
+          - {long: "cp310", short: "3.10"}
+          - {long: "cp311", short: "3.11"}
+          - {long: "cp312", short: "3.12"}
+          - {long: "cp313", short: "3.13"}
+          - {long: "cp314", short: "3.14"}
+          - {long: "cp315", short: "3.15"}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: wheel-${{ matrix.python.long }}
+          path: wheelhouse
+
+      - name: Setup Python ${{ matrix.python.short }} (x86)
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python.short }}
+          architecture: x86
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/Scripts/python" -m pip install ./wheelhouse/*.whl
+
+          # Run from outside the source tree so `import pynini` resolves to
+          # site-packages.
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/venv/Scripts/python" "$GITHUB_WORKSPACE/scripts/smoke_test.py"
+
+  upload_wheels:
+    name: upload
+    needs: [test_wheels]
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all wheels
+        uses: actions/download-artifact@v4
+        with:
+          path: wheelhouse
+          pattern: wheel-*
+          merge-multiple: true
+
+      - name: Display wheels
+        shell: bash
+        run: ls -lh ./wheelhouse/
+
+      - name: Publish wheels to huggingface
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
+        uses: nick-fields/retry@v3
+        with:
+          max_attempts: 20
+          timeout_seconds: 300
+          shell: bash
+          command: |
+            python3 -m pip install -U huggingface_hub
+            python3 scripts/upload_to_hf.py --repo csukuangfj/pynini ./wheelhouse/*.whl
