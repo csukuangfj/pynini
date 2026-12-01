@@ -7,6 +7,8 @@ lives at pywrapfst.lib._pywrapfst (like kaldifst.lib._kaldifst). This package
 is always imported before _pynini, so the alias is in place by then.
 """
 
+from __future__ import annotations
+
 import sys
 
 from pywrapfst.lib import _pywrapfst as _pywrapfst_module

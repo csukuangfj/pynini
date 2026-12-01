@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests rewrite functions."""
 
+from __future__ import annotations
+
 import string
 
 import pynini

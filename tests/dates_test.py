@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests for the Date extractor."""
 
+from __future__ import annotations
+
 import functools
 
 from absl.testing import absltest

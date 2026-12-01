@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests for the weather generator."""
 
+from __future__ import annotations
+
 from absl.testing import absltest
 
 from pynini.examples import weather

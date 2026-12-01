@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests of Spanish g2p rules."""
 
+from __future__ import annotations
+
 from pynini.examples import g2p
 
 from absl.testing import absltest

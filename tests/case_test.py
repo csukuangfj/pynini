@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests of Finnish case suffixes."""
 
+from __future__ import annotations
+
 from pynini.examples import case
 
 from absl.testing import absltest

@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests of (American) English number names."""
 
+from __future__ import annotations
+
 from pynini.examples import numbers
 
 from absl.testing import absltest

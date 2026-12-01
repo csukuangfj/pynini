@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests rule cascade."""
 
+from __future__ import annotations
+
 import os
 import tempfile
 

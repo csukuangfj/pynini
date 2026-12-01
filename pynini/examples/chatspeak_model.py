@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Combination of Chatspeak model with LM."""
 
+from __future__ import annotations
+
 import pynini
 from pynini.lib import pynutil
 from pynini.lib import rewrite

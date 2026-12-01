@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Constants for ASCII bytestrings, mirroring <ctype.h> functionality."""
 
+from __future__ import annotations
+
 import string
 
 import pynini

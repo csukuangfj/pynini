@@ -35,6 +35,8 @@ Seven of the nine locative cases are covered; the others pose additional
 Gradation is not handled in any form.
 """
 
+from __future__ import annotations
+
 import pynini
 from pynini.lib import rewrite
 

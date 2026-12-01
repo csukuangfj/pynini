@@ -13,6 +13,8 @@
 # limitations under the License.
 # For general information on the Pynini grammar compilation library, see
 # pynini.opengrm.org.
+from __future__ import annotations
+
 import pynini
 from pynini.lib import pynutil
 from pynini.lib import rewrite
