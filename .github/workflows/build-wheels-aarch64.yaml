@@ -110,6 +110,32 @@ jobs:
               python /workspace/scripts/smoke_test.py
             '
 
+      # Full unit test suite. The tests must run with the repo root as CWD
+      # (testdata paths) but import the *installed* wheel, so they are
+      # launched as scripts (which puts tests/ on sys.path, not the repo
+      # root). chatspeak_model_test is skipped: it needs
+      # tests/testdata/earnest.fst, which is generated from a corpus that is
+      # not part of the repository.
+      - name: Run unit tests
+        shell: bash
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            -w /workspace \
+            python:${{ matrix.python.short }}-slim \
+            bash -c '
+              set -e
+              pip install /workspace/wheelhouse/*.whl absl-py
+              for f in tests/*_test.py; do
+                if [ "$f" = "tests/chatspeak_model_test.py" ]; then
+                  echo "skipping $f (needs generated test data)"
+                  continue
+                fi
+                echo "==== $f ===="
+                python "$f"
+              done
+            '
+
   upload_wheels:
     name: upload
     needs: [test_wheels]

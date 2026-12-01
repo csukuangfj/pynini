@@ -108,14 +108,13 @@ jobs:
               python /workspace/scripts/smoke_test.py
             '
 
-      # Full unit test suite (one representative version only). The tests
-      # must run with the repo root as CWD (testdata paths) but import the
-      # *installed* wheel, so they are launched as scripts (which puts tests/
-      # on sys.path, not the repo root). chatspeak_model_test is skipped: it
-      # needs tests/testdata/earnest.fst, which is generated from a corpus
-      # that is not part of the repository.
+      # Full unit test suite. The tests must run with the repo root as CWD
+      # (testdata paths) but import the *installed* wheel, so they are
+      # launched as scripts (which puts tests/ on sys.path, not the repo
+      # root). chatspeak_model_test is skipped: it needs
+      # tests/testdata/earnest.fst, which is generated from a corpus that is
+      # not part of the repository.
       - name: Run unit tests
-        if: matrix.python.long == 'cp312'
         shell: bash
         run: |
           docker run --rm \
