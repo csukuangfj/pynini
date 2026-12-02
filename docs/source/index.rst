@@ -16,3 +16,4 @@ This documentation describes how to install `pynini`_ — including the
    :caption: Contents:
 
    ./install/index
+   ./quick_start/index
