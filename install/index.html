@@ -47,6 +47,7 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#finding-pre-built-wheels">Finding pre-built wheels</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#check-the-installation">Check the installation</a></li>
 </ul>
 </li>
@@ -87,10 +88,17 @@ and macOS (x86_64/arm64/universal2) with:</p>
 <p>This downloads the newest wheel that matches your Python version and
 platform. Nothing else needs to be installed — OpenFst is statically
 linked into the wheels. <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">&gt;=</span> <span class="pre">3.8</span></code> is known to work.</p>
-<p>All available wheels — including older versions — are listed on the
-<a class="reference internal" href="wheels.html"><span class="doc">Prebuilt wheels</span></a> page and in the <a class="reference external" href="pyniniwheels">Hugging Face repo</a>. To
-install a specific version, download the matching <code class="docutils literal notranslate"><span class="pre">.whl</span></code> from the
-version directory on Hugging Face and install it directly:</p>
+<section id="finding-pre-built-wheels">
+<h2>Finding pre-built wheels<a class="headerlink" href="#finding-pre-built-wheels" title="Permalink to this heading"></a></h2>
+<p>To see all pre-built wheels, visit:</p>
+<p><a class="reference external" href="https://csukuangfj.github.io/pynini/download.html">https://csukuangfj.github.io/pynini/download.html</a></p>
+<p>That page lists every wheel with a direct download link, grouped so you
+can find the one matching your operating system and Python version. The
+same catalog is available on the <a class="reference internal" href="wheels.html"><span class="doc">Prebuilt wheels</span></a> page and in the
+<a class="reference external" href="pyniniwheels">Hugging Face repo</a>.</p>
+<p>To install a specific version, download the matching <code class="docutils literal notranslate"><span class="pre">.whl</span></code> — from the
+page above or from the version directory on Hugging Face — and install
+it directly:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example: Python 3.12 on Linux x86_64</span>
 pip<span class="w"> </span>install<span class="w"> </span>https://huggingface.co/csukuangfj/pynini/resolve/main/v2.1.7/pynini-2.1.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
 </pre></div>
@@ -99,6 +107,7 @@ pip<span class="w"> </span>install<span class="w"> </span>https://huggingface.co
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>uninstall<span class="w"> </span>pynini
 </pre></div>
 </div>
+</section>
 <section id="check-the-installation">
 <h2>Check the installation<a class="headerlink" href="#check-the-installation" title="Permalink to this heading"></a></h2>
 <p>To check that <a class="reference external" href="https://github.com/kylebgorman/pynini">pynini</a> was installed successfully, use:</p>
