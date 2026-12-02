@@ -1,0 +1,64 @@
+name: Generate doc
+
+on:
+  push:
+    branches:
+      - master
+      - wheel
+
+  workflow_dispatch:
+
+concurrency:
+  group: build-doc-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-doc:
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+
+      - name: Display Python version
+        run: python -c "import sys; print(sys.version)"
+
+      # autodoc imports pynini, so the extensions have to be built once.
+      - name: Install pynini
+        shell: bash
+        run: |
+          python3 -m pip install -U pip setuptools wheel Cython
+          python3 -m pip install --verbose .
+
+      # Generates docs/source/cpu.html (the page used by
+      # `pip install pynini -f ...`) and docs/source/install/wheels.rst
+      # from the wheels published on Hugging Face.
+      - name: Generate wheel pages
+        shell: bash
+        run: |
+          python3 -m pip install -U huggingface_hub
+          python3 .github/scripts/generate_wheel_pages.py
+
+      - name: Build doc
+        shell: bash
+        run: |
+          cd docs
+          python3 -m pip install -r ./requirements.txt
+          make html
+          cp -v source/cpu.html ./build/html/
+          touch build/html/.nojekyll
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs/build/html
+          publish_branch: gh-pages
