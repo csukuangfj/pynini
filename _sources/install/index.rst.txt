@@ -6,7 +6,7 @@ and macOS (x86_64/arm64/universal2) with:
 
 .. code-block:: bash
 
-   pip install pynini -f https://csukuangfj.github.io/pynini/download.html
+   pip install pynini -f https://csukuangfj.github.io/pynini/download.html --no-index
 
 This downloads the newest wheel that matches your Python version and
 platform. Nothing else needs to be installed — OpenFst is statically
