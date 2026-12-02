@@ -48,8 +48,6 @@ A paradigm consists of:
 - An optional parent paradigm from which this paradigm inherits.
 
 Stems are composed with all of the slot entries, producing an FST that maps
-from __future__ import annotations
-
 from stems to all of their possible forms, with boundary symbols and features.
 Thus, for a Latin first declension noun:
 
@@ -89,6 +87,8 @@ This is the inverse of the lemmatizer:
 
     aqua[case=acc][num=sg] -> aquam
 """
+
+from __future__ import annotations
 
 import array
 from collections.abc import Iterator, Sequence

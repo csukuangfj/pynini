@@ -17,6 +17,7 @@ jobs:
   build_wheels:
     name: ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -73,6 +74,7 @@ jobs:
     name: test ${{ matrix.python.long }}
     needs: [build_wheels]
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -141,6 +143,7 @@ jobs:
     needs: [test_wheels]
     if: github.repository_owner == 'csukuangfj'
     runs-on: ubuntu-latest
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v7

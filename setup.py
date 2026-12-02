@@ -39,6 +39,7 @@ import subprocess
 import sys
 import sysconfig
 import tarfile
+import time
 import urllib.request
 import urllib.error
 
@@ -139,7 +140,26 @@ def download_openfst(dest_dir):
     dest = os.path.join(dest_dir, OPENFST_TARBALL_NAME)
     if not os.path.exists(dest):
         print(f"Downloading {OPENFST_TARBALL_URL} -> {dest}")
-        urllib.request.urlretrieve(OPENFST_TARBALL_URL, dest)
+        # Timeouts + retries: an unbounded download can hang the CI job for
+        # hours until GitHub kills it.
+        last_error = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(
+                        OPENFST_TARBALL_URL, timeout=120) as response:
+                    with open(dest + ".part", "wb") as out:
+                        shutil.copyfileobj(response, out)
+                os.replace(dest + ".part", dest)
+                last_error = None
+                break
+            except (urllib.error.URLError, OSError, TimeoutError) as e:
+                last_error = e
+                print(f"Download attempt {attempt + 1} failed: {e}")
+                time.sleep(5 * (attempt + 1))
+        if last_error is not None:
+            raise RuntimeError(
+                f"Failed to download {OPENFST_TARBALL_URL}: {last_error}"
+            )
 
     import hashlib
 
