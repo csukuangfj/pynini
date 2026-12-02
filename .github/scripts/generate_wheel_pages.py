@@ -37,34 +37,33 @@ def list_wheels():
 
 
 def wheel_sort_key(path: str):
-    """Sorts by version (newest first), platform, then Python tag."""
+    """Sorts by version (newest first), OS, then Python version."""
     name = path.rsplit("/", 1)[-1]
-    version = "0.0.0"
+    version = (0,)
     if path.startswith("v") and "/" in path:
-        version = path[1:].split("/", 1)[0]
+        version = tuple(int(x) for x in re.findall(r"\d+", path[1:].split("/", 1)[0]))
     # pynini-2.1.7-cp312-cp312-macosx_11_0_arm64.whl
     m = re.match(r"pynini-[^-]+-(cp\d+)-[^-]+-(.+)\.whl", name)
-    py_tag = m.group(1) if m else ""
+    py = int(re.findall(r"\d+", m.group(1))[0]) if m else 0
     platform = m.group(2) if m else name
-    platform_order = {"linux": 0, "manylinux": 0, "musllinux": 0,
-                      "macosx": 1, "win": 2}
-    order = 3
-    for key, value in platform_order.items():
-        if platform.startswith(key):
-            order = value
-            break
+    if platform.startswith(("linux", "manylinux", "musllinux")):
+        os_order = 0
+    elif platform.startswith("macosx"):
+        os_order = 1
+    else:
+        os_order = 2
     return (
-        tuple(int(x) for x in re.findall(r"\d+", version)),
-        order,
-        platform,
-        tuple(-int(x) for x in re.findall(r"\d+", py_tag)),
+        tuple(-x for x in version),  # newest version first
+        os_order,                    # Linux, macOS, Windows
+        py,                          # 3.8 ... 3.15
+        platform,                    # group by CPU within the above
     )
 
 
 def generate_download_html(wheels) -> str:
     """Generates the pip-compatible index page (same format as k2)."""
     lines = []
-    for w in sorted(wheels, key=wheel_sort_key, reverse=True):
+    for w in sorted(wheels, key=wheel_sort_key):
         name = w.rsplit("/", 1)[-1]
         url = BASE_URL + w
         lines.append(f'<a href="{url}">{name}</a><br/>')
