@@ -31,7 +31,7 @@ jobs:
       - name: Display Python version
         run: python -c "import sys; print(sys.version)"
 
-      # Generates docs/source/cpu.html (the page used by
+      # Generates docs/source/download.html (the page used by
       # `pip install pynini -f ...`) and docs/source/install/wheels.rst
       # from the wheels published on Hugging Face. The docs themselves are
       # static; pynini does not need to be installed or built.
@@ -47,7 +47,7 @@ jobs:
           cd docs
           python3 -m pip install -r ./requirements.txt
           make html
-          cp -v source/cpu.html ./build/html/
+          cp -v source/download.html ./build/html/
           touch build/html/.nojekyll
 
       - name: Deploy

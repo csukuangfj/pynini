@@ -106,7 +106,7 @@ html_theme_options = {
 rst_epilog = """
 .. _pynini: https://github.com/kylebgorman/pynini
 .. _pynini wheels: https://huggingface.co/csukuangfj/pynini
-.. _prebuilt wheels: https://csukuangfj.github.io/pynini/cpu.html
+.. _prebuilt wheels: https://csukuangfj.github.io/pynini/download.html
 .. _OpenFst: https://www.openfst.org/
 .. _PyPI: https://pypi.org/project/pynini/
 """

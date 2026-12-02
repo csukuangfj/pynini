@@ -5,4 +5,4 @@ setup.cfg
 
 # Sphinx
 docs/build/
-docs/source/cpu.html
+docs/source/download.html

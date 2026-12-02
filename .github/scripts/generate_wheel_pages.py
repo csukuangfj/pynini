@@ -5,10 +5,10 @@ Follows the scheme of icefall-models/k2's update-cpu-html.py: the wheels
 are listed on the Hugging Face repo csukuangfj/pynini under v<version>/
 directories and this script produces:
 
-1. docs/source/cpu.html -- a flat page of anchor links that pip accepts
+1. docs/source/download.html -- a flat page of anchor links that pip accepts
    directly:
 
-       pip install pynini -f https://csukuangfj.github.io/pynini/cpu.html
+       pip install pynini -f https://csukuangfj.github.io/pynini/download.html
 
 2. docs/source/install/wheels.rst -- the same catalog grouped by platform
    for the Sphinx docs.
@@ -72,8 +72,8 @@ def platform_of(name: str) -> str:
     return "Linux"
 
 
-def generate_cpu_html(wheels) -> str:
-    """Generates the pip-compatible index page (k2's cpu.html format)."""
+def generate_download_html(wheels) -> str:
+    """Generates the pip-compatible index page (same format as k2)."""
     lines = []
     for w in sorted(wheels, key=wheel_sort_key, reverse=True):
         name = w.rsplit("/", 1)[-1]
@@ -94,7 +94,7 @@ Install any of them with:
 
 .. code-block:: bash
 
-   pip install pynini -f https://csukuangfj.github.io/pynini/cpu.html
+   pip install pynini -f https://csukuangfj.github.io/pynini/download.html
 
 """
     sorted_wheels = sorted(wheels, key=wheel_sort_key, reverse=True)
@@ -127,9 +127,9 @@ def main():
     wheels = list_wheels()
     print(f"Found {len(wheels)} wheels in {HF_REPO}")
 
-    cpu_html = root / "docs" / "source" / "cpu.html"
-    cpu_html.write_text(generate_cpu_html(wheels), encoding="utf8")
-    print(f"Wrote {cpu_html}")
+    download_html = root / "docs" / "source" / "download.html"
+    download_html.write_text(generate_download_html(wheels), encoding="utf8")
+    print(f"Wrote {download_html}")
 
     wheels_rst = root / "docs" / "source" / "install" / "wheels.rst"
     wheels_rst.write_text(generate_wheels_rst(wheels), encoding="utf8")
