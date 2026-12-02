@@ -162,12 +162,13 @@ jobs:
       - name: Show version
         shell: bash
         run: |
-          uv run --no-project python -c "import pynini; import pywrapfst; print('pynini', pynini.__version__)"
+          # Run from a subdirectory: the checkout root contains the pynini
+          # and pywrapfst packages and would shadow the installed wheel.
+          cd tests
+          uv run --no-project python -c "import pynini, pywrapfst; print(pynini.__file__); print('pynini', pynini.__version__)"
 
       - name: Test pynini
         shell: bash
         run: |
-          # Run from outside the source tree so `import pynini` resolves to
-          # the installed wheel. --no-project keeps uv from syncing the
-          # checkout itself as a project.
-          uv run --no-project python scripts/smoke_test.py
+          cd tests
+          uv run --no-project python ../scripts/smoke_test.py

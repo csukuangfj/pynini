@@ -158,11 +158,13 @@ jobs:
       - name: Show version
         shell: bash
         run: |
-          python3 -c "import pynini; import pywrapfst; print('pynini', pynini.__version__)"
+          # Run from a subdirectory: the checkout root contains the pynini
+          # and pywrapfst packages and would shadow the installed wheel.
+          cd tests
+          python3 -c "import pynini, pywrapfst; print(pynini.__file__); print('pynini', pynini.__version__)"
 
       - name: Test pynini
         shell: bash
         run: |
-          # Run from outside the source tree so `import pynini` resolves to
-          # the installed wheel.
-          python3 scripts/smoke_test.py
+          cd tests
+          python3 ../scripts/smoke_test.py
