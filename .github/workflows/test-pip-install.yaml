@@ -24,11 +24,8 @@ jobs:
       matrix:
         # See https://github.com/actions/runner-images
         include:
-          # Linux x64
-          - os: ubuntu-latest
-            python-version: "3.8"
-          - os: ubuntu-latest
-            python-version: "3.9"
+          # Linux x64. 3.8/3.9 run in docker (see below): ubuntu-latest
+          # (26.04) no longer ships those interpreters via setup-python.
           - os: ubuntu-latest
             python-version: "3.10"
           - os: ubuntu-latest
@@ -168,7 +165,7 @@ jobs:
         shell: bash
         run: |
           pip install --verbose -U pynini \
-            --find-links https://csukuangfj.github.io/pynini/download.html \
+            -f https://csukuangfj.github.io/pynini/download.html \
             --no-index
 
       - name: Show version
@@ -184,3 +181,34 @@ jobs:
         run: |
           cd tests
           python3 ../scripts/smoke_test.py
+
+  # CPython 3.8 and 3.9 are not available via actions/setup-python on
+  # ubuntu-latest (26.04); test those in python:X.Y-slim containers instead.
+  test_pip_install_docker:
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+    name: ubuntu-latest ${{ matrix.python-version }} x64 (docker)
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install and test pynini in docker
+        shell: bash
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            python:${{ matrix.python-version }}-slim \
+            bash -c '
+              set -e
+              pip install --verbose -U pynini \
+                -f https://csukuangfj.github.io/pynini/download.html \
+                --no-index
+              cd /workspace/tests
+              python -c "import pynini, pywrapfst; print(pynini.__file__); print(\"pynini\", pynini.__version__)"
+              python ../scripts/smoke_test.py
+            '

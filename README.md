@@ -41,7 +41,7 @@ Windows ARM64 wheels are provided for Python 3.11 and later.
 Install the pre-built wheel with:
 
 ```bash
-pip install pynini -f https://csukuangfj.github.io/pynini/download.html
+pip install pynini -f https://csukuangfj.github.io/pynini/download.html --no-index
 ```
 
 The wheels are self-contained: OpenFst is statically linked into the

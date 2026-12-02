@@ -172,7 +172,7 @@ jobs:
         shell: bash
         run: |
           uv pip install --verbose -U pynini \
-            --find-links https://csukuangfj.github.io/pynini/download.html \
+            -f https://csukuangfj.github.io/pynini/download.html \
             --no-index
 
       - name: Show version
