@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - master
-      - wheel
+      - wheel-2
 
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ jobs:
   build-doc:
     if: github.repository_owner == 'csukuangfj'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -31,16 +31,10 @@ jobs:
       - name: Display Python version
         run: python -c "import sys; print(sys.version)"
 
-      # autodoc imports pynini, so the extensions have to be built once.
-      - name: Install pynini
-        shell: bash
-        run: |
-          python3 -m pip install -U pip setuptools wheel Cython
-          python3 -m pip install --verbose .
-
       # Generates docs/source/cpu.html (the page used by
       # `pip install pynini -f ...`) and docs/source/install/wheels.rst
-      # from the wheels published on Hugging Face.
+      # from the wheels published on Hugging Face. The docs themselves are
+      # static; pynini does not need to be installed or built.
       - name: Generate wheel pages
         shell: bash
         run: |
