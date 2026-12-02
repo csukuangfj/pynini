@@ -3,7 +3,7 @@ name: test-uv-install
 on:
   push:
     branches:
-      - ci
+      - wheel
   workflow_dispatch:
 
 concurrency:
