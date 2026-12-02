@@ -28,6 +28,8 @@ verbalizations for a sentence, which then gets scored by a language model.
 For simplicity we assume that all text is case-free (lower case).
 """
 
+from __future__ import annotations
+
 import string
 
 import pynini

@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Rules to recognise RFC3629-compliant utf8 characters at the byte level."""
 
+from __future__ import annotations
+
 import pynini
 
 

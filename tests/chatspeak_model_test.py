@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests for the chatspeak model in combination with the LM."""
 
+from __future__ import annotations
+
 import os
 
 from absl import flags

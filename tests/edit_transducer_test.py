@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests edit transducer classes (specifically, the Levenshtein automaton)."""
 
+from __future__ import annotations
+
 import string
 
 from absl.testing import absltest

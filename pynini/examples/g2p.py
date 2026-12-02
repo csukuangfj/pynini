@@ -18,6 +18,8 @@
 The dialect transcribed is roughly standard Mexican Spanish.
 """
 
+from __future__ import annotations
+
 import pynini
 from pynini.lib import pynutil
 from pynini.lib import rewrite

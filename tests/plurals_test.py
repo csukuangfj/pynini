@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests of English plurals."""
 
+from __future__ import annotations
+
 from pynini.examples import plurals
 
 from absl.testing import absltest

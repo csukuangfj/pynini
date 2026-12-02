@@ -13,6 +13,8 @@
 # limitations under the License.
 """Tests for the automatic stringfile creation utility."""
 
+from __future__ import annotations
+
 import io
 
 import logging

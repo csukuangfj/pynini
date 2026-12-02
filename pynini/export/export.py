@@ -13,6 +13,8 @@
 # limitations under the License.
 """Helper classes for generating FAR files with Pynini."""
 
+from __future__ import annotations
+
 import os
 from typing import Union
 

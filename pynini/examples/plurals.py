@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Sketch of English noun plurals using priority union."""
 
+from __future__ import annotations
+
 import pynini
 from pynini.lib import pynutil
 from pynini.lib import rewrite

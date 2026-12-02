@@ -2,3 +2,7 @@ PKG-INFO
 *.egg-info
 setup.cfg
 *.py[co]
+
+# Sphinx
+docs/build/
+docs/source/download.html

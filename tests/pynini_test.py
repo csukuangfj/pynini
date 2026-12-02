@@ -16,6 +16,8 @@
 # pynini.opengrm.org.
 """Tests for the Pynini grammar compilation module."""
 
+from __future__ import annotations
+
 import collections
 import functools
 import math

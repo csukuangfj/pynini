@@ -13,6 +13,8 @@
 # limitations under the License.
 """Test pynini file using the multi_grm."""
 
+from __future__ import annotations
+
 import pynini
 from pynini.export import multi_grm
 

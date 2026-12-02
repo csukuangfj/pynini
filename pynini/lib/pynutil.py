@@ -19,6 +19,8 @@ Please do not add overly-specific functions or introduce additional
 dependencies (i.e., beyond Pynini itself) to this module.
 """
 
+from __future__ import annotations
+
 from typing import Optional
 
 import pynini

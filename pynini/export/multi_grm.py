@@ -34,7 +34,10 @@ given designator. The generator main function should be have a:
 For an example, see multi_grm_example.py.
 """
 
-from collections.abc import Callable, Mapping
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Mapping
 
 from absl import app
 from absl import flags
@@ -48,6 +51,8 @@ _OUTPUTS = flags.DEFINE_string('outputs', None,
                                 'designator1=file1,designator2=file2,...'))
 FLAGS = flags.FLAGS
 
+# typing.Mapping rather than collections.abc.Mapping: module-level type
+# aliases are evaluated at runtime and the abc generics need Python 3.9.
 ExporterMapping = Mapping[str, export.Exporter]
 
 

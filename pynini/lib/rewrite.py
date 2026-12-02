@@ -47,6 +47,8 @@ The following helper functions are also exposed:
 * `lattice_to_strings` returns a list of all output strings in a lattice.
 """
 
+from __future__ import annotations
+
 from typing import Optional
 
 import logging

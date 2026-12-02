@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Grammar for extracting possible dates from running test (en_us)."""
 
+from __future__ import annotations
+
 import string
 
 import pynini

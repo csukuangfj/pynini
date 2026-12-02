@@ -34,6 +34,8 @@ and should be used in a compile_grm_py BUILD rule to build the FAR.
 For an example, see grm_example.py.
 """
 
+from __future__ import annotations
+
 from collections.abc import Callable
 
 from absl import app

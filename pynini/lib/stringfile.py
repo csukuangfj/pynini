@@ -19,6 +19,8 @@ string literal for use as a field in a stringfile as well as a
 `csv.writer.writerow` and `csv.writer.writerows`.
 """
 
+from __future__ import annotations
+
 from collections.abc import Iterable
 from typing import IO
 

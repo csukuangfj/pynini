@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests for Features, Categories and FeatureVectors."""
 
+from __future__ import annotations
+
 from absl.testing import absltest
 
 import pynini

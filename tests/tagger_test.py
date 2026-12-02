@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Tests of the tagger automaton class."""
 
+from __future__ import annotations
+
 import string
 
 from absl.testing import absltest

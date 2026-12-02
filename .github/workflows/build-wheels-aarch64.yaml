@@ -1,0 +1,172 @@
+name: build-wheels-aarch64
+
+on:
+  push:
+    branches:
+      - wheel
+    tags:
+      - '*'
+
+  workflow_dispatch:
+
+concurrency:
+  group: build-wheels-aarch64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_wheels:
+    name: ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm]
+        python-version: ["cp38", "cp39", "cp310", "cp311", "cp312", "cp313", "cp314", "cp315"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # see https://cibuildwheel.readthedocs.io/en/stable/changelog/
+      # for a list of versions
+
+      # CPython 3.8 is EOL and has been dropped upstream: the manylinux images
+      # removed the interpreter on 2026-05-07 (pypa/manylinux#1884) and
+      # cibuildwheel 4.0 dropped support for building it. The last combination
+      # that still works is cibuildwheel 3.x plus a pinned image from before
+      # that drop. cp315 needs cibuildwheel 4.x, so the two are split here.
+      - name: Build wheels (cp38)
+        if: matrix.python-version == 'cp38'
+        uses: pypa/cibuildwheel@v3.4.1
+        env:
+          CIBW_BUILD: "${{ matrix.python-version}}-* "
+          CIBW_SKIP: "*-musllinux* *-manylinux_i686"
+          CIBW_BUILD_VERBOSITY: 3
+          CIBW_ARCHS_LINUX: aarch64
+          # last manylinux2014 image that still ships a CPython 3.8 interpreter
+          CIBW_MANYLINUX_AARCH64_IMAGE: quay.io/pypa/manylinux2014_aarch64:2026.05.07-1
+
+      - name: Build wheels
+        if: matrix.python-version != 'cp38'
+        uses: pypa/cibuildwheel@v4.3.2
+        env:
+          CIBW_BUILD: "${{ matrix.python-version}}-* "
+          CIBW_SKIP: "*-musllinux* *-manylinux_i686"
+          CIBW_BUILD_VERBOSITY: 3
+          CIBW_ARCHS_LINUX: aarch64
+
+      - name: Display wheels
+        shell: bash
+        run: |
+          ls -lh ./wheelhouse/
+          unzip -l wheelhouse/*.whl
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-${{ matrix.python-version }}
+          path: ./wheelhouse/*.whl
+
+  # Start a docker container to install the wheel and exercise it. This is
+  # the real manylinux compatibility check: the wheel must be self-contained
+  # (OpenFst is statically linked) and run on a clean distro, not just inside
+  # the build container.
+  test_wheels:
+    name: test ${{ matrix.python.long }}
+    needs: [build_wheels]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        python:
+          - {long: "cp38", short: "3.8"}
+          - {long: "cp39", short: "3.9"}
+          - {long: "cp310", short: "3.10"}
+          - {long: "cp311", short: "3.11"}
+          - {long: "cp312", short: "3.12"}
+          - {long: "cp313", short: "3.13"}
+          - {long: "cp314", short: "3.14"}
+          - {long: "cp315", short: "3.15"}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download wheel
+        uses: actions/download-artifact@v8
+        with:
+          name: wheel-${{ matrix.python.long }}
+          path: wheelhouse
+
+      - name: Test wheel in docker
+        shell: bash
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            python:${{ matrix.python.short }}-slim \
+            bash -c '
+              set -e
+              uname -a
+              python --version
+              pip install /workspace/wheelhouse/*.whl
+              cd /
+              python /workspace/scripts/smoke_test.py
+            '
+
+      # Full unit test suite. The tests must run with the repo root as CWD
+      # (testdata paths) but import the *installed* wheel, so they are
+      # launched as scripts (which puts tests/ on sys.path, not the repo
+      # root). chatspeak_model_test is skipped: it needs
+      # tests/testdata/earnest.fst, which is generated from a corpus that is
+      # not part of the repository.
+      - name: Run unit tests
+        shell: bash
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            -w /workspace \
+            python:${{ matrix.python.short }}-slim \
+            bash -c '
+              set -e
+              pip install /workspace/wheelhouse/*.whl absl-py
+              for f in tests/*_test.py; do
+                if [ "$f" = "tests/chatspeak_model_test.py" ]; then
+                  echo "skipping $f (needs generated test data)"
+                  continue
+                fi
+                echo "==== $f ===="
+                python "$f"
+              done
+            '
+
+  upload_wheels:
+    name: upload
+    needs: [test_wheels]
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download all wheels
+        uses: actions/download-artifact@v8
+        with:
+          path: wheelhouse
+          pattern: wheel-*
+          merge-multiple: true
+
+      - name: Display wheels
+        shell: bash
+        run: ls -lh ./wheelhouse/
+
+      - name: Publish wheels to huggingface
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
+        uses: nick-fields/retry@v3
+        with:
+          max_attempts: 20
+          timeout_seconds: 300
+          shell: bash
+          command: |
+            python3 -m pip install -U huggingface_hub
+            python3 scripts/upload_to_hf.py --repo csukuangfj/pynini ./wheelhouse/*.whl

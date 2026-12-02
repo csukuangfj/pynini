@@ -88,9 +88,12 @@ This is the inverse of the lemmatizer:
     aqua[case=acc][num=sg] -> aquam
 """
 
+from __future__ import annotations
+
 import array
 from collections.abc import Iterator, Sequence
 from typing import Optional
+from typing import Tuple
 
 import pynini
 from pynini.lib import byte
@@ -173,8 +176,10 @@ def suffix(affix: pynini.FstLike, stem_form: pynini.FstLike) -> pynini.Fst:
 
 # Type aliases used below.
 
-Analysis = tuple[str, features.FeatureVector]
-ParadigmSlot = tuple[pynini.Fst, features.FeatureVector]
+# typing.Tuple rather than the builtin tuple[...]: module-level type aliases
+# are evaluated at runtime and tuple[...] needs Python 3.9.
+Analysis = Tuple[str, features.FeatureVector]
+ParadigmSlot = Tuple[pynini.Fst, features.FeatureVector]
 
 
 class Paradigm:

@@ -21,6 +21,8 @@ Sproat, R. 1996. Multilingual text analysis for text-to-speech synthesis.
 Natural Language Engineering, 2(4): 369-380
 """
 
+from __future__ import annotations
+
 import string
 
 import pynini

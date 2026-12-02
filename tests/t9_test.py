@@ -16,6 +16,8 @@
 """Tests for the T9 model."""
 
 
+from __future__ import annotations
+
 from pynini.examples import t9
 from absl.testing import absltest
 

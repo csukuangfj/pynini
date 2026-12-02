@@ -15,6 +15,8 @@
 # pynini.opengrm.org.
 """Grammar for generating simple weather expressions given tabular input."""
 
+from __future__ import annotations
+
 from typing import NamedTuple
 
 import pynini

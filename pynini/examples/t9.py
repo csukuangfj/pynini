@@ -20,6 +20,8 @@ the provided lexicon. The user can choose to rescore (e.g., with a language
 model) this lattice if desired.
 """
 
+from __future__ import annotations
+
 from collections.abc import Iterable
 
 import pynini

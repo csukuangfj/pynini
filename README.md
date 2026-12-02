@@ -1,90 +1,180 @@
-# OpenGrm Pynini
+# pynini
 
-This is a Python extension module for compiling, optimizing and applying grammar
-rules. Rules can be compiled into weighted finite state transducers, pushdown
-transducers, or multi-pushdown transducers. It uses OpenFst finite-state
-transducers (FSTs) and FST archives (FArs) as inputs and outputs.
+This repository provides pre-built wheels of `pynini`.
 
-This library is primarily developed by [Kyle Gorman](mailto:kbg@google.com).
+For the original README and full documentation of the library, please see
+[README.md](https://github.com/kylebgorman/pynini/blob/master/README.md) in the
+original repository.
 
-If you use Pynini in your research, we would appreciate if you cite the
-following paper:
+Note that the original repository publishes pre-built wheels to
+[PyPI](https://pypi.org/project/pynini/) for **Linux x86_64** and
+**Python 3.9–3.15 only** — on anything else, `pip install pynini` falls back to
+a slow build from source. This repository provides more: pre-built wheels for
+Linux, macOS, and Windows on both x86 and ARM CPUs, for **Python 3.8–3.15**.
 
-> K. Gorman. 2016. [Pynini: A Python library for weighted finite-state grammar
-> compilation](http://openfst.cs.nyu.edu/twiki/pub/GRM/Pynini/pynini-paper.pdf).
-> In *Proc. ACL Workshop on Statistical NLP and Weighted Automata*, 75-80.
+## Supported platforms
 
-(Note that some of the code samples in the paper are now out of date.)
+| CPU             | Linux | macOS | Windows |
+|-----------------|-------|-------|---------|
+| x86_64          | ✔️    | ✔️    | ✔️      |
+| x86 (32-bit)    |       |       | ✔️      |
+| arm64           | ✔️    | ✔️    | ✔️      |
+| universal2      |       | ✔️    |         |
 
-## Dependencies
+## Supported Python versions
 
--   A standards-compliant C++17 compiler (GCC \>= 7 or Clang \>= 700)
--   [OpenFst](http://openfst.org) 1.8.4 built with the `grm` extensions (i.e., with
-    `./configure --enable-grm`) and headers
--   [Python 3.9+](https://www.python.org) and headers
+| Python | Linux | macOS | Windows |
+|--------|-------|-------|---------|
+| 3.8    | ✔️    | ✔️    | ✔️      |
+| 3.9    | ✔️    | ✔️    | ✔️      |
+| 3.10   | ✔️    | ✔️    | ✔️      |
+| 3.11   | ✔️    | ✔️    | ✔️      |
+| 3.12   | ✔️    | ✔️    | ✔️      |
+| 3.13   | ✔️    | ✔️    | ✔️      |
+| 3.14   | ✔️    | ✔️    | ✔️      |
+| 3.15   | ✔️    | ✔️    | ✔️      |
 
-## Installation instructions
+Windows ARM64 wheels are provided for Python 3.11 and later.
 
-There are various ways to install Pynini depending on your platform.
+## Installation
 
-### Windows
+Install the pre-built wheel with:
 
-The pre-compiled library can be installed from
-[`conda-forge`](https://conda-forge.org/) by running
-`conda install -c conda-forge pynini`.
+```bash
+pip install pynini -f https://csukuangfj.github.io/pynini/download.html
+```
 
-Alternatively, it can also be installed using the [Windows Subsystem for
-Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (WSL). Simply
-enter the WSL environment and follow the Linux instructions below.
+The wheels are self-contained: OpenFst is statically linked into the
+extensions, so nothing else needs to be installed.
 
-### MacOS
+All available wheels are listed at
+<https://csukuangfj.github.io/pynini/download.html>, and the documentation is
+at <https://csukuangfj.github.io/pynini/>.
 
-The pre-compiled library can be installed from
-[`conda-forge`](https://conda-forge.org/) by running
-`conda install -c conda-forge pynini`.
-Finally, one can use [Bazel](https://bazel.build) to build from source by
-running `bazel build //:all` anywhere in the source tree.
+## Usage examples
 
-### Linux
+### Map strings with a transducer
 
-The pre-compiled library can be installed from
-[`conda-forge`](https://conda-forge.org/) by running
-`conda install -c conda-forge pynini`.
+`pynini.string_map` compiles a table of input/output pairs into a weighted
+transducer; `pynini.compose` (or the `@` operator) applies it to a string:
 
-Alternatively, one can install a pre-compiled
-[`manylinux`](https://github.com/pypa/manylinux) wheel from
-[PyPI](https://pypi.org/) by running `pip install pynini`. This will install the
-pre-compiled `manylinux` wheel (if available for the release and compatible with
-your platform), and build and install from source if not. Unlike the
-`conda-forge` option above, which also installs [OpenFst](http://openfst.org/)
-and [Graphviz](https://graphviz.org/), this does not install the OpenFst or
-Graphviz command-line tools. See the enclosed
-[`Dockerfile`](third_party/Dockerfile) for instructions for building and
-deploying `manylinux` wheels.
+```python
+import pynini
 
-Finally, one can use [Bazel](https://bazel.build) to build from source by
-running `bazel build //:all` anywhere in the source tree.
+# Compile a table of pairs into a transducer.
+cheese2country = pynini.string_map([
+    ("Red Leicester", "England"),
+    ("Tilsit", "Russia"),
+    ("Caerphilly", "Wales"),
+    ("Bel Paese", "Italy"),
+]).optimize()
 
-## Testing
+print(pynini.compose("Tilsit", cheese2country).string())
+# => Russia
 
-To confirm successful installation, run `pip install -r requirements`, then
-`python tests/pynini_test.py`. If all tests pass, the final line will read `OK`;
-a successful run will log some errors to STDERR (this is working as expected).
+# A raw string is coerced to an acceptor; @ is composition.
+print(("Caerphilly" @ cheese2country).string())
+# => Wales
 
-## Python version support
+# Strings outside the domain map to nothing:
+result = pynini.compose("Wisconsin Cheddar", cheese2country)
+print(result.num_states() == 0)
+# => True
+```
 
-Pynini 2.0.0 and onward support Python 3. Pynini 2.1 versions (onward) drop
-Python 2 support. The current release supports Python 3.9--3.13.
+### Build acceptors and transducers
 
-# License
+`pynini.accep` compiles an acceptor, `pynini.cross` a transducer mapping one
+string to another, and `union` / concatenation / `closure` build bigger
+languages:
 
-Pynini is released under the Apache license. See [`LICENSE`](LICENSE) for more
-information.
+```python
+import pynini
 
-# Interested in contributing?
+cheese = pynini.accep("cheese")
+reply = pynini.accep("please")
 
-See [`CONTRIBUTING`](CONTRIBUTING) for more information.
+# Cross product: "cheese" -> "please".
+exchange = pynini.cross(cheese, reply).optimize()
+print(exchange.string())
+# => please
 
-# Mandatory disclaimer
+# Every string of a's and b's:
+sigstar = pynini.union("a", "b").closure().optimize()
+print(("abab" @ sigstar).string())
+# => abab
+```
 
-This is not an official Google product.
+### Context-dependent rewrite rules
+
+`pynini.cdrewrite` compiles a context-dependent rewrite rule. The rule below
+turns `b` into `a` when it occurs between two `b`'s (Bale & Reiss 2018,
+*Phonology: A Formal Introduction*, section 11.1):
+
+```python
+import pynini
+from pynini.lib import rewrite
+
+sigstar = pynini.union("a", "b").closure().optimize()
+tau = pynini.cross("b", "a")
+
+rule = pynini.cdrewrite(tau, "b", "b", sigstar, direction="ltr").optimize()
+
+print(rewrite.one_top_rewrite("abbbba", rule))
+# => ababba
+print(rewrite.one_top_rewrite("bbba", rule))
+# => baba
+print(rewrite.one_top_rewrite("abbabbba", rule))
+# => abbababa
+```
+
+### A toy pluralizer
+
+Transducers compose into larger rules — here a lexicon of nouns plus a rule
+that appends `s`:
+
+```python
+import pynini
+from pynini.lib import pynutil
+
+noun = pynini.union("cat", "dog", "mouse")
+plural = (noun + pynutil.insert("s")).optimize()
+
+print(pynini.compose("cat", plural).string())
+# => cats
+print(pynini.compose("dog", plural).string())
+# => dogs
+```
+
+### Read and write FST archives (FARs)
+
+A FAR file stores many FSTs under sorted keys:
+
+```python
+import pynini
+
+with pynini.Far("my.far", "w", far_type="default") as far:
+    # Keys must be added in sorted order.
+    far["farewell"] = pynini.string_map([("bye", "goodbye")]).optimize()
+    far["greeting"] = pynini.string_map([("hello", "world")]).optimize()
+
+with pynini.Far("my.far", "r") as far:
+    print(far["greeting"].string())
+    # => world
+    print(far["farewell"].string())
+    # => goodbye
+```
+
+## Build the wheels yourself
+
+Everything is open source. The GitHub Actions workflows that build these
+wheels live in [.github/workflows](.github/workflows):
+
+- `build-wheels-linux.yaml`, `build-wheels-aarch64.yaml`
+- `build-wheels-macos.yaml` (x86_64, arm64, universal2)
+- `build-wheels-win64.yaml`, `build-wheels-win32.yaml`, `build-wheels-win-arm64.yaml`
+
+Fork this repository and run them to build the wheels yourself: each workflow
+compiles OpenFst statically into the extensions, runs the unit tests on every
+built wheel, and uploads the results — no extra toolchain setup is needed
+beyond what the workflows already install.
