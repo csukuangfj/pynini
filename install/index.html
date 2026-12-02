@@ -22,7 +22,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Prebuilt wheels" href="wheels.html" />
+    <link rel="next" title="Quick start" href="../quick_start/index.html" />
     <link rel="prev" title="pynini" href="../index.html" /> 
 </head>
 
@@ -47,9 +47,6 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="wheels.html">Prebuilt wheels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#prebuilt-wheels">Prebuilt wheels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#from-source">From source</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#check-the-installation">Check the installation</a></li>
 </ul>
 </li>
@@ -82,63 +79,26 @@
              
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Permalink to this heading"></a></h1>
-<p>You can use the following methods to install <a class="reference external" href="https://github.com/kylebgorman/pynini">pynini</a> on Windows
-(Win64/Win32/ARM64), Linux (x86_64/aarch64), and macOS
-(x86_64/arm64/universal2).</p>
-<p><code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">&gt;=</span> <span class="pre">3.8</span></code> is known to work.</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="wheels.html">Prebuilt wheels</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="wheels.html#linux">Linux</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wheels.html#windows">Windows</a></li>
-</ul>
-</li>
-</ul>
-</div>
-<section id="prebuilt-wheels">
-<h2>Prebuilt wheels<a class="headerlink" href="#prebuilt-wheels" title="Permalink to this heading"></a></h2>
-<p>Pre-compiled wheels are hosted on <a class="reference external" href="pyniniwheels">Hugging Face</a> and
-indexed on a <a class="reference external" href="https://csukuangfj.github.io/pynini/cpu.html">wheel page</a> that you can pass directly to
-<code class="docutils literal notranslate"><span class="pre">pip</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pynini<span class="w"> </span>-f<span class="w"> </span>https://csukuangfj.github.io/pynini/cpu.html
+<p>Install <a class="reference external" href="https://github.com/kylebgorman/pynini">pynini</a> on Windows (Win64/Win32/ARM64), Linux (x86_64/aarch64),
+and macOS (x86_64/arm64/universal2) with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pynini<span class="w"> </span>-f<span class="w"> </span>https://csukuangfj.github.io/pynini/download.html
 </pre></div>
 </div>
-<p>This installs the newest wheel that matches your Python version and
-platform. To see all available wheels — including older versions — check
-the <a class="reference internal" href="wheels.html"><span class="doc">Prebuilt wheels</span></a> page or the
-<a class="reference external" href="pyniniwheels">Hugging Face repo</a>.</p>
-<p>If you prefer a specific version, download the matching <code class="docutils literal notranslate"><span class="pre">.whl</span></code> from the
+<p>This downloads the newest wheel that matches your Python version and
+platform. Nothing else needs to be installed — OpenFst is statically
+linked into the wheels. <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">&gt;=</span> <span class="pre">3.8</span></code> is known to work.</p>
+<p>All available wheels — including older versions — are listed on the
+<a class="reference internal" href="wheels.html"><span class="doc">Prebuilt wheels</span></a> page and in the <a class="reference external" href="pyniniwheels">Hugging Face repo</a>. To
+install a specific version, download the matching <code class="docutils literal notranslate"><span class="pre">.whl</span></code> from the
 version directory on Hugging Face and install it directly:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example: Python 3.12 on Apple silicon</span>
-pip<span class="w"> </span>install<span class="w"> </span>https://huggingface.co/csukuangfj/pynini/resolve/main/v2.1.7/pynini-2.1.7-cp312-cp312-macosx_11_0_arm64.whl
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example: Python 3.12 on Linux x86_64</span>
+pip<span class="w"> </span>install<span class="w"> </span>https://huggingface.co/csukuangfj/pynini/resolve/main/v2.1.7/pynini-2.1.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
 </pre></div>
 </div>
-<p>The wheels are self-contained: OpenFst is statically linked into the
-extension modules, so nothing else needs to be installed.</p>
 <p>To uninstall <a class="reference external" href="https://github.com/kylebgorman/pynini">pynini</a>, use:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>uninstall<span class="w"> </span>pynini
 </pre></div>
 </div>
-</section>
-<section id="from-source">
-<h2>From source<a class="headerlink" href="#from-source" title="Permalink to this heading"></a></h2>
-<p>Building from source needs a C++17 compiler and <code class="docutils literal notranslate"><span class="pre">CMake</span> <span class="pre">&gt;=</span> <span class="pre">3.13</span></code>. The
-build downloads and statically links OpenFst automatically.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/csukuangfj/pynini
-<span class="nb">cd</span><span class="w"> </span>pynini
-python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--verbose<span class="w"> </span>.
-</pre></div>
-</div>
-<p>Useful environment variables:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">OPENFST_SOURCE_DIR</span></code>: build against a local OpenFst source tree
-instead of downloading it.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">OPENFST_ROOT</span></code>: use a prebuilt OpenFst install (static libraries
-required).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">PYNINI_CMAKE_ARGS</span></code>: extra arguments for the OpenFst CMake configure,
-e.g. <code class="docutils literal notranslate"><span class="pre">-A</span> <span class="pre">Win32</span></code>.</p></li>
-</ul>
-</section>
 <section id="check-the-installation">
 <h2>Check the installation<a class="headerlink" href="#check-the-installation" title="Permalink to this heading"></a></h2>
 <p>To check that <a class="reference external" href="https://github.com/kylebgorman/pynini">pynini</a> was installed successfully, use:</p>
@@ -154,7 +114,7 @@ e.g. <code class="docutils literal notranslate"><span class="pre">-A</span> <spa
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../index.html" class="btn btn-neutral float-left" title="pynini" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="wheels.html" class="btn btn-neutral float-right" title="Prebuilt wheels" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../quick_start/index.html" class="btn btn-neutral float-right" title="Quick start" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -8,7 +8,7 @@ Install any of them with:
 
 .. code-block:: bash
 
-   pip install pynini -f https://csukuangfj.github.io/pynini/cpu.html
+   pip install pynini -f https://csukuangfj.github.io/pynini/download.html
 
 Linux
 -----
