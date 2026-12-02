@@ -7,10 +7,34 @@ For the original README and full documentation of the library, please see
 original repository.
 
 Note that the original repository publishes pre-built wheels to
-[PyPI](https://pypi.org/project/pynini/) for **Linux x86_64 only** — on any
-other platform, `pip install pynini` falls back to a slow build from source.
-This repository provides more: pre-built wheels for Linux, macOS, and Windows
-on both x86 and ARM CPUs.
+[PyPI](https://pypi.org/project/pynini/) for **Linux x86_64** and
+**Python 3.9–3.15 only** — on anything else, `pip install pynini` falls back to
+a slow build from source. This repository provides more: pre-built wheels for
+Linux, macOS, and Windows on both x86 and ARM CPUs, for **Python 3.8–3.15**.
+
+## Supported platforms
+
+| CPU             | Linux | macOS | Windows |
+|-----------------|-------|-------|---------|
+| x86_64          | ✔️    | ✔️    | ✔️      |
+| x86 (32-bit)    |       |       | ✔️      |
+| arm64           | ✔️    | ✔️    | ✔️      |
+| universal2      |       | ✔️    |         |
+
+## Supported Python versions
+
+| Python | Linux | macOS | Windows |
+|--------|-------|-------|---------|
+| 3.8    | ✔️    | ✔️    | ✔️      |
+| 3.9    | ✔️    | ✔️    | ✔️      |
+| 3.10   | ✔️    | ✔️    | ✔️      |
+| 3.11   | ✔️    | ✔️    | ✔️      |
+| 3.12   | ✔️    | ✔️    | ✔️      |
+| 3.13   | ✔️    | ✔️    | ✔️      |
+| 3.14   | ✔️    | ✔️    | ✔️      |
+| 3.15   | ✔️    | ✔️    | ✔️      |
+
+Windows ARM64 wheels are provided for Python 3.11 and later.
 
 ## Installation
 
@@ -20,16 +44,8 @@ Install the pre-built wheel with:
 pip install pynini -f https://csukuangfj.github.io/pynini/download.html
 ```
 
-The wheels are self-contained (OpenFst is statically linked) and support
-Linux, macOS, and Windows for various CPUs:
-
-| OS      | CPU                          |
-|---------|------------------------------|
-| Linux   | x86_64, aarch64              |
-| macOS   | x86_64, arm64 (incl. universal2) |
-| Windows | x64, x86 (Win32), ARM64      |
-
-`Python >= 3.8` is known to work (CPython 3.8 to 3.15 wheels are provided).
+The wheels are self-contained: OpenFst is statically linked into the
+extensions, so nothing else needs to be installed.
 
 All available wheels are listed at
 <https://csukuangfj.github.io/pynini/download.html>, and the documentation is
