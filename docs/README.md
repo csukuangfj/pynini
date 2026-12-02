@@ -22,5 +22,4 @@ The output is in `build/html/`.
 ## Pages
 
 - `source/install/index.rst` — installation (prebuilt wheels + from source)
-- `source/install/wheels.rst` — generated wheel catalog
 - `source/download.html` — generated `pip install -f` index of all wheels

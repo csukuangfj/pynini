@@ -10,9 +10,6 @@ directories and this script produces:
 
        pip install pynini -f https://csukuangfj.github.io/pynini/download.html
 
-2. docs/source/install/wheels.rst -- the same catalog grouped by platform
-   for the Sphinx docs.
-
 The script lives in this repository (unlike k2, whose generators live in
 the Hugging Face repo) and is invoked from .github/workflows/build-doc.yml.
 """
@@ -64,14 +61,6 @@ def wheel_sort_key(path: str):
     )
 
 
-def platform_of(name: str) -> str:
-    if "macosx" in name:
-        return "macOS"
-    if "win" in name:
-        return "Windows"
-    return "Linux"
-
-
 def generate_download_html(wheels) -> str:
     """Generates the pip-compatible index page (same format as k2)."""
     lines = []
@@ -80,38 +69,6 @@ def generate_download_html(wheels) -> str:
         url = BASE_URL + w
         lines.append(f'<a href="{url}">{name}</a><br/>')
     return "\n".join(lines) + "\n"
-
-
-def generate_wheels_rst(wheels) -> str:
-    """Generates the Sphinx page listing every wheel by platform."""
-    s = """Prebuilt wheels
-===============
-
-This page lists the pre-compiled ``pynini`` wheels hosted on
-`Hugging Face <pynini wheels>`_.
-
-Install any of them with:
-
-.. code-block:: bash
-
-   pip install pynini -f https://csukuangfj.github.io/pynini/download.html
-
-"""
-    sorted_wheels = sorted(wheels, key=wheel_sort_key, reverse=True)
-    by_platform = {}
-    for w in sorted_wheels:
-        name = w.rsplit("/", 1)[-1]
-        by_platform.setdefault(platform_of(name), []).append((name, BASE_URL + w))
-
-    for platform in ("Linux", "macOS", "Windows"):
-        entries = by_platform.get(platform, [])
-        if not entries:
-            continue
-        s += platform + "\n"
-        s += "-" * len(platform) + "\n\n"
-        for name, url in entries:
-            s += f"`{name} <{url}>`_\n\n"
-    return s
 
 
 def main():
@@ -131,9 +88,6 @@ def main():
     download_html.write_text(generate_download_html(wheels), encoding="utf8")
     print(f"Wrote {download_html}")
 
-    wheels_rst = root / "docs" / "source" / "install" / "wheels.rst"
-    wheels_rst.write_text(generate_wheels_rst(wheels), encoding="utf8")
-    print(f"Wrote {wheels_rst}")
     return 0
 
 

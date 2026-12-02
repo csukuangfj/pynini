@@ -19,10 +19,9 @@ To see all pre-built wheels, visit:
 
 https://csukuangfj.github.io/pynini/download.html
 
-That page lists every wheel with a direct download link, grouped so you
-can find the one matching your operating system and Python version. The
-same catalog is available on the :doc:`wheels` page and in the
-`Hugging Face repo <pynini wheels>`_.
+That page lists every wheel with a direct download link so you can find
+the one matching your operating system and Python version. The same
+catalog is available in the `Hugging Face repo <pynini wheels>`_.
 
 To install a specific version, download the matching ``.whl`` — from the
 page above or from the version directory on Hugging Face — and install
