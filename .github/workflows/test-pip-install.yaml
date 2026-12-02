@@ -1,0 +1,214 @@
+name: test-pip-install
+
+on:
+  push:
+    branches:
+      - ci
+  workflow_dispatch:
+
+concurrency:
+  group: test-pip-install-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test_pip_install:
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.os }} ${{ matrix.python-version }} ${{ matrix.architecture || ((contains(matrix.os, 'arm') || matrix.os == 'macos-latest') && 'arm64' || 'x64') }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # See https://github.com/actions/runner-images
+        include:
+          # Linux x64. 3.8/3.9 run in docker (see below): ubuntu-latest
+          # (26.04) no longer ships those interpreters via setup-python.
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: ubuntu-latest
+            python-version: "3.14"
+          - os: ubuntu-latest
+            python-version: "3.15"
+
+          # Linux arm64
+          - os: ubuntu-24.04-arm
+            python-version: "3.8"
+          - os: ubuntu-24.04-arm
+            python-version: "3.9"
+          - os: ubuntu-24.04-arm
+            python-version: "3.10"
+          - os: ubuntu-24.04-arm
+            python-version: "3.11"
+          - os: ubuntu-24.04-arm
+            python-version: "3.12"
+          - os: ubuntu-24.04-arm
+            python-version: "3.13"
+          - os: ubuntu-24.04-arm
+            python-version: "3.14"
+          - os: ubuntu-24.04-arm
+            python-version: "3.15"
+
+          # macOS x64
+          - os: macos-15-intel
+            python-version: "3.8"
+          - os: macos-15-intel
+            python-version: "3.9"
+          - os: macos-15-intel
+            python-version: "3.10"
+          - os: macos-15-intel
+            python-version: "3.11"
+          - os: macos-15-intel
+            python-version: "3.12"
+          - os: macos-15-intel
+            python-version: "3.13"
+          - os: macos-15-intel
+            python-version: "3.14"
+          - os: macos-15-intel
+            python-version: "3.15"
+
+          # macOS arm64
+          - os: macos-latest
+            python-version: "3.8"
+          - os: macos-latest
+            python-version: "3.9"
+          - os: macos-latest
+            python-version: "3.10"
+          - os: macos-latest
+            python-version: "3.11"
+          - os: macos-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.13"
+          - os: macos-latest
+            python-version: "3.14"
+          - os: macos-latest
+            python-version: "3.15"
+
+          # Windows x64
+          - os: windows-2022
+            python-version: "3.8"
+          - os: windows-2022
+            python-version: "3.9"
+          - os: windows-2022
+            python-version: "3.10"
+          - os: windows-2022
+            python-version: "3.11"
+          - os: windows-2022
+            python-version: "3.12"
+          - os: windows-2022
+            python-version: "3.13"
+          - os: windows-2022
+            python-version: "3.14"
+          - os: windows-2022
+            python-version: "3.15"
+
+          # Windows arm64
+          - os: windows-11-arm
+            python-version: "3.11"
+          - os: windows-11-arm
+            python-version: "3.12"
+          - os: windows-11-arm
+            python-version: "3.13"
+          - os: windows-11-arm
+            python-version: "3.14"
+          - os: windows-11-arm
+            python-version: "3.15"
+
+          # Windows x86
+          - os: windows-2022
+            python-version: "3.8"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.9"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.10"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.11"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.12"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.13"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.14"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.15"
+            architecture: x86
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          architecture: ${{ matrix.architecture || ((contains(matrix.os, 'arm') || matrix.os == 'macos-latest') && 'arm64' || 'x64') }}
+
+      # Install the pre-built wheels exactly as a user would. --no-index
+      # restricts pip to the wheel page: the PyPI package is upstream's, so
+      # pip must not fall back to it.
+      - name: Install pynini
+        shell: bash
+        run: |
+          pip install --verbose -U pynini \
+            -f https://csukuangfj.github.io/pynini/download.html \
+            --no-index
+
+      - name: Show version
+        shell: bash
+        run: |
+          # Run from a subdirectory: the checkout root contains the pynini
+          # and pywrapfst packages and would shadow the installed wheel.
+          cd tests
+          python3 -c "import pynini, pywrapfst; print(pynini.__file__); print('pynini', pynini.__version__)"
+
+      - name: Test pynini
+        shell: bash
+        run: |
+          cd tests
+          python3 ../scripts/smoke_test.py
+
+  # CPython 3.8 and 3.9 are not available via actions/setup-python on
+  # ubuntu-latest (26.04); test those in python:X.Y-slim containers instead.
+  test_pip_install_docker:
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+    name: ubuntu-latest ${{ matrix.python-version }} x64 (docker)
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install and test pynini in docker
+        shell: bash
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            python:${{ matrix.python-version }}-slim \
+            bash -c '
+              set -e
+              pip install --verbose -U pynini \
+                -f https://csukuangfj.github.io/pynini/download.html \
+                --no-index
+              cd /workspace/tests
+              python -c "import pynini, pywrapfst; print(pynini.__file__); print(\"pynini\", pynini.__version__)"
+              python ../scripts/smoke_test.py
+            '
