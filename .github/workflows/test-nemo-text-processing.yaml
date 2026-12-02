@@ -1,0 +1,231 @@
+name: test-nemo-text-processing
+
+on:
+  push:
+    branches:
+      - ci
+  workflow_dispatch:
+
+concurrency:
+  group: test-nemo-text-processing-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Tests NeMo-text-processing (the tutorials/Text_(Inverse)_Normalization
+  # notebook) against the pre-built pynini wheels.
+  #
+  # nemo_text_processing is installed with --no-deps because its
+  # requirements pin pynini==2.1.6.post1; the remaining dependencies are
+  # installed separately and pynini comes from our wheel page.
+  test_nemo_text_processing:
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.os }} ${{ matrix.python-version }} ${{ matrix.architecture || ((contains(matrix.os, 'arm') || matrix.os == 'macos-latest') && 'arm64' || 'x64') }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # See https://github.com/actions/runner-images
+        include:
+          # Linux x64. 3.8/3.9 run in docker (see below): ubuntu-latest
+          # (26.04) no longer ships those interpreters via setup-python.
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: ubuntu-latest
+            python-version: "3.14"
+          - os: ubuntu-latest
+            python-version: "3.15"
+
+          # Linux arm64
+          - os: ubuntu-24.04-arm
+            python-version: "3.8"
+          - os: ubuntu-24.04-arm
+            python-version: "3.9"
+          - os: ubuntu-24.04-arm
+            python-version: "3.10"
+          - os: ubuntu-24.04-arm
+            python-version: "3.11"
+          - os: ubuntu-24.04-arm
+            python-version: "3.12"
+          - os: ubuntu-24.04-arm
+            python-version: "3.13"
+          - os: ubuntu-24.04-arm
+            python-version: "3.14"
+          - os: ubuntu-24.04-arm
+            python-version: "3.15"
+
+          # macOS x64
+          - os: macos-15-intel
+            python-version: "3.8"
+          - os: macos-15-intel
+            python-version: "3.9"
+          - os: macos-15-intel
+            python-version: "3.10"
+          - os: macos-15-intel
+            python-version: "3.11"
+          - os: macos-15-intel
+            python-version: "3.12"
+          - os: macos-15-intel
+            python-version: "3.13"
+          - os: macos-15-intel
+            python-version: "3.14"
+          - os: macos-15-intel
+            python-version: "3.15"
+
+          # macOS arm64
+          - os: macos-latest
+            python-version: "3.8"
+          - os: macos-latest
+            python-version: "3.9"
+          - os: macos-latest
+            python-version: "3.10"
+          - os: macos-latest
+            python-version: "3.11"
+          - os: macos-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.13"
+          - os: macos-latest
+            python-version: "3.14"
+          - os: macos-latest
+            python-version: "3.15"
+
+          # Windows x64
+          - os: windows-2022
+            python-version: "3.8"
+          - os: windows-2022
+            python-version: "3.9"
+          - os: windows-2022
+            python-version: "3.10"
+          - os: windows-2022
+            python-version: "3.11"
+          - os: windows-2022
+            python-version: "3.12"
+          - os: windows-2022
+            python-version: "3.13"
+          - os: windows-2022
+            python-version: "3.14"
+          - os: windows-2022
+            python-version: "3.15"
+
+          # Windows arm64
+          - os: windows-11-arm
+            python-version: "3.11"
+          - os: windows-11-arm
+            python-version: "3.12"
+          - os: windows-11-arm
+            python-version: "3.13"
+          - os: windows-11-arm
+            python-version: "3.14"
+          - os: windows-11-arm
+            python-version: "3.15"
+
+          # Windows x86
+          - os: windows-2022
+            python-version: "3.8"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.9"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.10"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.11"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.12"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.13"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.14"
+            architecture: x86
+          - os: windows-2022
+            python-version: "3.15"
+            architecture: x86
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          architecture: ${{ matrix.architecture || ((contains(matrix.os, 'arm') || matrix.os == 'macos-latest') && 'arm64' || 'x64') }}
+
+      - name: Install pynini
+        shell: bash
+        run: |
+          pip install --verbose -U pynini \
+            -f https://csukuangfj.github.io/pynini/download.html \
+            --no-index
+
+      # --no-deps: the package pins pynini==2.1.6.post1; everything it needs
+      # is installed below and pynini comes from our wheel page.
+      - name: Install nemo_text_processing
+        shell: bash
+        run: |
+          pip install --verbose --no-deps nemo_text_processing
+          # Exact third-party import closure of the tutorial's TN/ITN path
+          # (verified by walking the installed package): editdistance and
+          # cdifflib come in via text_normalization/__init__.py eagerly
+          # importing normalize_with_audio. The rest of the package's
+          # requirements (pandas, transformers, ...) are used by hybrid/
+          # only - pandas has no win32 wheels and breaks those cells.
+          pip install --verbose cdifflib editdistance inflect joblib regex \
+            "sacremoses>=0.0.43" "tqdm>=4.41.0"
+
+      - name: Test nemo_text_processing
+        shell: bash
+        run: |
+          # Run from tests/ so `import pynini` resolves to the installed
+          # wheel, not the checkout.
+          cd tests
+          python3 ../scripts/test_nemo_text_processing.py
+
+  # CPython 3.8 and 3.9 are not available via actions/setup-python on
+  # ubuntu-latest (26.04); test those in docker containers instead. The
+  # full (non-slim) image is used because some dependencies may fall back
+  # to source distributions on older Pythons.
+  test_nemo_text_processing_docker:
+    if: github.repository_owner == 'csukuangfj'
+    runs-on: ubuntu-latest
+    name: ubuntu-latest ${{ matrix.python-version }} x64 (docker)
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install and test nemo_text_processing in docker
+        shell: bash
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}:/workspace \
+            -w /workspace \
+            python:${{ matrix.python-version }} \
+            bash -c '
+              set -e
+              pip install --verbose -U pynini \
+                -f https://csukuangfj.github.io/pynini/download.html \
+                --no-index
+              pip install --verbose --no-deps nemo_text_processing
+              pip install --verbose cdifflib editdistance inflect joblib regex \
+                "sacremoses>=0.0.43" "tqdm>=4.41.0"
+              cd tests
+              python ../scripts/test_nemo_text_processing.py
+            '
