@@ -177,12 +177,14 @@ jobs:
         shell: bash
         run: |
           pip install --verbose --no-deps nemo_text_processing
-          # Only the third-party modules used by the TN/ITN path of the
-          # tutorial. The rest of nemo_text_processing's requirements
-          # (pandas, editdistance, cdifflib, transformers, ...) are used by
+          # Only the third-party modules reachable from the tutorial's
+          # TN/ITN path. editdistance is required because
+          # text_normalization/__init__.py eagerly imports
+          # normalize_with_audio; the rest of nemo_text_processing's
+          # requirements (pandas, cdifflib, transformers, ...) are used by
           # its hybrid/ and audio modules only - pandas in particular has
           # no win32 wheels and breaks those cells.
-          pip install --verbose inflect joblib regex \
+          pip install --verbose editdistance inflect joblib regex \
             "sacremoses>=0.0.43" "tqdm>=4.41.0"
 
       - name: Test nemo_text_processing
@@ -223,7 +225,7 @@ jobs:
                 -f https://csukuangfj.github.io/pynini/download.html \
                 --no-index
               pip install --verbose --no-deps nemo_text_processing
-              pip install --verbose inflect joblib regex \
+              pip install --verbose editdistance inflect joblib regex \
                 "sacremoses>=0.0.43" "tqdm>=4.41.0"
               cd tests
               python ../scripts/test_nemo_text_processing.py
