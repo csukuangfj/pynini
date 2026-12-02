@@ -349,6 +349,11 @@ def compile_args():
     if not compiler_is_clang():
         # GCC 12+ only; clang does not know this option (and warns about it).
         args.append("-Wno-dangling-pointer")
+    else:
+        # Apple's CPython build config enables -Wunreachable-code; the
+        # Cython-generated unicode helpers trip it (constant-folded range
+        # checks for narrow integer arguments).
+        args.append("-Wno-unreachable-code")
     if is_macos():
         args.append("-stdlib=libc++")
     return args

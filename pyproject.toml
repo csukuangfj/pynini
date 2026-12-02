@@ -20,7 +20,7 @@ requires = ["Cython>=3.0.6", "setuptools>=32.0.0", "wheel"]
 
 [project]
 name = "pynini"
-version = "2.1.7"
+version = "2.2.0"
 description = "Finite-state grammar compilation"
 readme = "README.md"
 requires-python = ">= 3.8"
